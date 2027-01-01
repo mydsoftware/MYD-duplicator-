@@ -1,0 +1,71 @@
+name: WordPress plugin smoke test
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "vendor/upstream/duplicator-lite/**"
+      - ".github/workflows/wordpress-smoke.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: "7.4"
+            wp: "6.2"
+          - php: "8.4"
+            wp: "latest"
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: wordpress
+          MARIADB_USER: wordpress
+          MARIADB_PASSWORD: wordpress
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, dom, fileinfo, gd, iconv, mbstring, mysqli, openssl, simplexml, xml, zip
+          coverage: none
+      - name: Install WP-CLI
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o wp-cli.phar
+          php wp-cli.phar --info
+          sudo install -m 0755 wp-cli.phar /usr/local/bin/wp
+      - name: Download WordPress
+        run: |
+          mkdir -p "$RUNNER_TEMP/wp"
+          wp core download --path="$RUNNER_TEMP/wp" --version="${{ matrix.wp }}" --force
+      - name: Configure WordPress database
+        run: |
+          wp config create --path="$RUNNER_TEMP/wp" --dbname=wordpress --dbuser=wordpress --dbpass=wordpress --dbhost=127.0.0.1:3306 --skip-check
+          wp core install --path="$RUNNER_TEMP/wp" --url=http://127.0.0.1:8080 --title="MYD Duplicator Smoke" --admin_user=admin --admin_password="SmokeTest-Only-2027!" --admin_email=smoke@example.invalid
+      - name: Install upstream plugin snapshot
+        run: |
+          mkdir -p "$RUNNER_TEMP/wp/wp-content/plugins/duplicator"
+          cp -a vendor/upstream/duplicator-lite/. "$RUNNER_TEMP/wp/wp-content/plugins/duplicator/"
+          test -f "$RUNNER_TEMP/wp/wp-content/plugins/duplicator/duplicator.php"
+      - name: Activate and verify plugin
+        run: |
+          wp plugin activate duplicator --path="$RUNNER_TEMP/wp"
+          wp option get active_plugins --format=json --path="$RUNNER_TEMP/wp" > "$RUNNER_TEMP/active-plugins.json"
+          cat "$RUNNER_TEMP/active-plugins.json"
+          php -r '$p=json_decode(file_get_contents($argv[1]), true); if (is_array($p) && in_array("duplicator/duplicator.php", $p, true)) exit(0); exit(1);' "$RUNNER_TEMP/active-plugins.json"
+      - name: Deactivate plugin
+        run: |
+          wp plugin deactivate duplicator --path="$RUNNER_TEMP/wp"
+          echo "WordPress deactivation command completed."

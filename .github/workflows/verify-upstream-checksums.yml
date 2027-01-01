@@ -1,0 +1,42 @@
+name: Verify upstream snapshot against WordPress SVN
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "vendor/upstream/UPSTREAM-MANIFEST.md"
+      - "vendor/upstream/SHA256SUMS.txt"
+      - ".github/workflows/verify-upstream-checksums.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Subversion
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes subversion
+      - name: Export the official tagged release independently
+        run: |
+          mkdir -p "$RUNNER_TEMP/reference"
+          svn export --quiet https://plugins.svn.wordpress.org/duplicator/tags/5.3.1 "$RUNNER_TEMP/reference/vendor/upstream/duplicator-lite"
+      - name: Recompute SHA-256 from independent SVN export
+        run: |
+          (
+            cd "$RUNNER_TEMP/reference"
+            find vendor/upstream/duplicator-lite -type f -print0 | sort -z | xargs -0 sha256sum
+          ) > "$RUNNER_TEMP/reference.SHA256SUMS.txt"
+          diff -u vendor/upstream/SHA256SUMS.txt "$RUNNER_TEMP/reference.SHA256SUMS.txt"
+          sha256sum --check vendor/upstream/SHA256SUMS.txt
+      - name: Verify file count and critical files
+        run: |
+          COUNT="$(find "$RUNNER_TEMP/reference/vendor/upstream/duplicator-lite" -type f | wc -l | tr -d ' ')"
+          test "$COUNT" = "1990"
+          test -f "$RUNNER_TEMP/reference/vendor/upstream/duplicator-lite/duplicator.php"
+          grep -q 'Version: 5.3.1' "$RUNNER_TEMP/reference/vendor/upstream/duplicator-lite/duplicator.php"
+          echo "Independent SVN export matches all 1,990 upstream files and SHA-256 digests."

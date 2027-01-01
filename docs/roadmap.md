@@ -6,7 +6,9 @@
 - ممیزی مجوز فایل‌ها، کتابخانه‌ها، فونت‌ها، تصاویر و علائم تجاری.
 - استخراج نیازمندی‌های Pro/Elite از منابع رسمی و ساخت Feature Parity.
 - تهیه گزارش ریسک و تصمیم درباره روش Fork/Extension.
-**خروجی:** گزارش ممیزی، نسخه مبنا، فهرست مجوزها و طرح اجرایی.
+**وضعیت:** baseline فنی و گزارش ممیزی ایجاد شده است؛ provenance، PHP lint، WordPress smoke و reproducible baseline build شواهد موفق دارند. تطبیق release-level مجوز dependencyها و تست adversarial مسیر Installer/Restore همچنان release gate هستند؛ بنابراین فاز صفر از نظر حقوقی/امنیتی بسته نهایی اعلام نمی‌شود.
+
+**خروجی:** گزارش ممیزی، نسخه مبنا، inventory/SBOM، نقشه معماری، ADRها و backlog ریسک‌های باز.
 
 ## فاز 1 — هسته قابل اتکا
 - Backup Job lifecycle، صف و قفل هم‌زمانی.

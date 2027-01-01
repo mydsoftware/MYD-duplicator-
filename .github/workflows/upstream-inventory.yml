@@ -1,0 +1,60 @@
+name: Upstream dependency and asset inventory
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "scripts/audit_upstream.py"
+      - "vendor/upstream/duplicator-lite/**"
+      - ".github/workflows/upstream-inventory.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: upstream-inventory-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Generate dependency and asset inventories
+        run: python3 scripts/audit_upstream.py
+      - name: Validate generated JSON and CycloneDX envelope
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("docs/compliance/generated")
+          inventory = json.loads((root / "dependency-inventory.json").read_text())
+          bom = json.loads((root / "sbom.cdx.json").read_text())
+          assert inventory["upstream"]["version"] == "5.3.1"
+          assert bom["bomFormat"] == "CycloneDX"
+          assert bom["specVersion"] == "1.6"
+          assert len(inventory["packages"]) == 19
+          assert len(inventory["assets"]) > 0
+          assert len(bom["components"]) >= len(inventory["packages"])
+          print("Inventory JSON and CycloneDX envelope validated.")
+          print(f'Packages: {len(inventory["packages"])}; assets: {len(inventory["assets"])}')
+          PY
+      - name: Commit generated reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/compliance/generated/
+          if git diff --cached --quiet; then
+            echo "Generated reports are unchanged."
+          else
+            git commit -m "chore: refresh upstream dependency and asset inventory"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - name: Upload audit reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-inventory-${{ github.run_id }}
+          path: docs/compliance/generated/
+          if-no-files-found: error
+          retention-days: 90

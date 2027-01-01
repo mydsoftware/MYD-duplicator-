@@ -1,62 +1,95 @@
-# وضعیت پروژه
+# وضعیت پروژه MYD Duplicator
 
 آخرین به‌روزرسانی: 2027-01-01
 
+## وضعیت فاز صفر
+
+وضعیت: بستن نهایی مشروط
+
+بخش فنی baseline فاز صفر اجرا شده است. دو موضوع همچنان مانع اعلام بسته‌شدن کامل فاز صفر هستند:
+1. نسخه/commit دقیق ۱۹ dependency ثالث در snapshot شناسایی نشده؛ مجوز upstream برای همه packageها ثبت شده، اما تطبیق مجوز با release دقیق embedded انجام نشده است.
+2. تست adversarial و runtime مسیرهای Installer/Restore، به‌ویژه Zip Slip، symlink، cleanup و افشای secret هنوز کامل نیست.
+
+هیچ‌یک از این دو مورد نباید به‌عنوان تأیید حقوقی یا امنیتی کامل تلقی شود.
+
 ## وضعیت کلی
+
 - [x] مخزن GitHub و دسترسی نوشتن بررسی شد.
 - [x] مستندات پایه، معماری هدف، نقشه راه و ماتریس قابلیت‌ها ثبت شد.
-- [x] نسخه رسمی هدف Duplicator Lite 5.3.1 از WordPress.org SVN دریافت شد.
-- [x] سورس upstream در `vendor/upstream/duplicator-lite/` ثبت شد؛ 1,990 فایل طبق Manifest.
-- [x] فایل‌های Manifest و SHA-256 در `vendor/upstream/` ایجاد شدند.
-- [x] اجرای Workflow دریافت سورس با موفقیت پایان یافت (Run: 53152281393).
-- [x] وجود فایل اصلی، نسخه 5.3.1، مجوز GPLv2-or-later و ساختار اولیه کد بررسی شد.
-- [x] PHP syntax lint برای PHP 7.4 تا 8.4 با موفقیت اجرا شد (Run: 53153758936؛ هر 6 job موفق).
-- [ ] ممیزی کامل مجوز dependencyها و assetهای ثالث.
-- [ ] ممیزی عمیق امنیتی مسیرهای Backup/Restore/Installer/AJAX/REST.
-- [ ] تحلیل کامل وابستگی‌ها و نقاط توسعه/هوک‌ها.
-- [ ] تست‌های پایه و smoke روی ماتریس نسخه‌های WordPress/PHP و DB.
-- [ ] تثبیت معماری اجرایی و baseline یکپارچه تست‌شده.
-- [ ] پیاده‌سازی قابلیت‌های MYD و آماده‌سازی بسته‌های ژاکت/راست‌چین.
+- [x] نسخه رسمی Duplicator Lite 5.3.1 از WordPress.org SVN دریافت شد.
+- [x] snapshot upstream در vendor/upstream/duplicator-lite/ با 1,990 فایل ثبت شد.
+- [x] Manifest و SHA-256 اولیه تولید شد.
+- [x] تطبیق مستقل تمام 1,990 فایل با export تازه SVN موفق شد (Run: 53156505100).
+- [x] PHP syntax lint برای PHP 7.4 تا 8.4 موفق شد (Run: 53153758936؛ شش job سبز).
+- [x] WordPress activation/deactivation smoke روی PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest موفق شد (Run: 53156872116).
+- [x] inventory ماشینی 19 dependency و 167 asset تولید شد (Run: 53156781094).
+- [x] مجوز اعلام‌شده upstream برای هر 19 dependency ثبت شد؛ 18 مورد MIT و یک مورد ISC. تطبیق نسخه دقیق هنوز باز است.
+- [x] SBOM ساختاری CycloneDX 1.6 تولید شد.
+- [x] نقشه جریان Backup/Restore/Installer و extension pointها مستند شد.
+- [x] ممیزی ایستای نمونه‌محور AJAX/REST/Installer انجام و ریسک‌ها ثبت شد.
+- [x] ساخت ZIP قطعی دو بار اجرا و byte-identical بودن خروجی تأیید شد (Run: 53156923288).
+- [ ] تطبیق نسخه/commit دقیق dependencyها و license notice همان release.
+- [ ] تست adversarial مسیرهای ZIP/DupArchive، traversal، symlink و overwrite.
+- [ ] تست منفی کامل تمام AJAX/REST endpointها و نقش‌های کاربری.
+- [ ] تست runtime بازیابی کامل و cleanup installer.
+- [ ] بررسی کامل license/attribution تمام 167 asset و تفکیک bundleهای minified.
+- [ ] build نهایی محصول MYD با لایه‌های MYD (هنوز پیاده‌سازی محصول آغاز نشده است).
 
-## نتیجه PHP Lint
+## شواهد PHP Lint
+
 Workflow: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53153758936
 
-| PHP | فایل‌های موفق | ناموفق | فایل نسخه‌ای ردشده | نتیجه |
+| PHP | فایل‌های موفق | خطا | فایل نسخه‌ای skip | نتیجه |
 |---|---:|---:|---:|---|
-| 7.4 | 1,766 | 0 | 2 فایل bootstrap80.php | موفق |
+| 7.4 | 1,766 | 0 | 2 bootstrap80.php | موفق |
 | 8.0 | 1,768 | 0 | 0 | موفق |
 | 8.1 | 1,768 | 0 | 0 | موفق |
 | 8.2 | 1,768 | 0 | 0 | موفق |
 | 8.3 | 1,768 | 0 | 0 | موفق |
 | 8.4 | 1,768 | 0 | 0 | موفق |
 
-دو فایل Symfony با نام `bootstrap80.php` از syntax مختص PHP 8 استفاده می‌کنند؛ فقط در job مربوط به PHP 7.4 کنار گذاشته شدند و در تمام نسخه‌های PHP 8.x بررسی شدند. هیچ فایل upstream برای رفع lint تغییر نکرد.
+دو فایل bootstrap80.php فقط در PHP 7.4 کنار گذاشته شدند و در تمام نسخه‌های PHP 8.x lint شدند. سورس upstream برای رفع lint تغییر نکرد.
 
-## منبع upstream
-- صفحه رسمی: https://wordpress.org/plugins/duplicator/
-- SVN رسمی: https://plugins.svn.wordpress.org/duplicator/
-- نسخه: 5.3.1
-- مسیر: `vendor/upstream/duplicator-lite/`
-- تعداد فایل طبق Manifest: 1,990
-- Workflow run: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53152281393
-- Snapshot commit (run head): `4bd6ff0b67fdc02a3dfb6804087310f80932b2a2`
-- سیاست: این مسیر snapshot تغییرنیافته upstream است؛ کد MYD بیرون از این مسیر توسعه می‌یابد.
+## شواهد WordPress smoke
 
-## یافته‌های اولیه ممیزی
-- فایل اصلی، نسخه 5.3.1، حداقل PHP 7.4 و WordPress 6.2 را اعلام می‌کند.
-- مجوز اعلام‌شده در هدر و readme، GPLv2 یا بالاتر است؛ فایل `license.txt` متن GPLv2 را دارد.
-- ساختار اصلی شامل `src/Core`, `src/Package`, `src/Libs`, `src/Utils`, `src/Controllers`, `src/Ajax` و `src/RESTPoints` است.
-- وابستگی‌های PHP به‌صورت prefixed در `vendor-prefixed` قرار دارند؛ ممیزی مجوز تک‌تک آن‌ها هنوز کامل نیست.
-- سورس upstream حاوی کدهای مرتبط با AI و AI-ready addon است؛ AI در محصول MYD V1 خارج از Scope باقی می‌ماند. Snapshot اصلی دست‌کاری نمی‌شود و باید در لایه محصول/بسته‌بندی MYD غیرفعال یا مستثنا شود.
-- فایل‌های upstream حاوی برند، URLها و copyright Snap Creek هستند؛ الزامات GPL حفظ noticeها را می‌طلبد. ریبرندینگ رابط محصول نباید به حذف noticeهای حقوقی یا ایجاد ادعای مالکیت بر کد upstream منجر شود.
+Workflow: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53156872116
 
-## ورودی‌های لازم برای ادامه
-1. محیط تست WordPress با PHP و MySQL/MariaDB برای تست‌های integration و end-to-end.
-2. تعیین نام تجاری نهایی محصول پیش از آماده‌سازی بسته‌های فروش.
-3. تطبیق شرایط جاری ژاکت و راست‌چین در زمان انتشار.
+- PHP 7.4 + WordPress 6.2 + MariaDB 10.11: نصب، فعال‌سازی و غیرفعال‌سازی موفق.
+- PHP 8.4 + WordPress latest + MariaDB 10.11: نصب، فعال‌سازی و غیرفعال‌سازی موفق.
 
-## محدودیت اطلاعات
-نسخه Duplicator Pro در اختیار پروژه نیست. قابلیت‌های Pro از مستندات عمومی به‌عنوان نیازمندی استخراج می‌شوند؛ تطبیق رفتاری با سورس Pro انجام نشده است.
+این تست فقط بارگذاری افزونه و چرخه activation/deactivation را می‌سنجد؛ ساخت backup و restore را اثبات نمی‌کند.
 
-## قاعده گزارش‌دهی
-هیچ قابلیت یا تستی تا زمان پیاده‌سازی/اجرای واقعی تکمیل‌شده اعلام نمی‌شود. گزارش تست باید شامل commit SHA، محیط، نسخه‌ها، دستور اجرا و نتیجه واقعی باشد.
+## شواهد provenance و reproducible build
+
+- مستقل‌سازی export رسمی SVN و تطبیق SHA-256: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53156505100
+- تعداد فایل: 1,990؛ checksum تمام فایل‌ها برابر.
+- build قطعی ZIP: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53156923288
+- build دو بار، خروجی byte-identical.
+- SHA-256 آرشیو: 16ce74c69a951b8ac2480f5f38bf0ed3bad520ca9f0cbaa08a129a8e174daf11
+- تعداد entryهای آرشیو: 1,990؛ CRC بررسی شد.
+
+## موجودی وابستگی و دارایی
+
+- 19 package در vendor-prefixed شناسایی شدند.
+- مجوز upstream در شاخه پیش‌فرض مخزن هر package: 18 MIT و یک ISC.
+- نسخه/commit دقیق embedded از snapshot به دست نیامده؛ تطبیق release-level باز است.
+- 167 دارایی ایستا inventory و SHA-256 شدند.
+- برای 10 فایل Font Awesome شواهد مجوز در سربرگ همراه پیدا شد: CSS کد MIT، آیکون CC BY 4.0، فونت SIL OFL 1.1.
+- 157 دارایی دیگر نیازمند provenance/license evidence هستند.
+- SBOM در docs/compliance/generated/sbom.cdx.json است.
+
+## اسناد کلیدی
+
+- معماری جریان upstream: docs/architecture/upstream-data-flow.md
+- دفتر مجوزها: docs/compliance/dependency-license-register.md
+- inventory و SBOM: docs/compliance/generated/
+- ممیزی امنیتی: docs/security/phase-0-static-review.md
+- برنامه بستن فاز صفر: docs/upstream/phase-0-closeout-plan.md
+- ADRها: docs/decisions/
+
+## محدودیت و سیاست
+
+- سورس Duplicator Pro وارد مخزن نشده است؛ قابلیت‌های Pro از مستندات عمومی به‌صورت مستقل پیاده‌سازی خواهند شد.
+- AI در V1 خارج از scope است؛ snapshot upstream تغییر نمی‌کند و AI باید در build محصول MYD غیرفعال باشد.
+- هرگز تست اجرا‌نشده یا مجوز تطبیق‌نیافته به‌عنوان تأییدشده گزارش نمی‌شود.
+- قبل از انتشار تجاری، تطبیق release-level مجوزها و تست adversarial installer باید تکمیل شود.
