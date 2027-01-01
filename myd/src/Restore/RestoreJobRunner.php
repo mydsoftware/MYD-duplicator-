@@ -34,7 +34,7 @@ final class RestoreJobRunner
     }
 
     /** @return array<string,mixed> */
-    public function run($jobId, $archivePath, $stagingDirectory, PdoJsonlDatabaseImporter $databaseImporter = null, $lockTimeout = 1.0)
+    public function run($jobId, $archivePath, $stagingDirectory, PdoJsonlDatabaseImporter $databaseImporter = null, $lockTimeout = 1.0, $targetDatabaseName = null)
     {
         $lockName = hash('sha256', $this->resourceKey) . '.lock';
         $lock = new FileLock($this->lockDirectory . DIRECTORY_SEPARATOR . $lockName);
@@ -73,6 +73,11 @@ final class RestoreJobRunner
             if ($databaseArtifact) {
                 $databaseResult = $databaseImporter->import($stagingDirectory . DIRECTORY_SEPARATOR . '__myd' . DIRECTORY_SEPARATOR . 'database.jsonl');
             }
+            $configRewritten = false;
+            if ($targetDatabaseName !== null) {
+                $this->rewriteStagedDatabaseConfig($stagingDirectory, $targetDatabaseName);
+                $configRewritten = true;
+            }
 
             if (!$this->jobs->transition($jobId, JobState::FINALIZING, JobState::COMPLETED, 100)) {
                 throw new RuntimeException('Restore completed in staging but job finalization failed.');
@@ -82,6 +87,7 @@ final class RestoreJobRunner
                 'database' => $databaseResult,
                 'staging_path' => $stagingDirectory,
                 'database_restored' => $databaseArtifact,
+                'config_rewritten' => $configRewritten,
             );
         } catch (Throwable $e) {
             if ($stagingCreated) { $this->removeTree($stagingDirectory); }
@@ -97,6 +103,37 @@ final class RestoreJobRunner
         } finally {
             $lock->release();
         }
+    }
+
+    private function rewriteStagedDatabaseConfig($stagingDirectory, $databaseName)
+    {
+        if (!is_string($databaseName) || !preg_match('/^[A-Za-z0-9_]{1,64}$/', $databaseName)) {
+            throw new RuntimeException('Staging database name is invalid for wp-config.php rewrite.');
+        }
+        $configPath = $stagingDirectory . DIRECTORY_SEPARATOR . 'wp-config.php';
+        if (is_link($configPath) || !is_file($configPath) || !is_readable($configPath)) {
+            throw new RuntimeException('A regular readable wp-config.php is required to configure the staging database.');
+        }
+        $source = file_get_contents($configPath);
+        if (!is_string($source)) { throw new RuntimeException('Unable to read staged wp-config.php.'); }
+        $rewritten = (new WpConfigRewriter())->rewriteDatabaseName($source, $databaseName);
+        $temporary = dirname($configPath) . DIRECTORY_SEPARATOR . '.myd-wp-config-' . bin2hex(random_bytes(12)) . '.tmp';
+        $backup = dirname($configPath) . DIRECTORY_SEPARATOR . '.myd-wp-config-' . bin2hex(random_bytes(12)) . '.bak';
+        $written = @file_put_contents($temporary, $rewritten, LOCK_EX);
+        if ($written !== strlen($rewritten) || !@chmod($temporary, 0600)) {
+            @unlink($temporary);
+            throw new RuntimeException('Unable to write rewritten staging wp-config.php.');
+        }
+        if (!@rename($configPath, $backup)) {
+            @unlink($temporary);
+            throw new RuntimeException('Unable to protect original staged wp-config.php before replacement.');
+        }
+        if (!@rename($temporary, $configPath)) {
+            @rename($backup, $configPath);
+            @unlink($temporary);
+            throw new RuntimeException('Unable to install rewritten staged wp-config.php.');
+        }
+        @unlink($backup);
     }
 
     private function removeTree($directory)
