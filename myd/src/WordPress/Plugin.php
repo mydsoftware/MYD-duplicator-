@@ -10,16 +10,17 @@ final class Plugin
         if (self::$registered) { return; }
         self::$registered = true;
         add_action('admin_menu', array(__CLASS__, 'registerAdminPage'));
+        AdminOperations::register();
     }
 
     public static function registerAdminPage()
     {
         add_management_page(
-            __('MYD Duplicator Core', 'duplicator'),
-            __('MYD Duplicator Core', 'duplicator'),
+            __('MYD Duplicator', 'duplicator'),
+            __('MYD Duplicator', 'duplicator'),
             'manage_options',
             'myd-duplicator-core',
-            array(__CLASS__, 'renderAdminPage')
+            array('MYD\\Duplicator\\WordPress\\AdminOperations', 'renderAdminPage')
         );
     }
 
@@ -38,7 +39,7 @@ final class Plugin
 
         echo '<div class="wrap">';
         echo '<h1>' . esc_html__('MYD Duplicator Core', 'duplicator') . '</h1>';
-        echo '<p>' . esc_html__('Read-only runtime diagnostics. Backup and restore operations are not exposed by this page.', 'duplicator') . '</p>';
+        echo '<p>' . esc_html__('Runtime diagnostics and protected backup/restore operations.', 'duplicator') . '</p>';
         echo '<table class="widefat striped"><tbody>';
         foreach ($checks as $label => $passed) {
             echo '<tr><th scope="row">' . esc_html($label) . '</th><td>';
