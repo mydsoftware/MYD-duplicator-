@@ -60,6 +60,7 @@
 - [x] رد traversal، duplicate path، symlink archive و overwrite.
 - [x] import دیتابیس در batchهای محدود به staging schema خالی؛ import کامل schema اتمیک نیست.
 - [x] RestoreJobRunner برای staged restore، failure state و site lock.
+- [x] WordPress full-site backup و staged restore واقعی در CI روی WP 6.2/PHP 7.4 و WP latest/PHP 8.4.
 - [ ] rollback/cleanup تراکنشی کل restore و resume پس از interruption.
 - [ ] dry-run اختلاف محیط مقصد و deployment نهایی WordPress.
 
@@ -68,6 +69,7 @@
 - [ ] نگاشت filesystem path و URL variants.
 - [x] URL exact replacement برای ستون‌های CHAR/VARCHAR/TEXT با parser serialization مستقل از unserialize.
 - [x] dry-run، گزارش ردیف/مقدار و optimistic conflict check.
+- [x] URL migration روی دیتابیس WordPress واقعی در staging، شامل optionهای serialized.
 - [ ] UI/WordPress integration، stop/resume و گزارش before/after کامل.
 
 ## فازبندی داخلی
@@ -84,7 +86,7 @@
 3. Full / Files-only / DB-only خروجی قابل اعتبارسنجی بسازند.
 4. manifest deterministic و checksum verification قابل تکرار باشد.
 5. archive مخرب، traversal، symlink، duplicate path و bomb رد شوند.
-6. Restore روی سایت آزمایشی و مقصد تغییر دامنه با گزارش کامل انجام شود.
+6. [x] WordPress full backup/restore در staging و URL migration روی DB staging در CI؛ [ ] deployment واقعی روی مقصد تغییر دامنه و rewrite فایل‌ها.
 7. interruption و restart منجر به corruption یا overwrite خاموش نشود.
 8. تست‌های PHP 7.4 تا نسخه‌های هدف و WordPress integration سبز باشند.
 9. upstream snapshot بدون تغییر بماند.
@@ -98,7 +100,7 @@
 - [x] 1D MySQL/MariaDB JSONL dump/import.
 - [x] 1E staged ZIP extraction، RestoreJobRunner و database staging import.
 - [x] 1F URL dry-run/apply و serialized value rewrite برای ساختارهای پشتیبانی‌شده.
-- [ ] فاز هنوز بسته نیست؛ موارد باز در معیارهای پذیرش و بخش‌های بالا مشخص شده‌اند.
+- [ ] فاز هنوز بسته نیست؛ live deployment، async worker، checkpoint/recovery، DupArchive، full adversarial ZIP و performance gates باز هستند.
 
 ## معیارهای پذیرش — وضعیت واقعی
 1. [x] persistence job، BackupJobRunner/RestoreJobRunner هم‌زمان و multi-process FileLock/optimistic transition؛ distributed lock و lease/recovery هنوز خارج از پیاده‌سازی فعلی است.
@@ -108,7 +110,7 @@
 5. [ ] adversarial ZIP matrix کامل شامل symlink و archive bomb.
 6. [ ] restore واقعی یک WordPress site روی مقصد تغییر دامنه.
 7. [ ] interruption/restart، rollback و recovery کامل.
-8. [x] Core 44 tests + Database 22 integration tests روی PHP 7.4/8.2/8.4 و WordPress wrapper activation/admin diagnostics smoke سبز؛ WordPress Backup/Restore E2E باقی است.
+8. [x] Core 45 tests + Database 33 integration tests روی PHP 7.4/8.2/8.4 و WordPress E2E با 11 assertion روی WP 6.2/PHP 7.4 و WP latest/PHP 8.4 سبز است.
 9. [x] snapshot upstream در تغییرات این شاخه دست‌نخورده مانده است.
 10. [ ] ممیزی نهایی و feature/docs evidence پس از بستن موارد باز.
 
