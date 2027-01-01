@@ -119,7 +119,7 @@ final class AdminOperations
         try {
             $filename = isset($_POST['archive']) ? sanitize_text_field(wp_unslash($_POST['archive'])) : '';
             $targetDatabase = isset($_POST['target_database']) ? sanitize_text_field(wp_unslash($_POST['target_database'])) : '';
-            if (!preg_match('/^[A-Za-z0-9_]{1,64}$/', $targetDatabase) || !defined('DB_NAME') || hash_equals((string) DB_NAME, $targetDatabase)) {
+            if (!preg_match('/^[A-Za-z0-9_]{1,64}$/', $targetDatabase) || !defined('DB_NAME') || strcasecmp((string) DB_NAME, $targetDatabase) === 0) {
                 throw new RuntimeException('A separate staging database name is required; the live database is not an allowed target.');
             }
             $archive = self::storage()->archivePath($filename);
@@ -143,7 +143,7 @@ final class AdminOperations
 
     public static function handleDownload()
     {
-        if (!current_user_can('manage_options')) { wp_die(esc_html__('You are not allowed to download backups.', 'duplicator'), 403); }
+        if (!current_user_can('manage_options')) { wp_die(esc_html__('You are not allowed to download backups.', 'duplicator'), '', array('response' => 403)); }
         $filename = isset($_GET['archive']) ? sanitize_text_field(wp_unslash($_GET['archive'])) : '';
         check_admin_referer('myd-duplicator-download-' . $filename);
         try {
@@ -157,13 +157,13 @@ final class AdminOperations
             readfile($path);
             exit;
         } catch (Throwable $e) {
-            wp_die(esc_html($e->getMessage()), 400);
+            wp_die(esc_html($e->getMessage()), '', array('response' => 400));
         }
     }
 
     private static function authorize($nonceAction)
     {
-        if (!current_user_can('manage_options')) { wp_die(esc_html__('You are not allowed to perform this operation.', 'duplicator'), 403); }
+        if (!current_user_can('manage_options')) { wp_die(esc_html__('You are not allowed to perform this operation.', 'duplicator'), '', array('response' => 403)); }
         check_admin_referer($nonceAction);
     }
 
@@ -176,7 +176,9 @@ final class AdminOperations
         $host = DB_HOST;
         $dsn = '';
         if (strpos($host, '/') !== false) {
-            $dsn = 'mysql:unix_socket=' . $host . ';dbname=' . $databaseName . ';charset=utf8mb4';
+            $socket = $host;
+            if (preg_match('/^[^:]+:(\\/.*)$/', $host, $socketMatch)) { $socket = $socketMatch[1]; }
+            $dsn = 'mysql:unix_socket=' . $socket . ';dbname=' . $databaseName . ';charset=utf8mb4';
         } else {
             $port = null;
             if (preg_match('/^\\[([^]]+)\\](?::([0-9]+))?$/', $host, $match)) {
