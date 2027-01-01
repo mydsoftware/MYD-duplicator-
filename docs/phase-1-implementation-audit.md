@@ -12,7 +12,8 @@ PR: #4 — Draft
 ## شواهد قابل بازتولید
 - Core: 45 تست در هر یک از PHP 7.4، 8.2 و 8.4 — Run 53186304525.
 - Database: 45 core + 34 integration tests در هر نسخه PHP — Run 53186304719.
-- WordPress E2E: 28 assertion در هر دو ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest — Run 53188585187.
+- WordPress E2E: 34 assertion در هر دو ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest — Run 53189563669.
+- Core: 45 تست در هر نسخه PHP 7.4/8.2/8.4 شامل recent job listing — Run 53189328864.
 - Core: 45 تست در هر نسخه PHP 7.4/8.2/8.4 — Run 53188222130.
 - SVN snapshot زیر vendor/upstream/duplicator-lite در تغییرات شاخه دست‌نخورده باقی مانده است.
 
@@ -22,13 +23,14 @@ PR: #4 — Draft
 - استخراج فقط به staging directory جدید، بدون overwrite.
 - Database import فقط به schema staging کاملاً خالی؛ وجود table یا view موجب رد preflight می‌شود.
 - Database import با Prepared Statement و batch transactions.
-- Job persistence با optimistic version transitions و FileLock بین processها.
+- Job persistence با optimistic version transitions، recent job listing و FileLock بین processها.
+- Backup/Restore از طریق WP-Cron صف‌بندی می‌شوند؛ worker callback و job status listing پیاده‌سازی شده و lock contention retry زمان‌بندی می‌شود.
 - عملیات Admin فقط با `manage_options` و nonce، از مسیر `admin_post_*`؛ دانلود نیز با capability/nonce و archive basename مجاز کنترل می‌شود.
 - Private storage با بررسی خروج از `ABSPATH` و permission هدف 0700؛ مسیر قابل تنظیم با `MYD_DUPLICATOR_PRIVATE_DIR`.
 - خطاهای Backup/Restore به وضعیت failed منتقل می‌شوند و lock در finally آزاد می‌شود.
 
 ## محدودیت‌های فنی مهم
-1. BackupJobRunner و RestoreJobRunner synchronous هستند؛ queue، async worker، lease/heartbeat، cancellation و resume وجود ندارد.
+1. WP-Cron queue و worker callback اضافه شده، اما هر job داخل یک درخواست cron به‌صورت synchronous اجرا می‌شود؛ worker مستقل CLI/daemon، lease/heartbeat، bounded retry، stale-job recovery، cancellation و resume وجود ندارد.
 2. RestoreJobRunner فقط staging ایجاد می‌کند؛ فایل‌ها را روی document root زنده deploy نمی‌کند.
 3. wp-config.php، filesystem paths، URL variants و permissions مقصد در restore نهایی rewrite نمی‌شوند.
 4. Database importer کل schema را اتمیک restore نمی‌کند؛ DDLهای MySQL implicit commit دارند. پس از خطا، staging database را حذف و از نو بسازید.
@@ -44,7 +46,7 @@ PR: #4 — Draft
 
 ## Release gates باقی‌مانده
 - Live restore/deployment روی مقصد تغییر دامنه با rollback و recovery.
-- Async worker و interruption recovery.
+- worker مستقل/قابل‌بازیابی، lease/heartbeat و interruption recovery؛ WP-Cron worker اولیه موجود است.
 - DupArchive و تکمیل adversarial ZIP matrix.
 - Large-site/large-database و resource-budget tests.
 - تکمیل تست HTTP و UX عملیات مدیریتی WordPress، مشاهده jobها و اجرای async.
