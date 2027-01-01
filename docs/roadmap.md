@@ -11,7 +11,7 @@
 **خروجی:** گزارش ممیزی، نسخه مبنا، inventory/SBOM، نقشه معماری، ADRها و backlog ریسک‌های باز.
 
 ## فاز 1 — هسته قابل اتکا
-**وضعیت:** در حال اجرا؛ هسته Backup، ZIP، MySQL/MariaDB dump/import، staged extraction و URL migration primitives پیاده‌سازی شده‌اند. WordPress end-to-end، DupArchive، checkpoint/recovery و تست adversarial کامل هنوز باز هستند. برنامه اجرایی و معیارهای خروج: docs/phase-1-plan.md. پیگیری: Issue #3 و PR #4.
+**وضعیت:** در حال اجرا؛ هسته Backup، ZIP، MySQL/MariaDB dump/import، staged extraction و URL migration primitives پیاده‌سازی شده‌اند. WP activation smoke سبز است؛ اما Backup/Restore end-to-end، WordPress admin operations، DupArchive، checkpoint/recovery و تست adversarial کامل هنوز باز هستند. برنامه اجرایی و معیارهای خروج: docs/phase-1-plan.md. پیگیری: Issue #3 و PR #4.
 - Backup Job lifecycle، صف و قفل هم‌زمانی.
 - اسکن فایل‌ها و دیتابیس، فیلترها و انتخاب محتوا.
 - Archive engine، قطعه‌بندی، مدیریت حافظه و ادامه‌پذیری.
