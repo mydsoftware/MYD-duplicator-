@@ -80,9 +80,13 @@
 - [x] private storage خارج از `ABSPATH` با permission هدف 0700 و نام‌گذاری/اعتبارسنجی محدود آرشیو.
 - [x] Backup کامل از طریق BackupJobRunner و حذف جدول job-control از dump.
 - [x] staged restore به دایرکتوری جدید و database از قبل ایجادشده و خالی؛ رد دیتابیس زنده.
+- [x] صف‌بندی jobهای Backup/Restore با WP-Cron و worker callback مبتنی بر job ID.
+- [x] صفحه وضعیت 20 job اخیر با status/progress/error و retry زمان‌بندی‌شده هنگام lock contention.
 - [x] تست callback-level برای رد کاربر ناشناس، nonce مفقود و نبود endpointهای nopriv.
 - [ ] تست HTTP واقعی برای درخواست معتبر، redirect، دانلود و رفتار مرورگر.
-- [ ] UI مشاهده وضعیت/پیشرفت و مدیریت jobها؛ اجرای async worker، lease/heartbeat و resume.
+- [ ] اجرای واقعی cron در محیط staging با DISABLE_WP_CRON و system cron.
+- [x] UI مشاهده وضعیت jobها و progress پایه؛ worker اولیه WP-Cron.
+- [ ] worker مستقل CLI/daemon، lease/heartbeat، bounded retry، stale-job recovery، cancellation و checkpoint/resume.
 - [ ] retention، quota، free-space guard و cleanup خودکار.
 
 جزئیات: `docs/wordpress/admin-operations.md`. این تحویل به معنی live deployment نیست.
