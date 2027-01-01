@@ -50,6 +50,7 @@ require_once __DIR__ . '/backup-scan.php';
 require_once __DIR__ . '/hasher.php';
 require_once __DIR__ . '/archive.php';
 require_once __DIR__ . '/restore.php';
+require_once __DIR__ . '/lock-concurrency.php';
 
 $machine = new JobStateMachine();
 check($machine->transition(JobState::PENDING, JobState::SCANNING) === JobState::SCANNING, 'valid job transition');
