@@ -62,12 +62,10 @@ jobs:
       - name: Activate and verify plugin
         run: |
           wp plugin activate duplicator --path="$RUNNER_TEMP/wp"
-          STATUS="$(wp plugin get duplicator --field=status --path="$RUNNER_TEMP/wp")"
-          test "$STATUS" = "active"
+          wp plugin list --status=active --field=name --format=csv --path="$RUNNER_TEMP/wp" | grep -Fxq duplicator
           wp plugin list --path="$RUNNER_TEMP/wp" --format=table
       - name: Deactivate and verify plugin
         run: |
           wp plugin deactivate duplicator --path="$RUNNER_TEMP/wp"
-          STATUS="$(wp plugin get duplicator --field=status --path="$RUNNER_TEMP/wp")"
-          test "$STATUS" = "inactive"
+          wp plugin list --status=inactive --field=name --format=csv --path="$RUNNER_TEMP/wp" | grep -Fxq duplicator
           echo "WordPress activation/deactivation smoke test passed."
