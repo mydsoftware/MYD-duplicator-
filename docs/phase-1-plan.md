@@ -107,7 +107,7 @@
 3. Full / Files-only / DB-only خروجی قابل اعتبارسنجی بسازند.
 4. manifest deterministic و checksum verification قابل تکرار باشد.
 5. archive مخرب، traversal، symlink، duplicate path و bomb رد شوند.
-6. [x] WordPress full backup/restore در staging و URL migration روی DB staging در CI؛ [ ] deployment واقعی روی مقصد تغییر دامنه و rewrite فایل‌ها.
+6. [x] WordPress full backup/restore در staging و URL migration روی DB staging در CI؛ [ ] deployment واقعی روی مقصد، rewrite فایل‌های واقعی، custom path constants و rollback.
 7. interruption و restart منجر به corruption یا overwrite خاموش نشود.
 8. تست‌های PHP 7.4 تا نسخه‌های هدف و WordPress integration سبز باشند.
 9. upstream snapshot بدون تغییر بماند.
