@@ -42,7 +42,7 @@
 - [x] JobState و JobStateMachine پیاده‌سازی شدند.
 - [x] FileLock اولیه با timeout و کنترل symlink/inode پیاده‌سازی شد.
 - [x] Manifest نسخه‌دار با path validation، serialization قطعی و SHA-256 verification پیاده‌سازی شد.
-- [x] تست‌های اولیه روی PHP 7.4، 8.2 و 8.4 اجرا شدند؛ Run: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53159580838 — هر سه job موفق، 16 تست در هر نسخه.
+- [x] تست‌های اولیه روی PHP 7.4، 8.2 و 8.4 اجرا شدند؛ Run: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53159580838 — هر سه job موفق، 18 تست در هر نسخه؛ Run تکمیلی 53159662727 نیز هر سه job را با 18 تست موفق اجرا کرد (54 اجرای تست، صفر شکست).
 - [ ] Backup pipeline، archive adapter، database dump/restore، restore و migration هنوز پیاده‌سازی نشده‌اند.
 - PR Draft: https://github.com/mydsoftware/MYD-duplicator-/pull/4
 - Issue پیگیری: https://github.com/mydsoftware/MYD-duplicator-/issues/3
