@@ -1,0 +1,4065 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:e1f8f6e5-8f73-4a76-b78d-967ec745da3c",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2027-01-01T15:08:11Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "MYD-Duplicator-Lite-5.3.1",
+      "name": "Duplicator Lite upstream snapshot",
+      "version": "5.3.1",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-or-later"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "myd:inventoryScope",
+        "value": "Vendored upstream, prefixed PHP packages and static assets"
+      },
+      {
+        "name": "myd:completeness",
+        "value": "Inventory baseline; package versions and several third-party licenses remain unverified"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/andreamk/jsonserialize",
+      "name": "andreamk/jsonserialize",
+      "purl": "pkg:composer/andreamk/jsonserialize",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/andreamk/jsonserialize"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/dragonmantank/cron-expression",
+      "name": "dragonmantank/cron-expression",
+      "purl": "pkg:composer/dragonmantank/cron-expression",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/dragonmantank/cron-expression"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "10"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/guzzlehttp/guzzle",
+      "name": "guzzlehttp/guzzle",
+      "purl": "pkg:composer/guzzlehttp/guzzle",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/guzzlehttp/guzzle"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "48"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/guzzlehttp/promises",
+      "name": "guzzlehttp/promises",
+      "purl": "pkg:composer/guzzlehttp/promises",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/guzzlehttp/promises"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "16"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/guzzlehttp/psr7",
+      "name": "guzzlehttp/psr7",
+      "purl": "pkg:composer/guzzlehttp/psr7",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/guzzlehttp/psr7"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "32"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/paragonie/constant_time_encoding",
+      "name": "paragonie/constant_time_encoding",
+      "purl": "pkg:composer/paragonie/constant_time_encoding",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/paragonie/constant_time_encoding"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "11"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/paragonie/random_compat",
+      "name": "paragonie/random_compat",
+      "purl": "pkg:composer/paragonie/random_compat",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/paragonie/random_compat"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/phpseclib/phpseclib",
+      "name": "phpseclib/phpseclib",
+      "purl": "pkg:composer/phpseclib/phpseclib",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/phpseclib/phpseclib"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "339"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/psr/cache",
+      "name": "psr/cache",
+      "purl": "pkg:composer/psr/cache",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/psr/cache"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/psr/http-client",
+      "name": "psr/http-client",
+      "purl": "pkg:composer/psr/http-client",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/psr/http-client"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/psr/http-factory",
+      "name": "psr/http-factory",
+      "purl": "pkg:composer/psr/http-factory",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/psr/http-factory"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/psr/http-message",
+      "name": "psr/http-message",
+      "purl": "pkg:composer/psr/http-message",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/psr/http-message"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/psr/log",
+      "name": "psr/log",
+      "purl": "pkg:composer/psr/log",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/psr/log"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "11"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/ralouphie/getallheaders",
+      "name": "ralouphie/getallheaders",
+      "purl": "pkg:composer/ralouphie/getallheaders",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/ralouphie/getallheaders"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/rmccue/requests",
+      "name": "rmccue/requests",
+      "purl": "pkg:composer/rmccue/requests",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/rmccue/requests"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "69"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/symfony/deprecation-contracts",
+      "name": "symfony/deprecation-contracts",
+      "purl": "pkg:composer/symfony/deprecation-contracts",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/symfony/deprecation-contracts"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/symfony/polyfill-iconv",
+      "name": "symfony/polyfill-iconv",
+      "purl": "pkg:composer/symfony/polyfill-iconv",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/symfony/polyfill-iconv"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "59"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/symfony/polyfill-mbstring",
+      "name": "symfony/polyfill-mbstring",
+      "purl": "pkg:composer/symfony/polyfill-mbstring",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/symfony/polyfill-mbstring"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "10"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/symfony/polyfill-php80",
+      "name": "symfony/polyfill-php80",
+      "purl": "pkg:composer/symfony/polyfill-php80",
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor-prefixed/symfony/polyfill-php80"
+        },
+        {
+          "name": "myd:versionStatus",
+          "value": "not-declared-in-vendored-package-metadata"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified-from-vendored-evidence"
+        },
+        {
+          "name": "myd:fileCount",
+          "value": "8"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:c74099d10d439169822f3ff7e1b11f583530d55a4e5b23101a11f5ed657c6582",
+      "name": "aireadyaddon.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c74099d10d439169822f3ff7e1b11f583530d55a4e5b23101a11f5ed657c6582"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/aireadyaddon/assets/css/aireadyaddon.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:7e6817b19a060eebfaed7b6fcc8ec6a8ad86d8c3f62b67d136ef251a50114a6c",
+      "name": "aireadyaddon.min.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e6817b19a060eebfaed7b6fcc8ec6a8ad86d8c3f62b67d136ef251a50114a6c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/aireadyaddon/assets/css/aireadyaddon.min.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:a15bd50fb68557b0bee5743078eb8e7c2ee872409150f522b510c137973438a6",
+      "name": "dupcloudaddon.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a15bd50fb68557b0bee5743078eb8e7c2ee872409150f522b510c137973438a6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/dupcloudaddon/assets/css/dupcloudaddon.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:5875ada8fa455d6d63a02cb99d22dabc9b493aa056ba1ff928d063a26218e7ad",
+      "name": "dupcloudaddon.min.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5875ada8fa455d6d63a02cb99d22dabc9b493aa056ba1ff928d063a26218e7ad"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/dupcloudaddon/assets/css/dupcloudaddon.min.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:813986db5110661e41f9620db63cda7aa1d3d1af97ab6dedddb6667abfe9cce2",
+      "name": "litebase.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "813986db5110661e41f9620db63cda7aa1d3d1af97ab6dedddb6667abfe9cce2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/build/js/litebase.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:b836e11929b7373e4dfe6281e4ca7e7bd65a5d22e37d08364315a47a1bec3eb1",
+      "name": "litebase.min.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b836e11929b7373e4dfe6281e4ca7e7bd65a5d22e37d08364315a47a1bec3eb1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/build/js/litebase.min.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:9bc6d01f97b84e9f344a9095096963d2df0411c007699bab501299cfdb8ad1b2",
+      "name": "icon-full.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9bc6d01f97b84e9f344a9095096963d2df0411c007699bab501299cfdb8ad1b2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/css/images/icon-full.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:0ae480ccefbd2f1e4464b661cc1d0a77080d7693965e9286f4a2486c7e50cde1",
+      "name": "icon-none.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0ae480ccefbd2f1e4464b661cc1d0a77080d7693965e9286f4a2486c7e50cde1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/css/images/icon-none.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:a4b55bd97de5b6360e1e9ec08492c1635648a62a9de56781561f6f8d92787c41",
+      "name": "icon-partial.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a4b55bd97de5b6360e1e9ec08492c1635648a62a9de56781561f6f8d92787c41"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/css/images/icon-partial.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:2bcedea195104ebdc4abc77261d7747e039e92dcd148215ae6cbc2962cfe84b1",
+      "name": "litebase-global.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2bcedea195104ebdc4abc77261d7747e039e92dcd148215ae6cbc2962cfe84b1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/css/litebase-global.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:0a46355cafc087595917284f13f167f90332eb5417c670612db80597395164d6",
+      "name": "litebase-global.min.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0a46355cafc087595917284f13f167f90332eb5417c670612db80597395164d6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/css/litebase-global.min.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:7d13a32de7ab7ff7c4370ef96113970a1524297e906ceec4af7e05f47a45b151",
+      "name": "litebase.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7d13a32de7ab7ff7c4370ef96113970a1524297e906ceec4af7e05f47a45b151"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/css/litebase.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:0f744dce9fccdc552b3bb4a6ef734ec43d76bcc06fe9018349945ae2eeaed310",
+      "name": "litebase.min.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0f744dce9fccdc552b3bb4a6ef734ec43d76bcc06fe9018349945ae2eeaed310"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/css/litebase.min.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:27b6f22b6a91aae6104c103a546ed242e45b87bc66b1a66a936966a7736b3e6e",
+      "name": "plugin-activelayer.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "27b6f22b6a91aae6104c103a546ed242e45b87bc66b1a66a936966a7736b3e6e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-activelayer.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:d4e2664b713e0bb9e3e5c7d4115b83726e86b2a5d7f41cb7bb6bb3a2fd523289",
+      "name": "plugin-affwp.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d4e2664b713e0bb9e3e5c7d4115b83726e86b2a5d7f41cb7bb6bb3a2fd523289"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-affwp.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:d535b743e6245adccc648e8f791d30344188ed13298a467f6212bd727e23e198",
+      "name": "plugin-aioseo.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d535b743e6245adccc648e8f791d30344188ed13298a467f6212bd727e23e198"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-aioseo.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:2fbb72647b26cf385f04cbcab297423d3e58fc79a2399ad8bca893a538ac0af0",
+      "name": "plugin-db-reset.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2fbb72647b26cf385f04cbcab297423d3e58fc79a2399ad8bca893a538ac0af0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-db-reset.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:50468c4f3031a6cc848fb2a42de0eb079991e08fe2547526f40145fa406a0090",
+      "name": "plugin-edd.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "50468c4f3031a6cc848fb2a42de0eb079991e08fe2547526f40145fa406a0090"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-edd.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:0d1d1d826c2a2c5744486d52db6a6c463cc9d421c19ae24c70f6b262249577e6",
+      "name": "plugin-mi.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0d1d1d826c2a2c5744486d52db6a6c463cc9d421c19ae24c70f6b262249577e6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-mi.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:b6cccb6e2676bb421dcbb9bd2d45d145bce7e4b303204ff42768fcd616bbcdd4",
+      "name": "plugin-om.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b6cccb6e2676bb421dcbb9bd2d45d145bce7e4b303204ff42768fcd616bbcdd4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-om.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:1ae0a3a5602ceea184ebdba07ebc21370fad7882f623bd0901f2fda0fea5173c",
+      "name": "plugin-pushengage.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1ae0a3a5602ceea184ebdba07ebc21370fad7882f623bd0901f2fda0fea5173c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-pushengage.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:090d92fed0c726a16f601ec2123cca83febec24a424a05221d5e8498c647ae64",
+      "name": "plugin-rp.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "090d92fed0c726a16f601ec2123cca83febec24a424a05221d5e8498c647ae64"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-rp.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:25c5adca0773dc0f6426b7e3433d7a8acf93c30860afb6c7d68564bd5994a65a",
+      "name": "plugin-sb-fb.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "25c5adca0773dc0f6426b7e3433d7a8acf93c30860afb6c7d68564bd5994a65a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-sb-fb.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:85e6d114df355b22b4034718b3ae728d7b8096e14a3280d31a351ccef6e5ee64",
+      "name": "plugin-sb-instagram.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "85e6d114df355b22b4034718b3ae728d7b8096e14a3280d31a351ccef6e5ee64"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-sb-instagram.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:55cae367ba47ba70cf0b120faeb7f8ae202cacc2086a79cae2861a9ff0eee615",
+      "name": "plugin-sb-twitter.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "55cae367ba47ba70cf0b120faeb7f8ae202cacc2086a79cae2861a9ff0eee615"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-sb-twitter.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:c2571a3729fc34cdb551a39dbdae225be8b2ee399373ab33f478651de9457d0e",
+      "name": "plugin-sb-youtube.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c2571a3729fc34cdb551a39dbdae225be8b2ee399373ab33f478651de9457d0e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-sb-youtube.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:4db39b0261f14e3d40e3d03eca6ac646995c2e8a5becf7efef8019b2209033e3",
+      "name": "plugin-search-and-replace.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4db39b0261f14e3d40e3d03eca6ac646995c2e8a5becf7efef8019b2209033e3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-search-and-replace.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:9ba601cf49e62308a3ac9c3214359e3e1df61947749ea84de1e1567aeeb06f1c",
+      "name": "plugin-searchwp.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9ba601cf49e62308a3ac9c3214359e3e1df61947749ea84de1e1567aeeb06f1c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-searchwp.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:da98d1ae345ce36534bb2587e2fbcce733cba6d740d1835675ca0731af3ba966",
+      "name": "plugin-seedprod.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "da98d1ae345ce36534bb2587e2fbcce733cba6d740d1835675ca0731af3ba966"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-seedprod.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:f5c5adac958ff97f60c881e4b6ae28f7001ef7734bcda7d63a43105c3b34e7e6",
+      "name": "plugin-smtp.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f5c5adac958ff97f60c881e4b6ae28f7001ef7734bcda7d63a43105c3b34e7e6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-smtp.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:0e010f4a74da18b262781f82c291181828dd4e97cea11ee0d810fb6dd0f6bb0d",
+      "name": "plugin-sugarcalendar.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0e010f4a74da18b262781f82c291181828dd4e97cea11ee0d810fb6dd0f6bb0d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-sugarcalendar.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:d4d4e31a976bf18ad6c1b80346ff672ceee1ba05e35385002ae6ad405e4b4ecd",
+      "name": "plugin-trustpulse.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d4d4e31a976bf18ad6c1b80346ff672ceee1ba05e35385002ae6ad405e4b4ecd"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-trustpulse.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:114ce9f5ef5529d7bd22b007c792fe0451212c4a503478fb085dab1b99a3d78f",
+      "name": "plugin-uncanny-automator.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "114ce9f5ef5529d7bd22b007c792fe0451212c4a503478fb085dab1b99a3d78f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-uncanny-automator.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:bdf54ed4b11f671bf0495c8ba2a8858fff16259ec1293f960f5669320bd1a3f0",
+      "name": "plugin-universally.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bdf54ed4b11f671bf0495c8ba2a8858fff16259ec1293f960f5669320bd1a3f0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-universally.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:598993797857bb7059400863120c7c3169e17b4012c293c065efce58ebbcab31",
+      "name": "plugin-wp-simple-pay.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "598993797857bb7059400863120c7c3169e17b4012c293c065efce58ebbcab31"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-wp-simple-pay.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:2f9e9fc7ed3f38a764a35e4c6236515a991bc54954ccbec61d343281bae915b6",
+      "name": "plugin-wpcode.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2f9e9fc7ed3f38a764a35e4c6236515a991bc54954ccbec61d343281bae915b6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-wpcode.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:43218c0042537ef4723d550e60a6ff6825ff39c7c530400459ffad94ec1b1fd6",
+      "name": "plugin-wpconsent.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "43218c0042537ef4723d550e60a6ff6825ff39c7c530400459ffad94ec1b1fd6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-wpconsent.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:88c1f3e7a408030620aebaf5bbf844d524697a4894f1a9e1cb53db91425d247b",
+      "name": "plugin-wpforms.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "88c1f3e7a408030620aebaf5bbf844d524697a4894f1a9e1cb53db91425d247b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-wpforms.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:126adef1872b1744d02c1ab95aa9a6e04e3bf9241e29bbe15550ee1d8323811e",
+      "name": "plugin-wpvibe.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "126adef1872b1744d02c1ab95aa9a6e04e3bf9241e29bbe15550ee1d8323811e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/plugin-wpvibe.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:b27039a3a49c81d64b30bb40489ae4080feab285c9afbae291ff854eac63a727",
+      "name": "team.jpeg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b27039a3a49c81d64b30bb40489ae4080feab285c9afbae291ff854eac63a727"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/about/team.jpeg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:1a129c805975a6a882e8be08ac6fca05656db1f1b942fd5e566b052bb0484fb0",
+      "name": "aws-compatible.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1a129c805975a6a882e8be08ac6fca05656db1f1b942fd5e566b052bb0484fb0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/storages/aws-compatible.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:1f52a1d5f3c11d1452aac763e53ca9e74d6635298feb077059903595ca408206",
+      "name": "aws.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1f52a1d5f3c11d1452aac763e53ca9e74d6635298feb077059903595ca408206"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/storages/aws.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:50132b43fbc4550cdc571883a70dee67005e402ae7ead1b3eb499aa2e4880fc9",
+      "name": "backblaze.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "50132b43fbc4550cdc571883a70dee67005e402ae7ead1b3eb499aa2e4880fc9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/storages/backblaze.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:18cb01987be4cd294a8d059aac8014f24e2a7fb95a7af0f1b789b496bc714fe0",
+      "name": "cloudflare.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "18cb01987be4cd294a8d059aac8014f24e2a7fb95a7af0f1b789b496bc714fe0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/storages/cloudflare.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:8ec47767e3b2e6a73dc88be16c4ebae50e13c4b884ece19f040eda5b7273256a",
+      "name": "digital-ocean.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ec47767e3b2e6a73dc88be16c4ebae50e13c4b884ece19f040eda5b7273256a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/storages/digital-ocean.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:cf4cada8b085e064cc3d8fa93b1d7b718db8e0bfdb7798031ccfa79c146a036b",
+      "name": "dreamhost.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cf4cada8b085e064cc3d8fa93b1d7b718db8e0bfdb7798031ccfa79c146a036b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/storages/dreamhost.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:db130adef561b2017768d20d371feda6cf793738b52729d413045751c959f071",
+      "name": "dropbox.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "db130adef561b2017768d20d371feda6cf793738b52729d413045751c959f071"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/storages/dropbox.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:63610cff509a69db6ebd33077529b8474874b8e99a577bfb8700ecf457cf3abc",
+      "name": "google-cloud.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "63610cff509a69db6ebd33077529b8474874b8e99a577bfb8700ecf457cf3abc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/storages/google-cloud.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:3d14c519af7b2252c512d0113759c2ff5ea22ff99bf52de0e4421af5b87c3ad4",
+      "name": "google-drive.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3d14c519af7b2252c512d0113759c2ff5ea22ff99bf52de0e4421af5b87c3ad4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/storages/google-drive.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:dfd0e01245b5cca99a530fd5b6726f8148359a45476f41a89f23d30eb6e40aa5",
+      "name": "network-wired-secure.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dfd0e01245b5cca99a530fd5b6726f8148359a45476f41a89f23d30eb6e40aa5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/storages/network-wired-secure.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:b92eaa1e26b5902e8f692bd20e942584b1e47ba39e8a5a169e38c7803276e1f0",
+      "name": "network-wired.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b92eaa1e26b5902e8f692bd20e942584b1e47ba39e8a5a169e38c7803276e1f0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/storages/network-wired.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:84cf62aa8f7846ac62fa282f2b5912573b92a5111dec1e1227bec95789b0ef90",
+      "name": "onedrive.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "84cf62aa8f7846ac62fa282f2b5912573b92a5111dec1e1227bec95789b0ef90"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/storages/onedrive.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:cddb444e325ca31246aafdd58016d396262c5e6b7616fd2da3a03df7ee403e1b",
+      "name": "vultr.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cddb444e325ca31246aafdd58016d396262c5e6b7616fd2da3a03df7ee403e1b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/storages/vultr.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:883f13dac3566676422f663b091482e3fe848d004db3cf1172bb4de997c323dd",
+      "name": "wasabi.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "883f13dac3566676422f663b091482e3fe848d004db3cf1172bb4de997c323dd"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/storages/wasabi.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:28743c08053771e7d78f092b140590707bfaa8d2690f04b6ab78cf616a9dcd0b",
+      "name": "db-reset-plugin.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "28743c08053771e7d78f092b140590707bfaa8d2690f04b6ab78cf616a9dcd0b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/tools/db-reset-plugin.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:22f97af93b287587766bba505cf510ad54cfb3395093d3166871c2a970206e03",
+      "name": "cloud-backups.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "22f97af93b287587766bba505cf510ad54cfb3395093d3166871c2a970206e03"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/welcome/cloud-backups.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:f78a42fd638e0c78be12d4a1a52a82b9ab65bafff4c020f5d0ad11b6a1a9777f",
+      "name": "file-and-database-filters.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f78a42fd638e0c78be12d4a1a52a82b9ab65bafff4c020f5d0ad11b6a1a9777f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/welcome/file-and-database-filters.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:2c078290198c1acc894f6db2519ff16df79d08a36d6bc70fdcf0f8f633eb72b0",
+      "name": "large-site-support.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2c078290198c1acc894f6db2519ff16df79d08a36d6bc70fdcf0f8f633eb72b0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/welcome/large-site-support.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:c99b23c1dca6f20a8bb446848f7b8385102876664a3294cef5abab8e4c654afb",
+      "name": "multisite-support.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c99b23c1dca6f20a8bb446848f7b8385102876664a3294cef5abab8e4c654afb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/welcome/multisite-support.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:7b1894e18c63c3382263f6c383597afd6a6fe28cac292d6266d4d77f38c632ac",
+      "name": "recovery-points.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7b1894e18c63c3382263f6c383597afd6a6fe28cac292d6266d4d77f38c632ac"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/welcome/recovery-points.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:219a36a2215ac8f1e4ccb46917b1caf0b590c3027dd554142315d749877efca8",
+      "name": "scheduled-backups.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "219a36a2215ac8f1e4ccb46917b1caf0b590c3027dd554142315d749877efca8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/welcome/scheduled-backups.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:003fe28c1afbb1ca21a763079c8901747adbe9380157d59c30b6ae52c7b3bab5",
+      "name": "secure-file-encryption.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "003fe28c1afbb1ca21a763079c8901747adbe9380157d59c30b6ae52c7b3bab5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/welcome/secure-file-encryption.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:c4dbf8edb61521d2442c32a44169867ca42fdbfcd629208d72ee5046ecb44d1e",
+      "name": "server-to-server-import.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c4dbf8edb61521d2442c32a44169867ca42fdbfcd629208d72ee5046ecb44d1e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/welcome/server-to-server-import.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:2d8af7bdc139091f9a2534191ab7ef6b0d513ecd28533ac5c2d785a18c387481",
+      "name": "welcome-testimonial-Blake.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2d8af7bdc139091f9a2534191ab7ef6b0d513ecd28533ac5c2d785a18c387481"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/welcome/welcome-testimonial-Blake.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:09a60ed99ce16e32fea8ed567c1176ef65b742bf6d11d8f890bd9232970f33b2",
+      "name": "welcome-testimonial-Karina.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "09a60ed99ce16e32fea8ed567c1176ef65b742bf6d11d8f890bd9232970f33b2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/welcome/welcome-testimonial-Karina.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:e9cca1efaa1bb7e0822ef28b4de3b2d3790b3dbc2fe9f98872d9855673bf4816",
+      "name": "willie.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e9cca1efaa1bb7e0822ef28b4de3b2d3790b3dbc2fe9f98872d9855673bf4816"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/img/welcome/willie.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:1b49689509b6f46be894e392c8dca45ad0f780d6827404c9c447d8d07b1de456",
+      "name": "connect.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1b49689509b6f46be894e392c8dca45ad0f780d6827404c9c447d8d07b1de456"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/js/connect.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:05b3bde8d65e3a33c351ce247529bfa57733268b35b983bbc53f362862f563c9",
+      "name": "email-subscribe.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "05b3bde8d65e3a33c351ce247529bfa57733268b35b983bbc53f362862f563c9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/js/email-subscribe.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:6291076abd1e9d89db38350be0b04204ac17b0812b6e478e1291b1f7c07d7d98",
+      "name": "extra-plugins.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6291076abd1e9d89db38350be0b04204ac17b0812b6e478e1291b1f7c07d7d98"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/js/extra-plugins.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:fbb062c001ddfb3d10cd2b796df0d1fdc57035fc284d764d28287d5320ba5387",
+      "name": "main.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fbb062c001ddfb3d10cd2b796df0d1fdc57035fc284d764d28287d5320ba5387"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/js/main.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:b3c9ad2d42f5424d11a1ff194c6b27c1b26e0408c2f905fdb66c17d1eed3ddc2",
+      "name": "welcome.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b3c9ad2d42f5424d11a1ff194c6b27c1b26e0408c2f905fdb66c17d1eed3ddc2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/addons/litebase/assets/js/welcome.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:8bb7a3bbe8d5bb9fab031bc85d36cac94bda13825c35d3c75982ce14056e6f52",
+      "name": "plugin-vendor.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8bb7a3bbe8d5bb9fab031bc85d36cac94bda13825c35d3c75982ce14056e6f52"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/build/css/plugin-vendor.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:8d223b108cc2f30278ab2d921a8452d00892c70c075544a88b62854e14ef868b",
+      "name": "plugin-vendor.min.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8d223b108cc2f30278ab2d921a8452d00892c70c075544a88b62854e14ef868b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/build/css/plugin-vendor.min.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:3a5c5ca760a324913b14af3e9c0f496b50d5c09d17dcf09786261881c8200f8d",
+      "name": "32px.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3a5c5ca760a324913b14af3e9c0f496b50d5c09d17dcf09786261881c8200f8d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/build/images/32px.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:a83492a1563137335ce3d41d82552c17104ebea9bb80c3dbe7673201b92197d7",
+      "name": "40px.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a83492a1563137335ce3d41d82552c17104ebea9bb80c3dbe7673201b92197d7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/build/images/40px.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:28e3fcaacae52189201f54a20576ee63c7450be82a0ee55398ac2f51bed98fac",
+      "name": "throbber.gif",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "28e3fcaacae52189201f54a20576ee63c7450be82a0ee55398ac2f51bed98fac"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/build/images/throbber.gif"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:9aab4e2f31567cff3fd8e25e8bf771aefe09d30098a26ee26fd003d0996a7024",
+      "name": "plugin-vendor.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9aab4e2f31567cff3fd8e25e8bf771aefe09d30098a26ee26fd003d0996a7024"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/build/js/plugin-vendor.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:9504dd4e7453c218dd302a92f75bc457f72ddc2f2f3b357cc2b7b219331db006",
+      "name": "plugin-vendor.min.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9504dd4e7453c218dd302a92f75bc457f72ddc2f2f3b357cc2b7b219331db006"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/build/js/plugin-vendor.min.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:9ff8542cbbb2fcdcfc998227b69f3fbc9d71853a5f737ad64b7c1a057819f4da",
+      "name": "duplicator-global.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9ff8542cbbb2fcdcfc998227b69f3fbc9d71853a5f737ad64b7c1a057819f4da"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/duplicator-global.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:95265eb58026ace60fb7f92c25e4fd902233798b05141dbd1a69bc7b8d5e528b",
+      "name": "duplicator-global.min.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "95265eb58026ace60fb7f92c25e4fd902233798b05141dbd1a69bc7b8d5e528b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/duplicator-global.min.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:f44cd74b0ba15154015477f1afe06ff01c11b5d0225207b5c16532dc8eb5b394",
+      "name": "duplicator.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f44cd74b0ba15154015477f1afe06ff01c11b5d0225207b5c16532dc8eb5b394"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/duplicator.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:9510343d549d636aaef9d77e61dcc9e49ada51ba5dc614b99eb7c8619d700ed3",
+      "name": "duplicator.min.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9510343d549d636aaef9d77e61dcc9e49ada51ba5dc614b99eb7c8619d700ed3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/duplicator.min.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:b11c01424cba6c9b882cb71f7e8b9598fc6bbd03519f53f717e70b53f67af723",
+      "name": "all.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b11c01424cba6c9b882cb71f7e8b9598fc6bbd03519f53f717e70b53f67af723"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/font-awesome/css/all.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "declared-in-bundled-font-awesome-header"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:c22cfb6520a7fdbb738632834019acf47c78b1279462c0eb4cb83bae83ecb5a7",
+      "name": "all.min.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c22cfb6520a7fdbb738632834019acf47c78b1279462c0eb4cb83bae83ecb5a7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/font-awesome/css/all.min.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "declared-in-bundled-font-awesome-header"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:5656d596bc597165a42182f67b2b9f17d2ae47a9e3ef1b042b9a729739730705",
+      "name": "fa-brands-400.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5656d596bc597165a42182f67b2b9f17d2ae47a9e3ef1b042b9a729739730705"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/font-awesome/webfonts/fa-brands-400.ttf"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "declared-in-bundled-font-awesome-header"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:3a8924cd5203a28628716aedb5cef0943da4c3b44e3ffcee90ab06387b41c490",
+      "name": "fa-brands-400.woff2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3a8924cd5203a28628716aedb5cef0943da4c3b44e3ffcee90ab06387b41c490"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/font-awesome/webfonts/fa-brands-400.woff2"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "declared-in-bundled-font-awesome-header"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:5d02dc9b858e3c85a794f87e379857f4fedc4e26cf15001714a9a0e0b1d2294d",
+      "name": "fa-regular-400.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5d02dc9b858e3c85a794f87e379857f4fedc4e26cf15001714a9a0e0b1d2294d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/font-awesome/webfonts/fa-regular-400.ttf"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "declared-in-bundled-font-awesome-header"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:2bccecf0bc7e96cd5ce4003abeb3ae9ee4a3d19158c4e6edfd2df32d2f0d5721",
+      "name": "fa-regular-400.woff2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2bccecf0bc7e96cd5ce4003abeb3ae9ee4a3d19158c4e6edfd2df32d2f0d5721"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/font-awesome/webfonts/fa-regular-400.woff2"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "declared-in-bundled-font-awesome-header"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:fbbf06d7437aa30f3cd44c968380193545a8fc3eadfb7ad897bbb101eefec5a2",
+      "name": "fa-solid-900.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fbbf06d7437aa30f3cd44c968380193545a8fc3eadfb7ad897bbb101eefec5a2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/font-awesome/webfonts/fa-solid-900.ttf"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "declared-in-bundled-font-awesome-header"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:9fc85f3a4544ab0d570c7f8f9bbb88db8d92c359b2707580ea8b07c75673eae2",
+      "name": "fa-solid-900.woff2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9fc85f3a4544ab0d570c7f8f9bbb88db8d92c359b2707580ea8b07c75673eae2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/font-awesome/webfonts/fa-solid-900.woff2"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "declared-in-bundled-font-awesome-header"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:09663a36fc05e7190af8324b855105c5bb511ad94f94b81b34afee503279eca2",
+      "name": "fa-v4compatibility.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "09663a36fc05e7190af8324b855105c5bb511ad94f94b81b34afee503279eca2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/font-awesome/webfonts/fa-v4compatibility.ttf"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "declared-in-bundled-font-awesome-header"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:4d4a2d7fd1c6684845cb174fdd7fc073bd64cb741286fb247f8b76c2b7b852c4",
+      "name": "fa-v4compatibility.woff2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4d4a2d7fd1c6684845cb174fdd7fc073bd64cb741286fb247f8b76c2b7b852c4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/font-awesome/webfonts/fa-v4compatibility.woff2"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "declared-in-bundled-font-awesome-header"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:3a5c5ca760a324913b14af3e9c0f496b50d5c09d17dcf09786261881c8200f8d",
+      "name": "32px.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3a5c5ca760a324913b14af3e9c0f496b50d5c09d17dcf09786261881c8200f8d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/32px.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:a83492a1563137335ce3d41d82552c17104ebea9bb80c3dbe7673201b92197d7",
+      "name": "40px.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a83492a1563137335ce3d41d82552c17104ebea9bb80c3dbe7673201b92197d7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/40px.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:28e3fcaacae52189201f54a20576ee63c7450be82a0ee55398ac2f51bed98fac",
+      "name": "throbber.gif",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "28e3fcaacae52189201f54a20576ee63c7450be82a0ee55398ac2f51bed98fac"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/throbber.gif"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:9a8492a580bf85d3e98ae8861fbd45567e5a1f83eeafcf9574da0399d5f602ab",
+      "name": "ui-bg_flat_0_aaaaaa_40x100.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9a8492a580bf85d3e98ae8861fbd45567e5a1f83eeafcf9574da0399d5f602ab"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/ui-bg_flat_0_aaaaaa_40x100.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:39ab7ccd9f4e82579da78a9241265df288d8eb65dbbd7cf48aed2d0129887df5",
+      "name": "ui-bg_flat_75_ffffff_40x100.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "39ab7ccd9f4e82579da78a9241265df288d8eb65dbbd7cf48aed2d0129887df5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/ui-bg_flat_75_ffffff_40x100.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:691597e8a40a891ea94d3589976ecfc33e6145c49422443b00ac2b5a0022964c",
+      "name": "ui-bg_glass_55_fbf9ee_1x400.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "691597e8a40a891ea94d3589976ecfc33e6145c49422443b00ac2b5a0022964c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/ui-bg_glass_55_fbf9ee_1x400.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:f0e6cd91b837d5c5644d026e5ffeccd907953317cd5c0f689901733afda260b2",
+      "name": "ui-bg_glass_65_ffffff_1x400.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0e6cd91b837d5c5644d026e5ffeccd907953317cd5c0f689901733afda260b2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/ui-bg_glass_65_ffffff_1x400.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:c108f5cbf2dd9ec07a26530695ddd95e1664597ce6c056ae44c162cc2e28cec4",
+      "name": "ui-bg_glass_75_dadada_1x400.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c108f5cbf2dd9ec07a26530695ddd95e1664597ce6c056ae44c162cc2e28cec4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/ui-bg_glass_75_dadada_1x400.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:ddf5dd4e0ef2b185e8bb0af7b6e90ebe74a84384cb4700658e76e754c8bfe550",
+      "name": "ui-bg_glass_75_e6e6e6_1x400.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ddf5dd4e0ef2b185e8bb0af7b6e90ebe74a84384cb4700658e76e754c8bfe550"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/ui-bg_glass_75_e6e6e6_1x400.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:c64b14b5924d49cda2673ab7933154d6e7d885820c775b312a3da582413b8958",
+      "name": "ui-bg_glass_95_fef1ec_1x400.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c64b14b5924d49cda2673ab7933154d6e7d885820c775b312a3da582413b8958"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/ui-bg_glass_95_fef1ec_1x400.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:54270656df079c4da5182629a080fc633b6f84b87985eb016d25a560e2c38d4a",
+      "name": "ui-bg_highlight-soft_75_cccccc_1x100.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "54270656df079c4da5182629a080fc633b6f84b87985eb016d25a560e2c38d4a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/ui-bg_highlight-soft_75_cccccc_1x100.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:a2ccfdc001858222885a9df39200840ac7a3f479ba889727d32a10398db7918a",
+      "name": "ui-icons_222222_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a2ccfdc001858222885a9df39200840ac7a3f479ba889727d32a10398db7918a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/ui-icons_222222_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:a8f038f8b2763f67002b0a8e2bce0607b9b8ae14c5fa19ff5b404f8b78f1055b",
+      "name": "ui-icons_2e83ff_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a8f038f8b2763f67002b0a8e2bce0607b9b8ae14c5fa19ff5b404f8b78f1055b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/ui-icons_2e83ff_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:cb36e80beaf2a527d463da552a5c679a46c4ff8c881318a194bb0ccb61cb2d5c",
+      "name": "ui-icons_454545_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cb36e80beaf2a527d463da552a5c679a46c4ff8c881318a194bb0ccb61cb2d5c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/ui-icons_454545_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:a42b23e21050a0f0f90c1f7a443b8087a409771611eae402861959a793be38e8",
+      "name": "ui-icons_888888_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a42b23e21050a0f0f90c1f7a443b8087a409771611eae402861959a793be38e8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/ui-icons_888888_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:53f9f6be37d5c395c125a53dbf39c697fc3e5fd44a5f09f0d99710910f840dd6",
+      "name": "ui-icons_cd0a0a_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "53f9f6be37d5c395c125a53dbf39c697fc3e5fd44a5f09f0d99710910f840dd6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/css/images/ui-icons_cd0a0a_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:23fcd3c259dc8f5558ad94aa945c2a92f1c6fd841366e8fc9598fcd3a74c548e",
+      "name": "duplicator-header-logo.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "23fcd3c259dc8f5558ad94aa945c2a92f1c6fd841366e8fc9598fcd3a74c548e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/img/duplicator-header-logo.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:e56f836eaf4757a41b58aba6e189e871af8ca82c4d4e78f78bff13a594585ab9",
+      "name": "duplicator-logo-icon-menu.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e56f836eaf4757a41b58aba6e189e871af8ca82c4d4e78f78bff13a594585ab9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/img/duplicator-logo-icon-menu.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:3903b7791ffa5b5a758d680189e743b04a40e1801f7f728263e5b03830d6ad52",
+      "name": "duplicator-logo-icon.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3903b7791ffa5b5a758d680189e743b04a40e1801f7f728263e5b03830d6ad52"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/img/duplicator-logo-icon.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:270a9e52ba4b1a9c199a0a3f79b49dc3a78d9e5c1085690c3dd4cb994f79ed29",
+      "name": "email-logo.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "270a9e52ba4b1a9c199a0a3f79b49dc3a78d9e5c1085690c3dd4cb994f79ed29"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/img/email-logo.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:8e20c89417735b5e3dedbbf980541e1b650015e816fb0353f8128e25282d6743",
+      "name": "hard-drive-regular.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8e20c89417735b5e3dedbbf980541e1b650015e816fb0353f8128e25282d6743"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/img/hard-drive-regular.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:9867eec8924a6774b7d2ac86efa400ddadd029dc207c3f2ad27ad799864ce2cf",
+      "name": "hard-drive.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9867eec8924a6774b7d2ac86efa400ddadd029dc207c3f2ad27ad799864ce2cf"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/img/hard-drive.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:7e98b7718796c92208721fdd6ab116fcc8789355567488093a8adaafc0addb4a",
+      "name": "notification-bell.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e98b7718796c92208721fdd6ab116fcc8789355567488093a8adaafc0addb4a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/img/notification-bell.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:9aa6d2f2255bc36f59ea0540622a46b8850c776909afcd7aaf617a52fa4dd2c9",
+      "name": "facebook.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9aa6d2f2255bc36f59ea0540622a46b8850c776909afcd7aaf617a52fa4dd2c9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/img/social/facebook.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:4b48aacda998128d092d92ec60aee5a04e0ced2df19ed3e2037cc0c6c6587f7e",
+      "name": "x.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4b48aacda998128d092d92ec60aee5a04e0ced2df19ed3e2037cc0c6c6587f7e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/img/social/x.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:c77d9abed299b695d6b419b2a3163f298391eb07ca4a05f09266de47406ad05b",
+      "name": "youtube.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c77d9abed299b695d6b419b2a3163f298391eb07ca4a05f09266de47406ad05b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/img/social/youtube.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:822f0ad375e089e070a0963c373118f09827f125726a9c0ffb5b71c5e88411a7",
+      "name": "warning.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "822f0ad375e089e070a0963c373118f09827f125726a9c0ffb5b71c5e88411a7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/img/warning.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:cc43a737349e95fa745aeaaa6cc6f653d97db09aae7a1069e753bec73f577215",
+      "name": "admin-notifications.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cc43a737349e95fa745aeaaa6cc6f653d97db09aae7a1069e753bec73f577215"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/js/admin-notifications.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:b3482e458fb2d162521c8955d9eba4f2f97f974e4fb9e1158fd2e215d75a79d1",
+      "name": "dupli-autotune.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b3482e458fb2d162521c8955d9eba4f2f97f974e4fb9e1158fd2e215d75a79d1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/js/dupli-autotune.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:b70ca0175de10197dc6519fe63d30400d7482f68f22ab8ebe9b5b4ee8537e52d",
+      "name": "dupli-file-upload.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b70ca0175de10197dc6519fe63d30400d7482f68f22ab8ebe9b5b4ee8537e52d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/js/dupli-file-upload.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:8ae3d70d64582e6e5efac46eafdeb16af690095dc32a0378d0056028f52197ba",
+      "name": "dupli-kick.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ae3d70d64582e6e5efac46eafdeb16af690095dc32a0378d0056028f52197ba"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/js/dupli-kick.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:f046954f5853b678cecbec4c9bd973b692f7e02b04d8efa8a9b7a5ac2b582a10",
+      "name": "dupli-namespace.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f046954f5853b678cecbec4c9bd973b692f7e02b04d8efa8a9b7a5ac2b582a10"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/js/dupli-namespace.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:0700cf4292c05d84fd8913e7ea5e11387e22a1f58edb356e9af29f646c695d52",
+      "name": "global-admin-script.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0700cf4292c05d84fd8913e7ea5e11387e22a1f58edb356e9af29f646c695d52"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/js/global-admin-script.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:5f394ad2cf8d8ed4bb8c1dd0770c75d521c3beeb72e3a9b9ace71bf468aee858",
+      "name": "main.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5f394ad2cf8d8ed4bb8c1dd0770c75d521c3beeb72e3a9b9ace71bf468aee858"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/js/main.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:dcf4b9db576d96caf681f98e791ac0f6df741588da9f966b189f9273f585db43",
+      "name": "modal-box.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dcf4b9db576d96caf681f98e791ac0f6df741588da9f966b189f9273f585db43"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/assets/js/modal-box.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:08e8f7e21695392cf07aac6ad1be4d1179148e2ce204e31c85b7f6912f6562af",
+      "name": "installer-vendor.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "08e8f7e21695392cf07aac6ad1be4d1179148e2ce204e31c85b7f6912f6562af"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/build/css/installer-vendor.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:6f875b846d1dfe5f6da309461624ec29716179723738788fb7d3c927c487f392",
+      "name": "installer-vendor.min.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6f875b846d1dfe5f6da309461624ec29716179723738788fb7d3c927c487f392"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/build/css/installer-vendor.min.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:dab06e4b126bca25df1c6a60a8beb34f59d8b3633db3cd80a84064dc189b4309",
+      "name": "ui-bg_glass_65_ffffff_1x400.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dab06e4b126bca25df1c6a60a8beb34f59d8b3633db3cd80a84064dc189b4309"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/build/images/ui-bg_glass_65_ffffff_1x400.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:0e216e3c8c49bf4a16dfbe7d0ef8c63c975ae270db393d0e2c62a1cab4c4c4f5",
+      "name": "ui-bg_glass_75_dadada_1x400.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0e216e3c8c49bf4a16dfbe7d0ef8c63c975ae270db393d0e2c62a1cab4c4c4f5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/build/images/ui-bg_glass_75_dadada_1x400.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:b966973e7484dc3ea76159a97182c7648585931fda6768cefff307a7772d881a",
+      "name": "ui-bg_glass_75_e6e6e6_1x400.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b966973e7484dc3ea76159a97182c7648585931fda6768cefff307a7772d881a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/build/images/ui-bg_glass_75_e6e6e6_1x400.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:6cc3b993997771d68d08b0daaf7713101afe80c613b903d92df5c7ab56f75412",
+      "name": "ui-icons_444444_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6cc3b993997771d68d08b0daaf7713101afe80c613b903d92df5c7ab56f75412"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/build/images/ui-icons_444444_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:1236707e2452dae4dfc909e62c30f719348d863734594441787b4b25bda8e71f",
+      "name": "ui-icons_555555_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1236707e2452dae4dfc909e62c30f719348d863734594441787b4b25bda8e71f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/build/images/ui-icons_555555_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:4c9505f919ef8025219ea75b7c610a859c0cd470a879033d256eb24274c162f3",
+      "name": "ui-icons_777620_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4c9505f919ef8025219ea75b7c610a859c0cd470a879033d256eb24274c162f3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/build/images/ui-icons_777620_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:26410c2b41a85e74cb6383558ccc823080dcf3eff73cb8582ac35eeab97f3133",
+      "name": "ui-icons_777777_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "26410c2b41a85e74cb6383558ccc823080dcf3eff73cb8582ac35eeab97f3133"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/build/images/ui-icons_777777_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:849ecb82887c11e620354e80b55fdaa32984b40f8e266061daa8ce8c0412fc42",
+      "name": "ui-icons_cc0000_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "849ecb82887c11e620354e80b55fdaa32984b40f8e266061daa8ce8c0412fc42"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/build/images/ui-icons_cc0000_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:d95f988ed1c82b625ba6154e0097326a22c0d3eca95c2c57266159bdfdf268c5",
+      "name": "ui-icons_ffffff_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d95f988ed1c82b625ba6154e0097326a22c0d3eca95c2c57266159bdfdf268c5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/build/images/ui-icons_ffffff_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:e5b245b7e2cbd1464fa1d8b2e4b16d2c7d7a65a9b3f52ec0a7581523e1c9178b",
+      "name": "installer-vendor.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e5b245b7e2cbd1464fa1d8b2e4b16d2c7d7a65a9b3f52ec0a7581523e1c9178b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/build/js/installer-vendor.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:aa4c85ecd793e3918bda40a98e4f0862a967d4f2284f2f24b3ac42f8cf1dd28e",
+      "name": "installer-vendor.min.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aa4c85ecd793e3918bda40a98e4f0862a967d4f2284f2f24b3ac42f8cf1dd28e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/build/js/installer-vendor.min.js"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:fe760948cea092ab700ec5a472838ed2d074076e7224cf3ad2e1a3a53ebe850c",
+      "name": "dupli-tippy.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fe760948cea092ab700ec5a472838ed2d074076e7224cf3ad2e1a3a53ebe850c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/dupli-tippy.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:1e25df316bd1cf1635c9079d4b2f4fd2eb7defde80c74c47bf52f98e22f850bb",
+      "name": "dots-font.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1e25df316bd1cf1635c9079d4b2f4fd2eb7defde80c74c47bf52f98e22f850bb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/fonts/dots/dots-font.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:11d536290e9220072177617d36a91f8ea1c324f319d335ebdf33be8c3447376e",
+      "name": "dotsfont.eot",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "11d536290e9220072177617d36a91f8ea1c324f319d335ebdf33be8c3447376e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/fonts/dots/dotsfont.eot"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:42acb1a2827f932a8e54615ccfa7320525c98981f9c4cec6878bb86e08717aef",
+      "name": "dotsfont.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "42acb1a2827f932a8e54615ccfa7320525c98981f9c4cec6878bb86e08717aef"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/fonts/dots/dotsfont.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:e54fad0c5b1d701a72e10bfd1d4b5b2a70198295083e5ec84769ccb16ad5cfcf",
+      "name": "dotsfont.ttf",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e54fad0c5b1d701a72e10bfd1d4b5b2a70198295083e5ec84769ccb16ad5cfcf"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/fonts/dots/dotsfont.ttf"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:8740c4494b7a404a10771da97993b6fee7937220bda2d967b47542f6b499f0ad",
+      "name": "dotsfont.woff",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8740c4494b7a404a10771da97993b6fee7937220bda2d967b47542f6b499f0ad"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/fonts/dots/dotsfont.woff"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:885b80cb9bd428de1f4de5ff6fe7ed038579e23f10a784dea93bb4c218f906b0",
+      "name": "dotsfont.woff2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "885b80cb9bd428de1f4de5ff6fe7ed038579e23f10a784dea93bb4c218f906b0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/fonts/dots/dotsfont.woff2"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:b72ade605f2e917520e1f4cb6e4cf36466db41b6b042e02d4b5bc8b7d7588b39",
+      "name": "ui-bg_glass_55_fbf9ee_1x400.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b72ade605f2e917520e1f4cb6e4cf36466db41b6b042e02d4b5bc8b7d7588b39"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/images/ui-bg_glass_55_fbf9ee_1x400.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:dab06e4b126bca25df1c6a60a8beb34f59d8b3633db3cd80a84064dc189b4309",
+      "name": "ui-bg_glass_65_ffffff_1x400.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dab06e4b126bca25df1c6a60a8beb34f59d8b3633db3cd80a84064dc189b4309"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/images/ui-bg_glass_65_ffffff_1x400.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:0e216e3c8c49bf4a16dfbe7d0ef8c63c975ae270db393d0e2c62a1cab4c4c4f5",
+      "name": "ui-bg_glass_75_dadada_1x400.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0e216e3c8c49bf4a16dfbe7d0ef8c63c975ae270db393d0e2c62a1cab4c4c4f5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/images/ui-bg_glass_75_dadada_1x400.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:b966973e7484dc3ea76159a97182c7648585931fda6768cefff307a7772d881a",
+      "name": "ui-bg_glass_75_e6e6e6_1x400.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b966973e7484dc3ea76159a97182c7648585931fda6768cefff307a7772d881a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/images/ui-bg_glass_75_e6e6e6_1x400.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:9ac33d96828d5835fe0a7086e253322e69b612f1c9b189470c289abc098a8f9f",
+      "name": "ui-bg_glass_95_fef1ec_1x400.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9ac33d96828d5835fe0a7086e253322e69b612f1c9b189470c289abc098a8f9f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/images/ui-bg_glass_95_fef1ec_1x400.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:546b177418ce9ac36e748b5e1baff9f5bc293b135b87c4412eca8f735eb894ab",
+      "name": "ui-bg_highlight-soft_75_cccccc_1x100.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "546b177418ce9ac36e748b5e1baff9f5bc293b135b87c4412eca8f735eb894ab"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/images/ui-bg_highlight-soft_75_cccccc_1x100.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:b11196b3bfae704a390877531ec546e74a4990afcbeddd4ef50ee96557885a6e",
+      "name": "ui-icons_222222_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b11196b3bfae704a390877531ec546e74a4990afcbeddd4ef50ee96557885a6e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/images/ui-icons_222222_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:a445424f6cde5ebab42ee5289febd09c056101a9ba59c6b28c3679d72d5dcf9b",
+      "name": "ui-icons_2e83ff_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a445424f6cde5ebab42ee5289febd09c056101a9ba59c6b28c3679d72d5dcf9b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/images/ui-icons_2e83ff_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:51cb315b31a0bab4499960201fe72285733ed932547ab3a4634e70db83b7d8d5",
+      "name": "ui-icons_454545_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "51cb315b31a0bab4499960201fe72285733ed932547ab3a4634e70db83b7d8d5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/images/ui-icons_454545_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:cf53b6de6d60741baed03c398ecd6ea5097698682ba9e09bf6b1c2780c14cabc",
+      "name": "ui-icons_888888_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cf53b6de6d60741baed03c398ecd6ea5097698682ba9e09bf6b1c2780c14cabc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/images/ui-icons_888888_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:47833ca2cc030da7d6a376731b97cd60dad29b2c6f448169c00cd0ffb91fd118",
+      "name": "ui-icons_cd0a0a_256x240.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "47833ca2cc030da7d6a376731b97cd60dad29b2c6f448169c00cd0ffb91fd118"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/images/ui-icons_cd0a0a_256x240.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:580818700724d42d7fcc4979b0197971fca1c6d2e0286769237a0ac897df5512",
+      "name": "normalize.css",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "580818700724d42d7fcc4979b0197971fca1c6d2e0286769237a0ac897df5512"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/assets/normalize.css"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:048518e4613b933277d322b662035d6a595f9514d3d9fb53fb84782085f8d60a",
+      "name": "pro01_android-chrome-192x192.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "048518e4613b933277d322b662035d6a595f9514d3d9fb53fb84782085f8d60a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/favicon/pro01_android-chrome-192x192.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:cd19d17c1108172fdf97b3ad6ed0ebf3ba149c81905d39998ca21b6f0d5148bc",
+      "name": "pro01_android-chrome-256x256.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cd19d17c1108172fdf97b3ad6ed0ebf3ba149c81905d39998ca21b6f0d5148bc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/favicon/pro01_android-chrome-256x256.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:2883d338e08e450d8bb020096b70e67c6fe81af067c15d3b490ee0299689f490",
+      "name": "pro01_apple-touch-icon.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2883d338e08e450d8bb020096b70e67c6fe81af067c15d3b490ee0299689f490"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/favicon/pro01_apple-touch-icon.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:6959aeea65ee99921b813425325de9938cd6133121bd4ac4840b57af881c9684",
+      "name": "pro01_favicon-16x16.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6959aeea65ee99921b813425325de9938cd6133121bd4ac4840b57af881c9684"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/favicon/pro01_favicon-16x16.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:198275b107cb065bc047a1d6bb1563472de2bfe405779e8fd0a82591ad4105da",
+      "name": "pro01_favicon-32x32.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "198275b107cb065bc047a1d6bb1563472de2bfe405779e8fd0a82591ad4105da"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/favicon/pro01_favicon-32x32.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:29e32104a67fce00d443dba9cf541d813b7994642b735cb4aed2eaea6e413f36",
+      "name": "pro01_favicon.ico",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "29e32104a67fce00d443dba9cf541d813b7994642b735cb4aed2eaea6e413f36"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/favicon/pro01_favicon.ico"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:9aeaa6bcf29016852f741380b853ac9763cd8628d068ccd30457136fb9ad8b63",
+      "name": "pro01_mstile-150x150.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9aeaa6bcf29016852f741380b853ac9763cd8628d068ccd30457136fb9ad8b63"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/favicon/pro01_mstile-150x150.png"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "urn:sha256:7a922c4e59fa82d2537fc93cfdf0efbe5b651194e5111b2b8860151b03534675",
+      "name": "pro01_safari-pinned-tab.svg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7a922c4e59fa82d2537fc93cfdf0efbe5b651194e5111b2b8860151b03534675"
+        }
+      ],
+      "properties": [
+        {
+          "name": "myd:sourcePath",
+          "value": "vendor/upstream/duplicator-lite/installer/dup-installer/favicon/pro01_safari-pinned-tab.svg"
+        },
+        {
+          "name": "myd:licenseStatus",
+          "value": "not-verified"
+        }
+      ]
+    }
+  ]
+}
