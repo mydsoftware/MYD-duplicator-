@@ -12,8 +12,8 @@ PR: #4 — Draft
 ## شواهد قابل بازتولید
 - Core: 45 تست در هر یک از PHP 7.4، 8.2 و 8.4 — Run 53186304525.
 - Database: 45 core + 34 integration tests در هر نسخه PHP — Run 53186304719.
-- WordPress E2E: 17 assertion در هر دو ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest — Run 53187644182.
-- Core: 45 تست در هر نسخه PHP 7.4/8.2/8.4 — Run 53187644013.
+- WordPress E2E: 19 assertion در هر دو ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest — Run 53188242115.
+- Core: 45 تست در هر نسخه PHP 7.4/8.2/8.4 — Run 53188222130.
 - SVN snapshot زیر vendor/upstream/duplicator-lite در تغییرات شاخه دست‌نخورده باقی مانده است.
 
 ## کنترل‌های امنیتی موجود
