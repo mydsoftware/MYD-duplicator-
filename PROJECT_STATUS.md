@@ -57,12 +57,14 @@
 - [x] تست callback-level capability/nonce و نبود nopriv endpoint.
 - [x] WP-Cron schedule/worker برای Backup و staged Restore؛ نمایش job status/progress.
 - [x] staged wp-config DB_NAME rewrite و filesystem path migration در database text/serialized values.
+- [x] LiveRestoreDeployer core primitive: preflight، protected promotion workspace، SHA-256 copy verification، maintenance marker و rollback؛ فقط روی temp filesystem تست شده.
+- [ ] اتصال LiveRestoreDeployer به admin و تست واقعی روی staging server.
 - [ ] تست HTTP واقعی handlerها، lease/heartbeat، stale-job recovery و worker مستقل.
 - [x] snapshot مسیر `vendor/upstream/duplicator-lite/` در این شاخه تغییر نکرده است.
 
 ### شواهد CI تأییدشده
 - WordPress smoke: activation، admin hooks/forms، private storage، full WordPress backup، staged restore و URL migration با 36 assertion در هر ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest موفق؛ شامل schedule، worker Backup/Restore و DB_NAME rewrite در staging. [Run 53190624352](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53190624352)
-- Core tests: 50 تست در هر نسخه PHP 7.4/8.2/8.4 موفق؛ شامل wp-config rewriter. [Run 53190730065](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53190730065)
+- Core tests: 60 تست در هر نسخه PHP 7.4/8.2/8.4 موفق؛ شامل wp-config rewriter و live deploy/rollback core primitive. [Run 53191825851](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53191825851)
 - Database integration: 39 تست در هر نسخه PHP 7.4/8.2/8.4 موفق؛ شامل serialized filesystem path migration. [Run 53190729972](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53190729972)
 
 ### موارد باز برای بستن فاز
