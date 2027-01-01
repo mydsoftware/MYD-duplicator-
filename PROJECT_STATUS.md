@@ -35,6 +35,20 @@
 - [ ] بررسی کامل license/attribution تمام 167 asset و تفکیک bundleهای minified.
 - [ ] build نهایی محصول MYD با لایه‌های MYD (هنوز پیاده‌سازی محصول آغاز نشده است).
 
+## وضعیت فاز ۱ — شاخه phase/1-commercial-core
+
+- [x] برنامه اجرایی و طراحی معماری فاز ۱ ثبت شد.
+- [x] ADR-0005 برای هسته دامنه مستقل ثبت شد.
+- [x] JobState و JobStateMachine پیاده‌سازی شدند.
+- [x] FileLock اولیه با timeout و کنترل symlink/inode پیاده‌سازی شد.
+- [x] Manifest نسخه‌دار با path validation، serialization قطعی و SHA-256 verification پیاده‌سازی شد.
+- [x] تست‌های اولیه روی PHP 7.4، 8.2 و 8.4 اجرا شدند؛ Run: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53159580838 — هر سه job موفق، 16 تست در هر نسخه.
+- [ ] Backup pipeline، archive adapter، database dump/restore، restore و migration هنوز پیاده‌سازی نشده‌اند.
+- PR Draft: https://github.com/mydsoftware/MYD-duplicator-/pull/4
+- Issue پیگیری: https://github.com/mydsoftware/MYD-duplicator-/issues/3
+
+این وضعیت به معنی تکمیل فاز ۱ یا آمادگی انتشار نیست.
+
 ## شواهد PHP Lint
 
 Workflow: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53153758936
