@@ -24,15 +24,10 @@ $zip=new ZipArchive();$zip->open($zipPath);$zip->addFromString('unexpected.txt',
 check(throwsException(function()use($inspector,$zipPath){$inspector->inspect($zipPath);}),'inspector rejects archive entries not covered by manifest');
 $ratioInspector=new ZipArchiveInspector(100,1048576,2097152,2);
 check(throwsException(function()use($ratioInspector,$zipPath){$ratioInspector->inspect($zipPath);}),'inspector rejects excessive compression ratio');
-if(method_exists('ZipArchive','setExternalAttributesName')){
-    $symlinkPath=$tmp.'/symlink.zip';
-    $symlinkZip=new ZipArchive();$symlinkZip->open($symlinkPath,ZipArchive::CREATE);
-    $symlinkZip->addFromString('link.txt','target');
-    $symlinkZip->setExternalAttributesName('link.txt',ZipArchive::OPSYS_UNIX,(0120777 << 16));
-    $symlinkZip->addFromString('manifest.json','{"format_version":1,"entries":[]}');
-    $symlinkZip->close();
-    check(throwsException(function()use($inspector,$symlinkPath){$inspector->inspect($symlinkPath);}),'inspector rejects Unix symbolic-link entries');
-    unlink($symlinkPath);
-}
+$symlinkPath=$tmp.'/symlink-entry.zip';
+$symlinkBytes=base64_decode('UEsDBBQAAAAAAAAAIQBJuqQACgAAAAoAAAAIAAAAbGluay50eHR0YXJnZXQudHh0UEsDBBQAAAAIAFqZIV42gO+xIwAAACEAAAANAAAAbWFuaWZlc3QuanNvbqtWSssvyk0siS9LLSrOzM9TsjLUUUrNKynKTC1WsoqOrQUAUEsBAhQDFAAAAAAAAAAhAEm6pAAKAAAACgAAAAgAAAAAAAAAAAAAAP+hAAAAAGxpbmsudHh0UEsBAhQDFAAAAAgAWpkhXjaA77EjAAAAIQAAAA0AAAAAAAAAAAAAAIABMAAAAG1hbmlmZXN0Lmpzb25QSwUGAAAAAAIAAgBxAAAAfgAAAAAA');
+file_put_contents($symlinkPath,$symlinkBytes);
+check(throwsException(function()use($inspector,$symlinkPath){$inspector->inspect($symlinkPath);}), 'inspector rejects Unix symbolic-link archive entry');
+unlink($symlinkPath);
 function removeTestTree($path){if(!is_dir($path)){@unlink($path);return;}foreach(scandir($path)as$item){if($item==='.'||$item==='..'){continue;}removeTestTree($path.DIRECTORY_SEPARATOR.$item);}@rmdir($path);}
 removeTestTree($tmp);
