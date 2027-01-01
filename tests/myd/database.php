@@ -4,7 +4,7 @@ use MYD\Duplicator\Database\PdoJsonlDatabaseImporter;
 $dsn=getenv('MYD_TEST_DSN');$user=getenv('MYD_TEST_DB_USER');$password=getenv('MYD_TEST_DB_PASSWORD');
 if(!$dsn){throw new RuntimeException('MYD_TEST_DSN is required.');}
 $source=new PDO($dsn,$user,$password,array(PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION));
-$source->exec('DROP TABLE IF EXISTS myd_child');
+$source->exec('DROP TABLE IF EXISTS myd_z_child');
 $source->exec('DROP TABLE IF EXISTS myd_parent');
 $source->exec('CREATE TABLE myd_parent (id INT NOT NULL PRIMARY KEY, title VARCHAR(255) NOT NULL, payload LONGBLOB NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
 $source->exec('CREATE TABLE myd_child (id INT NOT NULL PRIMARY KEY, parent_id INT NOT NULL, note TEXT NULL, CONSTRAINT fk_myd_parent FOREIGN KEY (parent_id) REFERENCES myd_parent(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
