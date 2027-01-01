@@ -1,0 +1,40 @@
+name: MYD Core Tests
+
+on:
+  push:
+    branches: [main, 'phase/**']
+    paths:
+      - 'myd/**'
+      - 'tests/myd/**'
+      - '.github/workflows/myd-core-tests.yml'
+  pull_request:
+    paths:
+      - 'myd/**'
+      - 'tests/myd/**'
+      - '.github/workflows/myd-core-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: PHP ${{ matrix.php }} core tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.2', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: zip
+          coverage: none
+      - name: Syntax check MYD source and tests
+        run: |
+          find myd tests/myd -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Run MYD core tests
+        run: php tests/myd/run.php

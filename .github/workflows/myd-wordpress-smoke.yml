@@ -1,0 +1,93 @@
+name: MYD WordPress Plugin Smoke
+
+on:
+  push:
+    branches: [main, 'phase/**']
+    paths:
+      - 'myd-duplicator.php'
+      - 'myd/**'
+      - 'tests/wordpress/**'
+      - 'vendor/upstream/duplicator-lite/**'
+      - '.github/workflows/myd-wordpress-smoke.yml'
+  pull_request:
+    paths:
+      - 'myd-duplicator.php'
+      - 'myd/**'
+      - 'tests/wordpress/**'
+      - 'vendor/upstream/duplicator-lite/**'
+      - '.github/workflows/myd-wordpress-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '7.4'
+            wp: '6.2'
+          - php: '8.4'
+            wp: 'latest'
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_ROOT_HOST: '%'
+          MARIADB_DATABASE: wordpress
+          MARIADB_USER: wordpress
+          MARIADB_PASSWORD: wordpress
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, dom, fileinfo, gd, iconv, mbstring, mysqli, openssl, pdo_mysql, simplexml, xml, zip
+          coverage: none
+      - name: Install WP-CLI
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o wp-cli.phar
+          php wp-cli.phar --info
+          sudo install -m 0755 wp-cli.phar /usr/local/bin/wp
+      - name: Download WordPress
+        run: |
+          mkdir -p "$RUNNER_TEMP/wp"
+          wp core download --path="$RUNNER_TEMP/wp" --version="${{ matrix.wp }}" --force
+      - name: Configure WordPress database
+        run: |
+          wp config create --path="$RUNNER_TEMP/wp" --dbname=wordpress --dbuser=wordpress --dbpass=wordpress --dbhost=127.0.0.1:3306 --skip-check
+          wp core install --path="$RUNNER_TEMP/wp" --url=http://127.0.0.1:8080 --title="MYD Duplicator Smoke" --admin_user=admin --admin_password="SmokeTest-Only-2027!" --admin_email=smoke@example.invalid
+      - name: Install MYD plugin package
+        run: |
+          mkdir -p "$RUNNER_TEMP/wp/wp-content/plugins/myd-duplicator"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/wp/wp-content/plugins/myd-duplicator"
+          test -f "$RUNNER_TEMP/wp/wp-content/plugins/myd-duplicator/myd-duplicator.php"
+          test -f "$RUNNER_TEMP/wp/wp-content/plugins/myd-duplicator/vendor/upstream/duplicator-lite/duplicator-main.php"
+      - name: Activate MYD plugin
+        run: |
+          wp plugin activate myd-duplicator --path="$RUNNER_TEMP/wp"
+          wp option get active_plugins --format=json --path="$RUNNER_TEMP/wp" > "$RUNNER_TEMP/active-plugins.json"
+          php -r '$p=json_decode(file_get_contents($argv[1]), true); if (is_array($p) && in_array("myd-duplicator/myd-duplicator.php", $p, true)) exit(0); exit(1);' "$RUNNER_TEMP/active-plugins.json"
+      - name: Verify runtime constants and MYD autoloader
+        run: |
+          wp eval 'if (!defined("DUPLICATOR____FILE") || basename(DUPLICATOR____FILE) !== "myd-duplicator.php") { fwrite(STDERR, "Plugin file binding is incorrect\n"); exit(1); } if (!defined("DUPLICATOR____PATH") || !is_file(DUPLICATOR____PATH . "/duplicator-main.php")) { fwrite(STDERR, "Upstream path binding is incorrect\n"); exit(1); } if (!class_exists("MYD\\Duplicator\\Core\\JobStateMachine")) { fwrite(STDERR, "MYD autoloader is unavailable\n"); exit(1); } echo "MYD runtime bootstrap verified\n";' --path="$RUNNER_TEMP/wp"
+      - name: Verify MYD diagnostics admin page registration
+        run: |
+          wp eval 'wp_set_current_user(1); do_action("admin_menu"); global $submenu; $found=false; foreach ((array)($submenu["tools.php"] ?? array()) as $item) { if (isset($item[2]) && $item[2] === "myd-duplicator-core") { $found=true; break; } } if (!$found) { fwrite(STDERR, "MYD diagnostics page was not registered\\n"); exit(1); } echo "MYD diagnostics page registered\\n";' --path="$RUNNER_TEMP/wp"
+      - name: Run full WordPress backup and staged restore E2E
+        env:
+          MYD_TEST_DB_ADMIN_PASSWORD: root
+        run: wp eval-file "$GITHUB_WORKSPACE/tests/wordpress/e2e-backup-restore.php" --path="$RUNNER_TEMP/wp"
+      - name: Deactivate MYD plugin
+        run: wp plugin deactivate myd-duplicator --path="$RUNNER_TEMP/wp"
