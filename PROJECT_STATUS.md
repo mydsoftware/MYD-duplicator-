@@ -42,6 +42,7 @@
 ### تحویل‌های پیاده‌سازی‌شده
 - [x] JobState / JobStateMachine، PdoJobRepository با optimistic version، FileLock و Manifest نسخه‌دار.
 - [x] BackupJobRunner هم‌زمان با lock per-site، stage transitions و ثبت failure/completion.
+- [x] RestoreJobRunner برای staged restore، archive preflight، استخراج امن و DB staging import.
 - [x] تست FileLock بین دو process مستقل PHP و تست stale-state transition.
 - [x] FileScanner، exclusion policy، FileHasher و BackupManifestBuilder.
 - [x] BackupPackageBuilder برای Full، Files-only و Database-only.
@@ -53,9 +54,9 @@
 - [x] snapshot مسیر `vendor/upstream/duplicator-lite/` در این شاخه تغییر نکرده است.
 
 ### شواهد CI تأییدشده
-- Core tests: 44 تست در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53183615875](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53183615875)
-- MariaDB integration: 44 core tests + 27 database/job/migration/package tests در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53183615502](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53183615502)
-- WordPress smoke: activation، runtime constants، MYD autoloader، ثبت صفحه diagnostics و deactivation روی PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest موفق. [Run 53183615941](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53183615941)
+- Core tests: 45 تست در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53184038579](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53184038579)
+- MariaDB integration: 45 core tests + 33 database/job/backup-runner/restore-runner/migration/package tests در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53184038649](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53184038649)
+- WordPress smoke: activation، runtime constants، MYD autoloader، ثبت صفحه diagnostics و deactivation روی PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest موفق. [Run 53184038601](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53184038601)
 
 ### موارد باز برای بستن فاز
 - [ ] اتصال Backup/Restore به WordPress admin و job worker.
