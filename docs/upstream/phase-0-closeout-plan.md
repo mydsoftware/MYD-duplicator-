@@ -1,32 +1,45 @@
 # برنامه بستن فاز صفر
 
-## هدف
+## وضعیت
 
-تثبیت snapshot upstream، شواهد حقوقی، معماری واقعی، baseline تست و امنیت پایه پیش از توسعه قابلیت‌های MYD.
+Baseline فنی و عملیاتی اولیه تکمیل شده است. فاز صفر تا زمان تکمیل تطبیق مجوز release-level و آزمون‌های امنیتی installer/restore بسته نهایی محسوب نمی‌شود.
 
-## اقلام تکمیل‌شده
+## شواهد تکمیل‌شده
 
-- دریافت رسمی Duplicator Lite 5.3.1 از SVN و ثبت snapshot.
-- ثبت Manifest و SHA-256 اولیه.
-- PHP syntax lint موفق برای PHP 7.4 تا 8.4.
-- نمونه‌خوانی معماری package، archive، installer، AJAX و REST.
-- ایجاد generator برای inventory و SBOM ساختاری.
-- ایجاد workflow برای WordPress activation smoke.
+- snapshot رسمی Duplicator Lite 5.3.1 با 1,990 فایل دریافت شد.
+- export مستقل SVN و مقایسه SHA-256 تمام فایل‌ها موفق شد.
+- PHP lint برای PHP 7.4 تا 8.4 با 6 job موفق اجرا شد.
+- WordPress activation/deactivation smoke روی PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest موفق شد.
+- inventory و SBOM ساختاری تولید شدند: 19 package، 167 asset.
+- مجوز اعلام‌شده upstream برای 19 package ثبت شد: 18 MIT و یک ISC؛ نسخه دقیق embedded هنوز تطبیق نشده.
+- نقشه معماری Backup/Restore/Installer و extension pointها ثبت شد.
+- ممیزی امنیتی ایستا و فهرست تست‌های منفی تهیه شد.
+- build ZIP دوبار اجرا شد؛ هر دو خروجی byte-identical با 1,990 فایل و SHA-256 یکسان بودند.
+- ADRهای مرز upstream، عدم AI در V1، build کانال‌های فروش و پیاده‌سازی مستقل Pro ثبت شدند.
 
 ## دروازه‌های خروج
 
-| دروازه | مدرک لازم | وضعیت |
-|---|---|---|
-| Provenance | tag رسمی، manifest، checksum و تطبیق مستقل | جزئی؛ checksum مستقل هنوز اجرا نشده |
-| PHP syntax | تمام ماتریس PHP سبز | تکمیل |
-| WordPress smoke | نصب/فعال‌سازی/غیرفعال‌سازی روی حداقل و نسخه جدید WP | در انتظار اجرای workflow |
-| Dependency inventory | فهرست packageها و فایل‌های دارای مجوز | generator اضافه شد؛ خروجی workflow در انتظار |
-| Legal review | نسخه دقیق و مجوز قابل استناد همه اجزای توزیع‌شده | باز؛ packageها باید با upstream دقیق تطبیق داده شوند |
-| Architecture | نقشه جریان Backup/Restore/Installer و extension points | نمونه‌برداری شد؛ مستندات جریان کامل هنوز لازم است |
-| Security | بررسی منفی AJAX/REST، Zip Slip، CSRF و secret storage | باز؛ static review فقط نمونه‌محور است |
-| Reproducible build | بسته خروجی با manifest و checksum قابل تکرار | باز |
-| ADR | مرز تغییر upstream، scope V1 و ساختار ماژولار MYD | مستندات پایه موجود؛ ADR اجرایی لازم است |
+| دروازه | شواهد/وضعیت |
+|---|---|
+| Provenance | تکمیل؛ export مستقل SVN و تطبیق تمام checksumها موفق |
+| PHP syntax | تکمیل؛ PHP 7.4 تا 8.4 سبز |
+| WordPress smoke | تکمیل؛ نصب/فعال‌سازی/غیرفعال‌سازی روی دو ترکیب PHP/WP سبز |
+| Dependency inventory | baseline تکمیل؛ 19 package شناسایی و مجوز upstream ثبت شد |
+| Release-level legal review | باز؛ نسخه/commit دقیق 19 package و مجوز همان release باید احراز شود |
+| Asset license review | باز؛ 157 از 167 asset هنوز evidence کافی ندارند |
+| Architecture | نقشه جریان و hookها مستند؛ trace کامل runtime و failure stateها باز |
+| Static security review | تکمیل در سطح نمونه‌خوانی؛ یافته‌ها و محدودیت‌ها مستند |
+| Dynamic security / Restore | باز؛ traversal، symlink، archive bomb، endpoint matrix، secret handling و cleanup نیازمند تست‌اند |
+| Reproducible baseline build | تکمیل؛ ZIP دوباره‌سازی‌شده byte-identical و CRC-valid |
+| Final MYD build | خارج از فاز صفر؛ پس از ایجاد لایه اختصاصی MYD اجرا می‌شود |
+| ADR | ADR-0001 تا ADR-0004 ثبت شده‌اند |
 
-## سیاست تصمیم
+## تصمیم درباره بستن فاز
 
-فاز صفر فقط با evidence واقعی بسته می‌شود. موفقیت PHP lint یا WordPress activation به‌تنهایی به معنی تکمیل audit حقوقی/امنیتی یا تأیید restore نیست. موردی که به‌دلیل نبود محیط یا evidence قابل تکمیل نباشد، باید به‌عنوان مانع/ریسک باز ثبت شود و فاز صفر نباید صوری بسته شود.
+فاز صفر از نظر دریافت سورس، provenance، PHP lint، smoke اولیه WordPress، نقشه معماری و baseline build آماده ورود به توسعه کنترل‌شده است. بااین‌حال، بسته‌شدن حقوقی/امنیتی کامل به‌صورت صوری اعلام نمی‌شود.
+
+دو دسته ریسک باید پیش از انتشار تجاری بسته شوند:
+1. تطبیق release-level مجوز dependencyها و attribution دارایی‌ها.
+2. تست adversarial و runtime مسیرهای Installer/Restore.
+
+اگر توسعه Phase 1 پیش از رفع این موارد آغاز شود، نباید این موارد از backlog حذف شوند؛ آن‌ها release gate باقی می‌مانند و هر تغییری در archive/installer باید با regression/security test همراه باشد.
