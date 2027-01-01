@@ -11,7 +11,7 @@ PR: #4 — Draft
 
 ## شواهد قابل بازتولید
 - WordPress E2E: 36 assertion در هر دو ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest — Run 53190624352.
-- Core: 50 تست در هر نسخه PHP 7.4/8.2/8.4 شامل wp-config rewriter — Run 53190730065.
+- Core: 60 تست در هر نسخه PHP 7.4/8.2/8.4 شامل wp-config rewriter و LiveRestoreDeployer — Run 53191825851.
 - Database: 39 تست integration در هر نسخه PHP 7.4/8.2/8.4 شامل filesystem path migration — Run 53190729972.
 - SVN snapshot زیر vendor/upstream/duplicator-lite در تغییرات شاخه دست‌نخورده باقی مانده است.
 
@@ -45,6 +45,7 @@ PR: #4 — Draft
 ## Release gates باقی‌مانده
 - Live restore/deployment روی مقصد تغییر دامنه با rollback و recovery.
 - worker مستقل/قابل‌بازیابی، lease/heartbeat و interruption recovery؛ WP-Cron worker اولیه موجود است.
+- اتصال LiveRestoreDeployer به WordPress admin، ثبت rollback path و تست HTTP/real server.
 - DupArchive و تکمیل adversarial ZIP matrix.
 - Large-site/large-database و resource-budget tests.
 - تکمیل تست HTTP و UX عملیات مدیریتی WordPress، مشاهده jobها و اجرای async.
