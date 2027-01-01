@@ -235,11 +235,11 @@ final class LiveRestoreDeployer
             if (!is_string($sourceHash) || !is_string($targetHash) || !hash_equals($sourceHash, $targetHash)) {
                 throw new RuntimeException('Copied deployment file failed SHA-256 verification: ' . $relative);
             }
-            @chmod($target, fileperms($sourceFile) & 0644);
+            @chmod($target, basename($target) === 'wp-config.php' ? 0600 : 0644);
             @touch($target, filemtime($sourceFile));
         });
         $this->copyDirectories($source, $source, $destination, $excludeInternal);
-        @chmod($destination, fileperms($source) & 0755);
+        @chmod($destination, 0755);
     }
 
     private function copyDirectories($root, $current, $destination, $excludeInternal)
@@ -254,7 +254,7 @@ final class LiveRestoreDeployer
             $relative = ltrim(substr($path, strlen($root)), DIRECTORY_SEPARATOR);
             $target = $destination . DIRECTORY_SEPARATOR . $relative;
             if (!is_dir($target) && !@mkdir($target, 0755, true)) { throw new RuntimeException('Unable to create staged directory during deployment copy.'); }
-            @chmod($target, fileperms($path) & 0755);
+            @chmod($target, 0755);
             $this->copyDirectories($root, $path, $destination, $excludeInternal);
         }
     }
