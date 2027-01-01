@@ -19,10 +19,18 @@
 - writeها در batch محدود commit می‌شوند.
 - گزارش شامل جدول‌ها، ردیف‌ها، مقادیر تغییرکرده و conflictها است.
 
+## مهاجرت مسیر فایل‌سیستم
+متد `migrateFilesystemPath(oldPath, newPath, dryRun, batchSize)` از همان موتور امن برای جایگزینی exact/case-sensitive مسیرهای مطلق در ستون‌های متنی و مقادیر serialized استفاده می‌کند. dry-run پیش‌فرض است و apply دارای optimistic comparison و batch commit است. این قابلیت محتوای فایل‌ها یا مسیرهای واقعی روی دیسک را جابه‌جا نمی‌کند.
+
+## بازنویسی wp-config.php
+`WpConfigRewriter` با `token_get_all()` فایل PHP را بدون اجرا parse می‌کند و فقط یک تعریف literal از `DB_NAME` را بازنویسی می‌کند. تعریف تکراری، مقدار غیر literal، نام دیتابیس نامعتبر یا نبود تعریف یکتا باعث fail-closed می‌شود. `RestoreJobRunner` در صورت دریافت target database name، پیش از completed کردن job، `wp-config.php` در staging را به database مقصد متصل می‌کند.
+
 ## محدودیت‌ها
-- فقط URL exact و case-sensitive؛ protocol variants، trailing slash variants و دامنه‌های متفاوت باید جداگانه درخواست شوند.
-- path rewrite در filesystem و serializationهای سفارشی انجام نمی‌شود.
+- فقط URL/path exact و case-sensitive؛ protocol variants، trailing slash variants و دامنه/مسیرهای متفاوت باید جداگانه درخواست شوند.
+- این path migrator فایل‌ها را روی filesystem move/rename نمی‌کند و مسیرهای hard-coded در PHP، custom serializationهای opaque و BLOB را تغییر نمی‌دهد.
 - JSON، BLOB، binary، ستون‌های generated و جدول‌های فاقد PK فعلاً تغییر نمی‌کنند.
 - custom serialization در `C:` قابل بازنویسی نیست.
 - تغییرات روی دیتابیس زنده بدون backup قبلی و staging/maintenance window توصیه نمی‌شود.
-- این موتور هنوز به UI/WordPress admin action و فرآیند کامل انتقال سایت متصل نشده است.
+- rewrite فایل config فقط DB_NAME literal را تغییر می‌دهد؛ DB_HOST/DB_USER/DB_PASSWORD، ABSPATH، WP_CONTENT_DIR، WP_HOME و WP_SITEURL constants بازنویسی نمی‌شوند.
+- اگر wp-config.php خارج از ABSPATH قرار داشته و در آرشیو نباشد، staged restore با target database name fail می‌شود؛ capture فایل config خارج از root هنوز پشتیبانی نشده است.
+- این ابزارها هنوز به live deployment/rollback کامل متصل نشده‌اند.
