@@ -19,48 +19,52 @@
 
 ### 1. Core lifecycle و concurrency
 - مدل وضعیت job و transitionهای مجاز.
-- قرارداد repository برای persistence.
-- lock بین‌پردازه‌ای با timeout و آزادسازی مطمئن.
-- cancellation و failure باید terminal state باشند.
-- جلوگیری از اجرای دوباره transition نامعتبر.
+- [ ] قرارداد repository برای persistence.
+- [x] lock فایل با timeout، آزادسازی و کنترل اولیه symlink/inode.
+- [x] cancellation و failure به‌عنوان terminal state در state machine.
+- [x] جلوگیری از transition نامعتبر.
+- [ ] آزمون چندپردازه‌ای race و repository پایدار job.
 
 ### 2. Backup pipeline
-- تعریف قرارداد Scan، Database Dump، Archive Writer و Manifest.
-- پیمایش فایل به‌صورت streaming/chunked.
-- فیلتر مسیرها و exclusionهای حساس.
-- پشتیبانی از Full، Files-only و Database-only.
-- کنترل فضای آزاد، memory و time budget.
-- ثبت checkpoint برای ادامه کار.
+- [x] Scan، Database Dump، Archive Writer و Manifest به‌صورت primitiveهای قابل ترکیب.
+- [x] پیمایش فایل lazy و hash قطعه‌ای؛ محتوای فایل در RAM بارگذاری کامل نمی‌شود.
+- [x] فیلتر مسیرها و exclusion subtree.
+- [x] پشتیبانی از Full، Files-only و Database-only در BackupPackageBuilder.
+- [ ] کنترل فضای آزاد، memory و time budget در orchestration.
+- [ ] checkpoint/resume و cancellation اجرایی.
 
 ### 3. Archive و integrity
-- adapter برای ZIP و DupArchive بدون قفل‌کردن domain به یک engine.
-- تولید manifest قطعی و مرتب‌شده.
-- SHA-256 برای هر artifact و فایل‌های manifest.
-- تشخیص فایل تغییرکرده حین backup.
-- اعتبارسنجی اندازه، تعداد فایل و checksum.
-- محدودیت اندازه/تعداد ورودی و سیاست مقابله با archive bomb.
+- [x] ZIP writer و inspector؛ DupArchive adapter هنوز وجود ندارد.
+- [x] تولید manifest قطعی و مرتب‌شده.
+- [x] SHA-256 برای فایل‌ها، manifest و archive.
+- [x] تشخیص تغییر منبع حین hash/archive.
+- [x] اعتبارسنجی اندازه، تعداد فایل، path و checksum.
+- [x] سقف اندازه/تعداد/نسبت فشرده‌سازی در inspector.
+- [ ] تست adversarial کامل symlink، archive bomb و ZIP edge cases.
 
 ### 4. Database
-- dump قطعه‌ای و قابل ادامه.
-- حفظ charset، collation، view و ساختار جدول‌ها در حد پشتیبانی engine.
-- عدم نگهداری کل dump در حافظه.
-- ثبت checkpoint و گزارش خطای دقیق.
-- آزمون دیتابیس بزرگ و داده‌های BLOB.
+- [x] dump قطعه‌ای ردیف‌به‌ردیف در JSONL داخلی؛ هر ردیف به‌صورت bounded record.
+- [x] حفظ schema جدول‌های پایه، charset/collation موجود در CREATE TABLE، متن، NULL و BLOB.
+- [x] استفاده از repeatable-read snapshot برای جدول‌های transactional؛ non-transactional best-effort.
+- [x] import با Prepared Statement و transaction batch.
+- [ ] پشتیبانی VIEW/TRIGGER/PROCEDURE/FUNCTION/EVENT و checkpoint/resume.
+- [ ] آزمون دیتابیس بزرگ و ردیف‌های بزرگ‌تر از سقف پیش‌فرض.
 
 ### 5. Restore و Recovery
-- preflight مستقل از عملیات نوشتن.
-- اعتبارسنجی manifest و archive قبل از استخراج.
-- استخراج به مسیر staging محدود و امن.
-- جلوگیری از traversal، symlink escape و overwrite ناخواسته.
-- بازیابی DB با batch و checkpoint.
-- rollback/cleanup کنترل‌شده و ثبت نتیجه.
-- dry-run و گزارش تفاوت‌های محیط مقصد.
+- [ ] preflight مستقل محیط WordPress/DB پیش از نوشتن.
+- [x] اعتبارسنجی manifest و archive قبل از استخراج.
+- [x] استخراج به staging directory جدید و محدود.
+- [x] رد traversal، duplicate path، symlink archive و overwrite.
+- [x] import دیتابیس در batchهای محدود؛ import کامل schema اتمیک نیست.
+- [ ] rollback/cleanup تراکنشی کل restore و resume پس از interruption.
+- [ ] dry-run اختلاف محیط مقصد و deployment نهایی WordPress.
 
 ### 6. Migration
-- تشخیص source/destination و پیش‌نیازهای مقصد.
-- نگاشت URL و مسیر فایل به‌صورت مرحله‌ای.
-- Search & Replace سازگار با داده serialize شده WordPress؛ استفاده از replace ساده SQL ممنوع.
-- تولید گزارش قبل/بعد و امکان توقف امن.
+- [ ] تشخیص source/destination و preflight کامل مقصد.
+- [ ] نگاشت filesystem path و URL variants.
+- [x] URL exact replacement برای ستون‌های CHAR/VARCHAR/TEXT با parser serialization مستقل از unserialize.
+- [x] dry-run، گزارش ردیف/مقدار و optimistic conflict check.
+- [ ] UI/WordPress integration، stop/resume و گزارش before/after کامل.
 
 ## فازبندی داخلی
 - 1A: Domain contracts، state machine، lock و test harness.
@@ -82,8 +86,26 @@
 9. upstream snapshot بدون تغییر بماند.
 10. مستندات، threat model، feature matrix و گزارش شواهد به‌روز شوند.
 
-## وضعیت
-- [x] شاخه اختصاصی فاز ایجاد شد.
-- [x] قرارداد اولیه lifecycle و integrity در حال پیاده‌سازی است.
-- [ ] مراحل 1B تا 1F هنوز اجرا و تست نشده‌اند.
-- [ ] فاز تا عبور تمام معیارهای پذیرش بسته نخواهد شد.
+## وضعیت اجرایی
+- [x] شاخه اختصاصی و PR Draft ایجاد شد.
+- [x] 1A primitiveهای lifecycle، lock و manifest.
+- [x] 1B file scanner و package orchestration برای Full/Files-only/Database-only.
+- [x] 1C ZIP archive writer، inspector و SHA-256.
+- [x] 1D MySQL/MariaDB JSONL dump/import.
+- [x] 1E staged ZIP extraction و manifest verification.
+- [x] 1F URL dry-run/apply و serialized value rewrite برای ساختارهای پشتیبانی‌شده.
+- [ ] فاز هنوز بسته نیست؛ موارد باز در معیارهای پذیرش و بخش‌های بالا مشخص شده‌اند.
+
+## معیارهای پذیرش — وضعیت واقعی
+1. [ ] multi-process lock/race و persistence job.
+2. [ ] تست فایل/دیتابیس بزرگ و محدودیت منابع.
+3. [x] Full / Files-only / Database-only package در MariaDB CI.
+4. [x] manifest deterministic و checksum verification.
+5. [ ] adversarial ZIP matrix کامل شامل symlink و archive bomb.
+6. [ ] restore واقعی یک WordPress site روی مقصد تغییر دامنه.
+7. [ ] interruption/restart، rollback و recovery کامل.
+8. [ ] PHP 7.4/8.2/8.4 و MariaDB integration سبز؛ WordPress integration MYD باقی است.
+9. [x] snapshot upstream در تغییرات این شاخه دست‌نخورده مانده است.
+10. [ ] ممیزی نهایی و feature/docs evidence پس از بستن موارد باز.
+
+فاز تا عبور تمام معیارهای پذیرش بسته نخواهد شد.
