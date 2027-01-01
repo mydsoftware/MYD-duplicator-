@@ -78,10 +78,22 @@ check(!$manifest->verifyFiles($tmp), 'modified file fails manifest verification'
 $lockPath = $tmp . '/job.lock';
 $lock = new FileLock($lockPath);
 check($lock->acquire(0.1), 'file lock acquired');
+$contender = new FileLock($lockPath);
+check(!$contender->acquire(0.1), 'concurrent lock contender times out');
 $lock->release();
 $secondLock = new FileLock($lockPath);
 check($secondLock->acquire(0.1), 'released lock can be acquired again');
 $secondLock->release();
+if (function_exists('symlink')) {
+    $target = $tmp . '/lock-target';
+    file_put_contents($target, '');
+    symlink($target, $tmp . '/linked.lock');
+    check(throwsException(function () use ($tmp) {
+        new FileLock($tmp . '/linked.lock');
+    }), 'symbolic-link lock path rejected');
+    unlink($tmp . '/linked.lock');
+    unlink($target);
+}
 
 unlink($tmp . '/alpha.txt');
 unlink($lockPath);
