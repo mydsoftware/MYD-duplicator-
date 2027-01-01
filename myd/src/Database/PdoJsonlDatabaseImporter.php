@@ -26,7 +26,7 @@ final class PdoJsonlDatabaseImporter
     /** @return array{tables:int,rows:int} */
     public function assertTargetEmpty()
     {
-        $statement = $this->pdo->query("SHOW FULL TABLES WHERE Table_type = 'BASE TABLE'");
+        $statement = $this->pdo->query("SHOW FULL TABLES");
         $row = $statement->fetch(PDO::FETCH_NUM);
         $statement->closeCursor();
         if (is_array($row)) {
