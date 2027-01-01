@@ -73,6 +73,8 @@
 
 **وضعیت:** فاز ۱ در حال اجراست؛ هسته‌های اولیه و CI آن تحویل شده‌اند، اما فاز کامل یا آماده انتشار نیست.
 
+ممیزی اجرایی و محدودیت‌ها: docs/phase-1-implementation-audit.md
+
 PR Draft: https://github.com/mydsoftware/MYD-duplicator-/pull/4  
 Issue: https://github.com/mydsoftware/MYD-duplicator-/issues/3
 
