@@ -100,6 +100,7 @@ try {
     e2eCheck(has_action('admin_post_myd_duplicator_backup') !== false, 'protected backup admin-post handler is registered');
     e2eCheck(has_action('admin_post_myd_duplicator_restore') !== false, 'protected staged-restore admin-post handler is registered');
     e2eCheck(has_action('admin_post_myd_duplicator_download') !== false, 'protected archive-download admin-post handler is registered');
+    e2eCheck(has_action('myd_duplicator_process_job') !== false, 'WP-Cron job worker callback is registered');
     $privateStorage = new MYD\Duplicator\WordPress\PrivateStorage();
     $privateDirectory = $privateStorage->directory();
     e2eCheck(realpath($privateDirectory) !== false && strpos(realpath($privateDirectory) . DIRECTORY_SEPARATOR, realpath(ABSPATH) . DIRECTORY_SEPARATOR) !== 0, 'backup storage is enforced outside the WordPress document root');
@@ -112,6 +113,7 @@ try {
     e2eCheck(strpos($adminHtml, 'myd_duplicator_backup') !== false && strpos($adminHtml, 'myd_duplicator_restore') !== false, 'admin UI exposes nonce-protected backup and staged-restore forms');
     e2eCheck(strpos($adminHtml, 'myd_duplicator_download') !== false, 'admin UI lists protected archive download action');
     e2eCheck(strpos($adminHtml, 'PHP version') !== false, 'admin UI retains runtime diagnostics');
+    e2eCheck(strpos($adminHtml, 'Recent jobs') !== false, 'admin UI exposes persistent job status listing');
     unlink($uiFixture);
 
     $fixtureValue = serialize(array('url' => home_url(), 'nested' => array('url' => home_url() . '/nested')));
@@ -157,6 +159,30 @@ try {
     e2eCheck($tableCount >= 10, 'restored WordPress database contains the expected core tables');
     $jobTableCount = (int) $stage->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = '" . $GLOBALS['wpdb']->prefix . "myd_jobs'")->fetchColumn();
     e2eCheck($jobTableCount === 0, 'backup excludes volatile MYD job-control table from restored site database');
+
+    $workerBackupName = 'myd-backup-' . gmdate('Ymd-His') . '-' . bin2hex(random_bytes(6)) . '.zip';
+    $workerBackupJobId = $jobs->create('backup', array('mode' => 'full', 'archive' => $workerBackupName, 'site_url' => home_url()));
+    MYD\Duplicator\WordPress\AdminOperations::processJob($workerBackupJobId);
+    $workerBackupJob = $jobs->find($workerBackupJobId);
+    $workerBackupPath = $privateDirectory . DIRECTORY_SEPARATOR . $workerBackupName;
+    e2eCheck($workerBackupJob['status'] === MYD\Duplicator\Core\JobState::COMPLETED && is_file($workerBackupPath), 'WP-Cron worker processes a queued full backup job');
+
+    $workerStageDatabase = 'myd_worker_' . bin2hex(random_bytes(4));
+    $admin->exec('CREATE DATABASE `' . $workerStageDatabase . '` CHARACTER SET utf8mb4');
+    $grantUser = str_replace("'", "''", DB_USER);
+    $admin->exec("GRANT ALL PRIVILEGES ON `" . $workerStageDatabase . "`.* TO '" . $grantUser . "'@'%'");
+    $workerRestoreJobId = $jobs->create('restore', array('archive' => $workerBackupName, 'target_database' => $workerStageDatabase));
+    MYD\Duplicator\WordPress\AdminOperations::processJob($workerRestoreJobId);
+    $workerRestoreJob = $jobs->find($workerRestoreJobId);
+    $workerRestorePath = $privateDirectory . DIRECTORY_SEPARATOR . 'restore-' . $workerRestoreJobId;
+    $workerStagePdo = new PDO('mysql:host=' . $host . ';port=' . $port . ';dbname=' . $workerStageDatabase . ';charset=utf8mb4', 'root', $adminPassword, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+    $workerRestoredUrl = $workerStagePdo->query("SELECT option_value FROM `" . $GLOBALS['wpdb']->prefix . "options` WHERE option_name = 'siteurl'")->fetchColumn();
+    e2eCheck($workerRestoreJob['status'] === MYD\Duplicator\Core\JobState::COMPLETED && is_file($workerRestorePath . '/wp-config.php'), 'WP-Cron worker completes staged restore into private filesystem');
+    e2eCheck($workerRestoredUrl === home_url(), 'WP-Cron worker imports the queued restore into its separate staging database');
+    $workerStagePdo = null;
+    $admin->exec('DROP DATABASE IF EXISTS `' . $workerStageDatabase . '`');
+    e2eRemoveTree($workerRestorePath);
+    @unlink($workerBackupPath);
 
     echo 'WORDPRESS E2E RESULT: ' . $GLOBALS['myd_e2e_passed'] . ' passed, 0 failed' . PHP_EOL;
 } finally {
