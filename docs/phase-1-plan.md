@@ -110,7 +110,7 @@
 5. [ ] adversarial ZIP matrix کامل؛ traversal، symlink، extra-entry و compression-ratio تست شده‌اند، اما ZIP64/encrypted/corrupt/entry-count و TOCTOU کامل نیست.
 6. [x] WordPress full backup/restore روی staging و URL migration روی دیتابیس staging در CI؛ [ ] live deployment روی مقصد تغییر دامنه و filesystem path rewrite.
 7. [ ] interruption/restart، rollback و recovery کامل.
-8. [x] Core 45 tests + Database 33 integration tests روی PHP 7.4/8.2/8.4 و WordPress E2E با 11 assertion روی WP 6.2/PHP 7.4 و WP latest/PHP 8.4 سبز است.
+8. [x] Core 45 tests + Database 34 integration tests روی PHP 7.4/8.2/8.4 و WordPress E2E با 11 assertion روی WP 6.2/PHP 7.4 و WP latest/PHP 8.4 سبز است.
 9. [x] snapshot upstream در تغییرات این شاخه دست‌نخورده مانده است.
 10. [ ] ممیزی نهایی و feature/docs evidence پس از بستن موارد باز.
 
