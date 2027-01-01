@@ -42,6 +42,9 @@ try {
 
     e2eCheck(is_file(ABSPATH . 'wp-config.php') && is_file(ABSPATH . 'wp-includes/version.php'), 'source WordPress files are present before backup');
 
+    $fixtureValue = serialize(array('url' => home_url(), 'nested' => array('url' => home_url() . '/nested')));
+    $GLOBALS['wpdb']->replace($GLOBALS['wpdb']->options, array('option_name' => 'myd_e2e_serialized_fixture', 'option_value' => $fixtureValue, 'autoload' => 'no'), array('%s', '%s', '%s'));
+
     $jobs = new MYD\Duplicator\Core\Persistence\PdoJobRepository($source, $GLOBALS['wpdb']->prefix . 'myd_jobs');
     $jobs->install();
     $hasher = new MYD\Duplicator\Integrity\FileHasher();
@@ -65,6 +68,19 @@ try {
     e2eCheck(is_file($stageFiles . '/wp-includes/version.php'), 'restored WordPress core version file exists in staging');
     $restoredSiteUrl = $stage->query("SELECT option_value FROM `" . $GLOBALS['wpdb']->prefix . "options` WHERE option_name = 'siteurl'")->fetchColumn();
     e2eCheck($restoredSiteUrl === home_url(), 'restored WordPress database retains the site URL');
+    $migrationReader = new PDO('mysql:host=' . $host . ';port=' . $port . ';dbname=' . $stageDatabase . ';charset=utf8mb4', 'root', $adminPassword, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+    $migrationWriter = new PDO('mysql:host=' . $host . ';port=' . $port . ';dbname=' . $stageDatabase . ';charset=utf8mb4', 'root', $adminPassword, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+    $migrator = new MYD\Duplicator\Migration\PdoWordPressUrlMigrator($migrationReader, $migrationWriter, new MYD\Duplicator\Migration\SerializedValueRewriter());
+    $dryMigration = $migrator->migrate(home_url(), 'https://restored.example.test', true, 50);
+    e2eCheck($dryMigration['rows_changed'] >= 3, 'WordPress URL migration dry-run finds options, serialized values and job payloads');
+    $appliedMigration = $migrator->migrate(home_url(), 'https://restored.example.test', false, 50);
+    $newSiteUrl = $stage->query("SELECT option_value FROM `" . $GLOBALS['wpdb']->prefix . "options` WHERE option_name = 'siteurl'")->fetchColumn();
+    $serializedFixture = $stage->query("SELECT option_value FROM `" . $GLOBALS['wpdb']->prefix . "options` WHERE option_name = 'myd_e2e_serialized_fixture'")->fetchColumn();
+    $decodedFixture = unserialize($serializedFixture, array('allowed_classes' => false));
+    e2eCheck($appliedMigration['conflicts'] === 0 && $newSiteUrl === 'https://restored.example.test', 'WordPress site URL migrates without optimistic-lock conflicts');
+    e2eCheck($decodedFixture['url'] === 'https://restored.example.test' && $decodedFixture['nested']['url'] === 'https://restored.example.test/nested', 'serialized WordPress option remains valid after URL length rewrite');
+    $migrationReader = null;
+    $migrationWriter = null;
     $tableCount = (int) $stage->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_type = 'BASE TABLE'")->fetchColumn();
     e2eCheck($tableCount >= 10, 'restored WordPress database contains the expected core tables');
 
