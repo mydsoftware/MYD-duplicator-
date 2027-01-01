@@ -1,0 +1,70 @@
+name: Import Duplicator Lite upstream
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/upstream/import-request.md
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-import-main
+  cancel-in-progress: false
+
+jobs:
+  import-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install Subversion
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes subversion
+      - name: Verify official WordPress.org SVN tag
+        run: |
+          set -euo pipefail
+          svn ls https://plugins.svn.wordpress.org/duplicator/tags/5.3.1 >/dev/null
+      - name: Export official source
+        run: |
+          set -euo pipefail
+          mkdir -p vendor/upstream
+          rm -rf vendor/upstream/duplicator-lite
+          svn export --quiet --force \
+            https://plugins.svn.wordpress.org/duplicator/tags/5.3.1 \
+            vendor/upstream/duplicator-lite
+          test -f vendor/upstream/duplicator-lite/duplicator.php
+      - name: Generate source manifest and checksums
+        run: |
+          set -euo pipefail
+          file_count="$(find vendor/upstream/duplicator-lite -type f | wc -l | tr -d ' ')"
+          {
+            echo "# Upstream import manifest"
+            echo
+            echo "- Project: Duplicator Lite"
+            echo "- Source: https://plugins.svn.wordpress.org/duplicator/"
+            echo "- Tag: 5.3.1"
+            echo "- Imported at (UTC): $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            echo "- Files: ${file_count}"
+            echo "- Method: svn export (tagged release; SVN metadata excluded)"
+            echo
+            echo "Upstream snapshot is preserved unchanged. MYD code must live outside this directory."
+          } > vendor/upstream/UPSTREAM-MANIFEST.md
+          find vendor/upstream/duplicator-lite -type f -print0 | sort -z | xargs -0 sha256sum > vendor/upstream/SHA256SUMS.txt
+      - name: Commit imported source
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendor/upstream
+          if git diff --cached --quiet; then
+            echo "Upstream source is already identical; no commit required."
+            exit 0
+          fi
+          git commit -m "chore(upstream): import Duplicator Lite 5.3.1"
+          git push origin HEAD:main
