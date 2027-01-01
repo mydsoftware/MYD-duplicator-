@@ -11,8 +11,9 @@ PR: #4 — Draft
 
 ## شواهد قابل بازتولید
 - Database: 45 core + 34 integration tests در هر نسخه PHP — Run 53186304719.
-- WordPress E2E: 34 assertion در هر دو ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest — Run 53189563669.
-- Core: 45 تست در هر نسخه PHP 7.4/8.2/8.4 شامل recent job listing — Run 53189328864.
+- WordPress E2E: 36 assertion در هر دو ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest — Run 53190624352.
+- Core: 50 تست در هر نسخه PHP 7.4/8.2/8.4 شامل wp-config rewriter — Run 53190730065.
+- Database: 39 تست integration در هر نسخه PHP 7.4/8.2/8.4 شامل filesystem path migration — Run 53190729972.
 - SVN snapshot زیر vendor/upstream/duplicator-lite در تغییرات شاخه دست‌نخورده باقی مانده است.
 
 ## کنترل‌های امنیتی موجود
@@ -22,7 +23,7 @@ PR: #4 — Draft
 - Database import فقط به schema staging کاملاً خالی؛ وجود table یا view موجب رد preflight می‌شود.
 - Database import با Prepared Statement و batch transactions.
 - Job persistence با optimistic version transitions، recent job listing و FileLock بین processها.
-- Backup/Restore از طریق WP-Cron صف‌بندی می‌شوند؛ worker callback و job status listing پیاده‌سازی شده و lock contention retry زمان‌بندی می‌شود.
+- Backup/Restore از طریق WP-Cron صف‌بندی می‌شوند؛ worker callback و job status listing پیاده‌سازی شده و lock contention retry زمان‌بندی می‌شود. Restore در staging، DB_NAME literal را در wp-config.php بازنویسی می‌کند؛ URL/path database migrator نیز dry-run/apply دارد.
 - عملیات Admin فقط با `manage_options` و nonce، از مسیر `admin_post_*`؛ دانلود نیز با capability/nonce و archive basename مجاز کنترل می‌شود.
 - Private storage با بررسی خروج از `ABSPATH` و permission هدف 0700؛ مسیر قابل تنظیم با `MYD_DUPLICATOR_PRIVATE_DIR`.
 - خطاهای Backup/Restore به وضعیت failed منتقل می‌شوند و lock در finally آزاد می‌شود.
