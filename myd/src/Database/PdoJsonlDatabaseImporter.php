@@ -8,12 +8,14 @@ final class PdoJsonlDatabaseImporter
 {
     private $pdo;
     private $maxLineBytes;
+    private $batchSize;
 
-    public function __construct(PDO $pdo, $maxLineBytes = 536870912)
+    public function __construct(PDO $pdo, $maxLineBytes = 536870912, $batchSize = 500)
     {
-        if (!is_int($maxLineBytes) || $maxLineBytes < 1024) { throw new RuntimeException('Invalid database import row limit.'); }
+        if (!is_int($maxLineBytes) || $maxLineBytes < 1024 || !is_int($batchSize) || $batchSize < 1 || $batchSize > 10000) { throw new RuntimeException('Invalid database import limits.'); }
         $this->pdo = $pdo;
         $this->maxLineBytes = $maxLineBytes;
+        $this->batchSize = $batchSize;
         $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         if (defined('PDO::MYSQL_ATTR_MULTI_STATEMENTS')) {
             $this->pdo->setAttribute(PDO::MYSQL_ATTR_MULTI_STATEMENTS, false);
@@ -30,6 +32,7 @@ final class PdoJsonlDatabaseImporter
         $tableCount = 0;
         $rowCount = 0;
         $foreignKeysDisabled = false;
+        $pendingRows = 0;
         try {
             $this->pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
             $foreignKeysDisabled = true;
@@ -52,7 +55,9 @@ final class PdoJsonlDatabaseImporter
                         $columns[] = $column;
                     }
                     if (!$columns) { throw new RuntimeException('Table definition has no columns.'); }
+                    if ($this->pdo->inTransaction()) { $this->pdo->commit(); }
                     $this->pdo->exec($createSql);
+                    $this->pdo->beginTransaction();
                     $placeholders = implode(',', array_fill(0, count($columns), '?'));
                     $quotedColumns = array();
                     foreach ($columns as $column) { $quotedColumns[] = $this->quoteIdentifier($column); }
@@ -67,12 +72,22 @@ final class PdoJsonlDatabaseImporter
                     foreach ($record['values'] as $value) { $values[] = $value === null ? null : $this->decode($value); }
                     $tables[$table]['statement']->execute($values);
                     $rowCount++;
+                    $pendingRows++;
+                    if ($pendingRows >= $this->batchSize) {
+                        $this->pdo->commit();
+                        $this->pdo->beginTransaction();
+                        $pendingRows = 0;
+                    }
                 } else {
                     throw new RuntimeException('Unknown database dump record type.');
                 }
             }
             if (!feof($input)) { throw new RuntimeException('Database dump read failed.'); }
+            if ($this->pdo->inTransaction()) { $this->pdo->commit(); }
             return array('tables' => $tableCount, 'rows' => $rowCount);
+        } catch (\\Throwable $e) {
+            if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
+            throw $e;
         } finally {
             fclose($input);
             if ($foreignKeysDisabled) { $this->pdo->exec('SET FOREIGN_KEY_CHECKS = 1'); }
