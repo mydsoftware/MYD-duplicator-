@@ -3,6 +3,7 @@ namespace MYD\Duplicator\Database;
 
 use PDO;
 use RuntimeException;
+use Throwable;
 
 final class PdoJsonlDatabaseImporter
 {
