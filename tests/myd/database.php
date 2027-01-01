@@ -83,6 +83,12 @@ $fullInspection=$inspector->inspect($fullPath);$fullNames=array_column($fullInsp
 dbCheck(in_array('wp-content/sample.txt',$fullNames,true)&&in_array('__myd/database.jsonl',$fullNames,true),'full package combines site files and database dump');
 $fullStage=$tmp.'-full-stage';$extractor->extract($fullPath,$fullStage);
 dbCheck(file_get_contents($fullStage.'/wp-content/sample.txt')==='MYD package file payload'&&is_file($fullStage.'/__myd/database.jsonl'),'full package restores file and database artifacts');
+$restorePdo->exec('DROP TABLE myd_z_child');
+$restorePdo->exec('DROP TABLE myd_parent');
+$packageRestore=(new PdoJsonlDatabaseImporter($restorePdo))->import($fullStage.'/__myd/database.jsonl');
+dbCheck($packageRestore['tables']===4&&$packageRestore['rows']===5,'full package database artifact restores all four tables and five rows');
+$restoredOption=unserialize($restorePdo->query("SELECT option_value FROM wp_options WHERE option_id=1")->fetchColumn(),array('allowed_classes'=>false));
+dbCheck($restoredOption['home']==='https://new.example','full package preserves migrated serialized WordPress options');
 
 $filesPath=$tmp.'-files.zip';
 $packageBuilder->create(new MYD\Duplicator\Backup\BackupPlan($siteRoot,MYD\Duplicator\Backup\BackupMode::FILES_ONLY),$filesPath);
