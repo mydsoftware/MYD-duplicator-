@@ -41,15 +41,14 @@ jobs:
           failed=0
           while IFS= read -r -d '' file; do
             echo "::group::PHP lint: $file"
-            output="$(php -l "$file" 2>&1)"
-            status=$?
-            if [[ $status -ne 0 ]]; then
+            if output="$(php -l "$file" 2>&1)"; then
+              echo "$output"
+              count=$((count + 1))
+            else
+              status=$?
               echo "$output"
               echo "::error file=$file::PHP lint failed with exit code $status on PHP ${{ matrix.php }}"
               failed=$((failed + 1))
-            else
-              echo "$output"
-              count=$((count + 1))
             fi
             echo "::endgroup::"
           done < <(find "$root" -type f -name '*.php' -print0)
