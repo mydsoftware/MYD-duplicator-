@@ -48,6 +48,24 @@ final class ZipArchiveWriter
         }
         fclose($reservation);
 
+        $extra = array();
+        foreach ($additionalFiles as $relative => $sourcePath) {
+            $normalized = Manifest::normalizeRelativePath($relative);
+            if ($normalized !== $relative || !is_string($sourcePath) || is_link($sourcePath) || !is_file($sourcePath)) {
+                @unlink($temporary);
+                throw new RuntimeException('Invalid additional archive file mapping.');
+            }
+            $extra[$normalized] = $sourcePath;
+        }
+        $manifestPaths = array();
+        foreach ($manifest->entries() as $entry) { $manifestPaths[$entry['path']] = true; }
+        foreach ($extra as $relative => $sourcePath) {
+            if (!isset($manifestPaths[$relative])) {
+                @unlink($temporary);
+                throw new RuntimeException('Additional archive file is missing from manifest.');
+            }
+        }
+
         $zip = new \ZipArchive();
         $opened = false;
         try {
