@@ -86,7 +86,7 @@ final class PdoJsonlDatabaseImporter
             if (!feof($input)) { throw new RuntimeException('Database dump read failed.'); }
             if ($this->pdo->inTransaction()) { $this->pdo->commit(); }
             return array('tables' => $tableCount, 'rows' => $rowCount);
-        } catch (\\Throwable $e) {
+        } catch (\Throwable $e) {
             if ($this->pdo->inTransaction()) { $this->pdo->rollBack(); }
             throw $e;
         } finally {
