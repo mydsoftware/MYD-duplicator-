@@ -1,5 +1,5 @@
 <?php
-namespace MYD\\Duplicator\\Restore;
+namespace MYD\Duplicator\Restore;
 
 use RuntimeException;
 
