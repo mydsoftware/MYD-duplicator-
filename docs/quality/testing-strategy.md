@@ -66,5 +66,5 @@ Workflow: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/5315687211
 - SHA-256: 16ce74c69a951b8ac2480f5f38bf0ed3bad520ca9f0cbaa08a129a8e174daf11
 
 ### تست‌های امنیتی باقی‌مانده
-- unauthenticated REST permission test در Workflow wordpress-smoke در حال اضافه‌شدن است؛ نتیجه آن تا conclusion سبز تأییدشده تلقی نمی‌شود.
+- تلاش برای آزمون REST ناشناس در workflow انجام شد، اما پاسخ HTTP به‌جای JSON REST، redirect/HTML برگرداند؛ این آزمون inconclusive است و به‌عنوان pass ثبت نمی‌شود. برای جلوگیری از false positive از smoke workflow حذف شد؛ تست مجوز REST باید در harness مناسب جداگانه انجام شود.
 - AJAX role/capability matrix، Zip Slip، symlink، archive bomb، secret storage و full restore هنوز اجرا نشده‌اند.
