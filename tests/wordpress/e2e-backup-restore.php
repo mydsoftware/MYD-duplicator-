@@ -45,6 +45,58 @@ try {
     e2eCheck(is_file(ABSPATH . 'wp-config.php') && is_file(ABSPATH . 'wp-includes/version.php'), 'source WordPress files are present before backup');
 
     wp_set_current_user(1);
+    $dieHandler = static function () {
+        return static function ($message, $title = '', $args = array()) {
+            throw new RuntimeException('WP_DIE: ' . wp_strip_all_tags((string) $message));
+        };
+    };
+    add_filter('wp_die_handler', $dieHandler, 999);
+    $savedRequest = $_REQUEST;
+    $savedPost = $_POST;
+    $savedGet = $_GET;
+    try {
+        wp_set_current_user(0);
+        foreach (array(
+            'backup' => 'handleBackup',
+            'restore' => 'handleRestore',
+            'download' => 'handleDownload',
+        ) as $operation => $method) {
+            $denied = false;
+            try {
+                MYD\\Duplicator\\WordPress\\AdminOperations::$method();
+            } catch (RuntimeException $e) {
+                $denied = strpos($e->getMessage(), 'not allowed') !== false;
+            }
+            e2eCheck($denied, 'unauthenticated admin-post ' . $operation . ' is rejected');
+        }
+
+        wp_set_current_user(1);
+        $_REQUEST = array();
+        $_POST = array();
+        $_GET = array();
+        foreach (array(
+            'backup' => 'handleBackup',
+            'restore' => 'handleRestore',
+            'download' => 'handleDownload',
+        ) as $operation => $method) {
+            $nonceRejected = false;
+            try {
+                MYD\\Duplicator\\WordPress\\AdminOperations::$method();
+            } catch (RuntimeException $e) {
+                $nonceRejected = strpos($e->getMessage(), 'WP_DIE:') === 0;
+            }
+            e2eCheck($nonceRejected, 'admin-post ' . $operation . ' rejects a missing nonce');
+        }
+    } finally {
+        $_REQUEST = $savedRequest;
+        $_POST = $savedPost;
+        $_GET = $savedGet;
+        wp_set_current_user(1);
+        remove_filter('wp_die_handler', $dieHandler, 999);
+    }
+    e2eCheck(has_action('admin_post_nopriv_myd_duplicator_backup') === false, 'backup operation has no public unauthenticated endpoint');
+    e2eCheck(has_action('admin_post_nopriv_myd_duplicator_restore') === false, 'restore operation has no public unauthenticated endpoint');
+    e2eCheck(has_action('admin_post_nopriv_myd_duplicator_download') === false, 'download operation has no public unauthenticated endpoint');
     e2eCheck(has_action('admin_post_myd_duplicator_backup') !== false, 'protected backup admin-post handler is registered');
     e2eCheck(has_action('admin_post_myd_duplicator_restore') !== false, 'protected staged-restore admin-post handler is registered');
     e2eCheck(has_action('admin_post_myd_duplicator_download') !== false, 'protected archive-download admin-post handler is registered');
