@@ -1,19 +1,19 @@
 <?php
-namespace MYD\\Duplicator\\WordPress;
+namespace MYD\Duplicator\WordPress;
 
-use MYD\\Duplicator\\Archive\\ZipArchiveInspector;
-use MYD\\Duplicator\\Archive\\ZipArchiveWriter;
-use MYD\\Duplicator\\Backup\\BackupJobRunner;
-use MYD\\Duplicator\\Backup\\BackupManifestBuilder;
-use MYD\\Duplicator\\Backup\\BackupMode;
-use MYD\\Duplicator\\Backup\\BackupPackageBuilder;
-use MYD\\Duplicator\\Backup\\BackupPlan;
-use MYD\\Duplicator\\Backup\\FileScanner;
-use MYD\\Duplicator\\Core\\Persistence\\PdoJobRepository;
-use MYD\\Duplicator\\Database\\PdoJsonlDatabaseImporter;
-use MYD\\Duplicator\\Integrity\\FileHasher;
-use MYD\\Duplicator\\Restore\\RestoreJobRunner;
-use MYD\\Duplicator\\Restore\\ZipArchiveExtractor;
+use MYD\Duplicator\Archive\ZipArchiveInspector;
+use MYD\Duplicator\Archive\ZipArchiveWriter;
+use MYD\Duplicator\Backup\BackupJobRunner;
+use MYD\Duplicator\Backup\BackupManifestBuilder;
+use MYD\Duplicator\Backup\BackupMode;
+use MYD\Duplicator\Backup\BackupPackageBuilder;
+use MYD\Duplicator\Backup\BackupPlan;
+use MYD\Duplicator\Backup\FileScanner;
+use MYD\Duplicator\Core\Persistence\PdoJobRepository;
+use MYD\Duplicator\Database\PdoJsonlDatabaseImporter;
+use MYD\Duplicator\Integrity\FileHasher;
+use MYD\Duplicator\Restore\RestoreJobRunner;
+use MYD\Duplicator\Restore\ZipArchiveExtractor;
 use PDO;
 use RuntimeException;
 use Throwable;
@@ -106,7 +106,7 @@ final class AdminOperations
             $runner = new BackupJobRunner($jobs, $builder, $directory . DIRECTORY_SEPARATOR . 'locks', home_url());
             $jobId = $jobs->create('backup', array('mode' => BackupMode::FULL, 'site_url' => home_url(), 'created_by' => get_current_user_id()));
             $result = $runner->run($jobId, new BackupPlan(ABSPATH, BackupMode::FULL), $archive, $pdo, 1.0);
-            self::redirectNotice(sprintf(__('Backup completed: %1$s (%2$s files).', 'duplicator'), $filename, (int) $result['file_count'), 'success');
+            self::redirectNotice(sprintf(__('Backup completed: %1$s (%2$s files).', 'duplicator'), $filename, (int) $result['file_count'], 'success');
         } catch (Throwable $e) {
             if (is_string($archive) && is_file($archive) && !is_link($archive)) { @unlink($archive); }
             self::redirectNotice($e->getMessage(), 'error');
