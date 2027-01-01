@@ -13,8 +13,9 @@ check($result['files']===1&&$result['bytes']===filesize($tmp.'/source/nested/dat
 check(file_get_contents($tmp.'/staging/nested/data.txt')===file_get_contents($tmp.'/source/nested/data.txt'),'extracted content matches source');
 check(throwsException(function()use($extractor,$tmp,$zipPath){$extractor->extract($zipPath,$tmp.'/staging');}),'extractor refuses existing staging directory');
 $badPath=$tmp.'/malicious.zip';$bad=new ZipArchive();$bad->open($badPath,ZipArchive::CREATE);$bad->addFromString('../outside.txt','escape');$bad->addFromString('manifest.json','{"format_version":1,"entries":[]}');$bad->close();
-check(throwsException(function()use($inspector,$badPath){$inspector->inspect($badPath);}),'inspector rejects traversal entry before extraction');
-check(!file_exists($tmp.'/outside.txt'),'traversal archive did not create an outside file');
+check(throwsException(function()use($inspector,$badPath){$inspector->inspect($badPath);}), 'inspector rejects traversal entry before extraction');
+check(throwsException(function()use($extractor,$badPath,$tmp){$extractor->extract($badPath,$tmp.'/bad-staging');}), 'extractor refuses traversal archive before creating staging directory');
+check(!file_exists($tmp.'/outside.txt')&&!file_exists($tmp.'/bad-staging'),'traversal archive did not create outside or staging files');
 $zip=new ZipArchive();$zip->open($zipPath);$zip->addFromString('unexpected.txt','extra');$zip->close();
 check(throwsException(function()use($inspector,$zipPath){$inspector->inspect($zipPath);}),'inspector rejects archive entries not covered by manifest');
 $ratioInspector=new ZipArchiveInspector(100,1048576,2097152,2);
