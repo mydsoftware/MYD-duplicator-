@@ -55,9 +55,9 @@
 - [x] snapshot مسیر `vendor/upstream/duplicator-lite/` در این شاخه تغییر نکرده است.
 
 ### شواهد CI تأییدشده
-- Core tests: 45 تست در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53185841395](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53185841395)
-- MariaDB integration: 45 core tests + 33 database/job/backup-runner/restore-runner/migration/package tests در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53185846187](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53185846187)
-- WordPress smoke: activation، diagnostics، full WordPress backup، staged restore و URL migration با 11 assertion روی PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest موفق. [Run 53185846203](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53185846203)
+- Core tests: 45 تست در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53186304525](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53186304525)
+- MariaDB integration: 45 core tests + 34 database/job/backup-runner/restore-runner/migration/package tests در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53186304719](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53186304719)
+- WordPress smoke: activation، diagnostics، full WordPress backup، staged restore و URL migration با 11 assertion روی PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest موفق. [Run 53186304571](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53186304571)
 
 ### موارد باز برای بستن فاز
 - [ ] اتصال Backup/Restore به WordPress admin و job worker.
