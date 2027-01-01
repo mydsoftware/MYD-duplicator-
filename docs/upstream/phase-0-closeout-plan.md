@@ -43,3 +43,6 @@ Baseline فنی و عملیاتی اولیه تکمیل شده است. فاز ص
 2. تست adversarial و runtime مسیرهای Installer/Restore.
 
 اگر توسعه Phase 1 پیش از رفع این موارد آغاز شود، نباید این موارد از backlog حذف شوند؛ آن‌ها release gate باقی می‌مانند و هر تغییری در archive/installer باید با regression/security test همراه باشد.
+
+
+پیگیری موارد باز: [Issue #2 — Phase 0 exit gates](https://github.com/mydsoftware/MYD-duplicator-/issues/2).
