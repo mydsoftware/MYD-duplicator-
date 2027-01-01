@@ -58,7 +58,7 @@ spl_autoload_register(static function ($class) {
         return;
     }
     $relative = substr($class, strlen($prefix));
-    $file = __DIR__ . '/myd/src/' . str_replace('\\\\', '/', $relative) . '.php';
+    $file = __DIR__ . '/myd/src/' . str_replace('\\', '/', $relative) . '.php';
     if (is_file($file)) {
         require_once $file;
     }
