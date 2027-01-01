@@ -143,10 +143,12 @@ try {
     $extractor = new MYD\Duplicator\Restore\ZipArchiveExtractor($inspector);
     $restoreRunner = new MYD\Duplicator\Restore\RestoreJobRunner($jobs, $inspector, $extractor, $lockDir, home_url());
     $restoreJobId = $jobs->create('restore', array('mode' => 'full', 'site_url' => home_url()));
-    $restoreResult = $restoreRunner->run($restoreJobId, $archive, $stageFiles, new MYD\Duplicator\Database\PdoJsonlDatabaseImporter($stage), 1.0);
+    $restoreResult = $restoreRunner->run($restoreJobId, $archive, $stageFiles, new MYD\Duplicator\Database\PdoJsonlDatabaseImporter($stage), 1.0, $stageDatabase);
     $restoreJob = $jobs->find($restoreJobId);
     e2eCheck($restoreJob['status'] === MYD\Duplicator\Core\JobState::COMPLETED && $restoreResult['database_restored'] === true, 'WordPress full backup restores into isolated staging filesystem and database');
     e2eCheck(is_file($stageFiles . '/wp-config.php'), 'restored wp-config.php exists in staging');
+    $stagedConfig = file_get_contents($stageFiles . '/wp-config.php');
+    e2eCheck(strpos($stagedConfig, $stageDatabase) !== false && $restoreResult['config_rewritten'] === true, 'staged wp-config.php points to the isolated staging database');
     e2eCheck(is_file($stageFiles . '/wp-includes/version.php'), 'restored WordPress core version file exists in staging');
     $restoredSiteUrl = $stage->query("SELECT option_value FROM `" . $GLOBALS['wpdb']->prefix . "options` WHERE option_name = 'siteurl'")->fetchColumn();
     e2eCheck($restoredSiteUrl === home_url(), 'restored WordPress database retains the site URL');
@@ -186,6 +188,8 @@ try {
     $workerStagePdo = new PDO('mysql:host=' . $host . ';port=' . $port . ';dbname=' . $workerStageDatabase . ';charset=utf8mb4', 'root', $adminPassword, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
     $workerRestoredUrl = $workerStagePdo->query("SELECT option_value FROM `" . $GLOBALS['wpdb']->prefix . "options` WHERE option_name = 'siteurl'")->fetchColumn();
     e2eCheck($workerRestoreJob['status'] === MYD\Duplicator\Core\JobState::COMPLETED && is_file($workerRestorePath . '/wp-config.php'), 'WP-Cron worker completes staged restore into private filesystem');
+    $workerConfig = file_get_contents($workerRestorePath . '/wp-config.php');
+    e2eCheck(strpos($workerConfig, $workerStageDatabase) !== false, 'WP-Cron worker rewrites staged wp-config.php to the worker target database');
     e2eCheck($workerRestoredUrl === home_url(), 'WP-Cron worker imports the queued restore into its separate staging database');
     $workerStagePdo = null;
     $admin->exec('DROP DATABASE IF EXISTS `' . $workerStageDatabase . '`');
