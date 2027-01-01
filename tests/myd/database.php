@@ -127,7 +127,7 @@ dbCheck(file_get_contents($fullStage.'/wp-content/sample.txt')==='MYD package fi
 $restorePdo->exec('DROP TABLE myd_z_child');
 $restorePdo->exec('DROP TABLE myd_parent');
 $packageRestore=(new PdoJsonlDatabaseImporter($restorePdo))->import($fullStage.'/__myd/database.jsonl');
-dbCheck($packageRestore['tables']===5&&$packageRestore['rows']===7,'full package database artifact restores five tables and seven rows');
+dbCheck($packageRestore['tables']===5&&$packageRestore['rows']===8,'full package database artifact restores five tables and eight rows');
 $restoredOption=unserialize($restorePdo->query("SELECT option_value FROM wp_options WHERE option_id=1")->fetchColumn(),array('allowed_classes'=>false));
 dbCheck($restoredOption['home']==='https://new.example','full package preserves migrated serialized WordPress options');
 
