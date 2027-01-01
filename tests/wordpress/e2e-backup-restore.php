@@ -41,7 +41,7 @@ try {
     $admin->exec('CREATE DATABASE `' . $stageDatabase . '` CHARACTER SET utf8mb4');
     $stage = new PDO('mysql:host=' . $host . ';port=' . $port . ';dbname=' . $stageDatabase . ';charset=utf8mb4', 'root', $adminPassword, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
 
-    e2eCheck(is_file(ABSPATH . 'wp-config.php') && is_file(ABSPATH . 'wp-admin/includes/version.php'), 'source WordPress files are present before backup');
+    e2eCheck(is_file(ABSPATH . 'wp-config.php') && is_file(ABSPATH . 'wp-includes/version.php'), 'source WordPress files are present before backup');
 
     $jobs = new MYD\Duplicator\Core\Persistence\PdoJobRepository($source, $GLOBALS['wpdb']->prefix . 'myd_jobs');
     $jobs->install();
@@ -63,7 +63,7 @@ try {
     $restoreJob = $jobs->find($restoreJobId);
     e2eCheck($restoreJob['status'] === MYD\Duplicator\Core\JobState::COMPLETED && $restoreResult['database_restored'] === true, 'WordPress full backup restores into isolated staging filesystem and database');
     e2eCheck(is_file($stageFiles . '/wp-config.php'), 'restored wp-config.php exists in staging');
-    e2eCheck(is_file($stageFiles . '/wp-admin/includes/version.php'), 'restored WordPress core version file exists in staging');
+    e2eCheck(is_file($stageFiles . '/wp-includes/version.php'), 'restored WordPress core version file exists in staging');
     $restoredSiteUrl = $stage->query("SELECT option_value FROM `" . $GLOBALS['wpdb']->prefix . "options` WHERE option_name = 'siteurl'")->fetchColumn();
     e2eCheck($restoredSiteUrl === home_url(), 'restored WordPress database retains the site URL');
     $tableCount = (int) $stage->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_type = 'BASE TABLE'")->fetchColumn();
