@@ -53,11 +53,13 @@
 - [ ] آزمون دیتابیس بزرگ و ردیف‌های بزرگ‌تر از سقف پیش‌فرض.
 
 ### 5. Restore و Recovery
-- [ ] preflight مستقل محیط WordPress/DB پیش از نوشتن.
+- [x] preflight archive/Manifest و empty staging database قبل از extraction.
+- [ ] preflight کامل محیط WordPress و سازگاری مقصد.
 - [x] اعتبارسنجی manifest و archive قبل از استخراج.
 - [x] استخراج به staging directory جدید و محدود.
 - [x] رد traversal، duplicate path، symlink archive و overwrite.
-- [x] import دیتابیس در batchهای محدود؛ import کامل schema اتمیک نیست.
+- [x] import دیتابیس در batchهای محدود به staging schema خالی؛ import کامل schema اتمیک نیست.
+- [x] RestoreJobRunner برای staged restore، failure state و site lock.
 - [ ] rollback/cleanup تراکنشی کل restore و resume پس از interruption.
 - [ ] dry-run اختلاف محیط مقصد و deployment نهایی WordPress.
 
@@ -94,12 +96,12 @@
 - [x] 1B file scanner و package orchestration برای Full/Files-only/Database-only.
 - [x] 1C ZIP archive writer، inspector و SHA-256.
 - [x] 1D MySQL/MariaDB JSONL dump/import.
-- [x] 1E staged ZIP extraction و manifest verification.
+- [x] 1E staged ZIP extraction، RestoreJobRunner و database staging import.
 - [x] 1F URL dry-run/apply و serialized value rewrite برای ساختارهای پشتیبانی‌شده.
 - [ ] فاز هنوز بسته نیست؛ موارد باز در معیارهای پذیرش و بخش‌های بالا مشخص شده‌اند.
 
 ## معیارهای پذیرش — وضعیت واقعی
-1. [x] persistence job، synchronous BackupJobRunner و multi-process FileLock/optimistic transition؛ distributed lock و lease/recovery هنوز خارج از پیاده‌سازی فعلی است.
+1. [x] persistence job، BackupJobRunner/RestoreJobRunner هم‌زمان و multi-process FileLock/optimistic transition؛ distributed lock و lease/recovery هنوز خارج از پیاده‌سازی فعلی است.
 2. [ ] تست فایل/دیتابیس بزرگ و محدودیت منابع.
 3. [x] Full / Files-only / Database-only package در MariaDB CI.
 4. [x] manifest deterministic و checksum verification.
