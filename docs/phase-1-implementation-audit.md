@@ -5,14 +5,15 @@
 PR: #4 — Draft
 
 ## نتیجه اجرایی
-هسته‌های مستقل Backup، ZIP Archive، Database Dump/Import، Staged Restore و URL Migration پیاده‌سازی شده‌اند. تست full-site روی WordPress واقعی در CI از ساخت Backup تا restore فایل‌ها و دیتابیس به staging و اجرای URL migration روی دیتابیس staging موفق است.
+هسته‌های مستقل Backup، ZIP Archive، Database Dump/Import، Staged Restore و URL Migration پیاده‌سازی شده‌اند. عملیات مدیریتی اولیه WordPress نیز به‌صورت فرم‌ها و admin-post handlerهای محافظت‌شده اضافه شده است. تست full-site روی WordPress واقعی در CI از ساخت Backup تا restore فایل‌ها و دیتابیس به staging و اجرای URL migration روی دیتابیس staging موفق است.
 
 این نتیجه به معنی آمادگی انتشار یا تکمیل کامل فاز ۱ نیست. Live deployment، async worker، recovery، DupArchive، performance و بخش‌هایی از adversarial security هنوز باز هستند.
 
 ## شواهد قابل بازتولید
 - Core: 45 تست در هر یک از PHP 7.4، 8.2 و 8.4 — Run 53186304525.
 - Database: 45 core + 34 integration tests در هر نسخه PHP — Run 53186304719.
-- WordPress E2E: 11 assertion در هر دو ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest — Run 53186304571.
+- WordPress E2E: 17 assertion در هر دو ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest — Run 53187644182.
+- Core: 45 تست در هر نسخه PHP 7.4/8.2/8.4 — Run 53187644013.
 - SVN snapshot زیر vendor/upstream/duplicator-lite در تغییرات شاخه دست‌نخورده باقی مانده است.
 
 ## کنترل‌های امنیتی موجود
@@ -22,6 +23,8 @@ PR: #4 — Draft
 - Database import فقط به schema staging کاملاً خالی؛ وجود table یا view موجب رد preflight می‌شود.
 - Database import با Prepared Statement و batch transactions.
 - Job persistence با optimistic version transitions و FileLock بین processها.
+- عملیات Admin فقط با `manage_options` و nonce، از مسیر `admin_post_*`؛ دانلود نیز با capability/nonce و archive basename مجاز کنترل می‌شود.
+- Private storage با بررسی خروج از `ABSPATH` و permission هدف 0700؛ مسیر قابل تنظیم با `MYD_DUPLICATOR_PRIVATE_DIR`.
 - خطاهای Backup/Restore به وضعیت failed منتقل می‌شوند و lock در finally آزاد می‌شود.
 
 ## محدودیت‌های فنی مهم
@@ -36,7 +39,7 @@ PR: #4 — Draft
 9. Backup فایل‌ها و Database در یک snapshot اتمیک مشترک گرفته نمی‌شوند.
 10. ZIP adversarial matrix کامل نیست: ZIP64، encrypted، truncated/CRC، duplicate central-directory entries، entry-count exhaustion و TOCTOU هنوز نیازمند تست هستند.
 11. DupArchive adapter پیاده‌سازی نشده است.
-12. MYD diagnostics page فقط‌خواندنی است؛ عملیات اختصاصی MYD از طریق WordPress admin UI هنوز ارائه نشده است.
+12. UI اولیه Backup/Restore در WordPress موجود است، اما تست HTTP واقعی handlerها (nonce/capability/redirect/download)، job progress UI و اجرای async هنوز کامل نیست.
 13. امضای رمزنگاری‌شده Manifest و authenticity verification وجود ندارد؛ SHA-256 فقط integrity را در برابر تغییرات تصادفی/قابل‌تشخیص بررسی می‌کند.
 
 ## Release gates باقی‌مانده
@@ -44,11 +47,11 @@ PR: #4 — Draft
 - Async worker و interruption recovery.
 - DupArchive و تکمیل adversarial ZIP matrix.
 - Large-site/large-database و resource-budget tests.
-- WordPress admin operations و UX.
+- تکمیل تست HTTP و UX عملیات مدیریتی WordPress، مشاهده jobها و اجرای async.
 - Final release audit و dependency/asset licensing clearance.
 
 ## مرز upstream
 هیچ فایل زیر vendor/upstream/duplicator-lite در PR فعلی تغییر نکرده است. این snapshot همچنان مرجع baseline است و تمام تغییرات MYD در مسیرهای مستقل قرار دارند.
 
 ## تصمیم
-PR #4 باید Draft بماند و Issue #3 باز باشد تا Release gates بالا با تست و evidence واقعی بسته شوند. از وضعیت فعلی نباید ادعای «فاز ۱ کامل» یا «آماده انتشار تجاری» برداشت شود.
+عملیات مدیریتی اولیه در UI و runner E2E تأیید شده‌اند؛ با این حال تست مستقیم HTTP handlerها و سایر Release gates باز هستند. PR #4 باید Draft بماند و Issue #3 باز باشد. از وضعیت فعلی نباید ادعای «فاز ۱ کامل» یا «آماده انتشار تجاری» برداشت شود.
