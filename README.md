@@ -2,7 +2,7 @@
 
 افزونه پشتیبان‌گیری، بازیابی و مهاجرت وردپرس بر پایه بررسی و توسعه مجاز Duplicator Lite؛ با هدف عرضه تجاری مستقل در ژاکت و راست‌چین.
 
-> وضعیت فعلی: آغاز پروژه و مستندسازی پایه. هنوز سورس Duplicator Lite وارد مخزن نشده و هیچ قابلیت محصولی پیاده‌سازی یا تأیید تست نشده است.
+> وضعیت فعلی: snapshot رسمی Duplicator Lite 5.3.1 در مخزن ثبت شده و baseline فنی فاز صفر (provenance، PHP lint، WordPress smoke و reproducible build) اجرا شده است. توسعه قابلیت‌های MYD هنوز آغاز نشده؛ تطبیق release-level مجوز dependencyها و تست امنیتی عمیق Installer/Restore پیش از انتشار تجاری باز هستند.
 
 ## اهداف محصول
 - پوشش قابلیت‌های کاربردی Duplicator Pro و قابلیت‌های منتخب Elite، با پیاده‌سازی مستقل و قابل نگهداری.
@@ -33,9 +33,13 @@
 - [راهبرد تست](docs/quality/testing-strategy.md)
 - [تصمیمات معماری](docs/decisions/README.md)
 - [وضعیت پروژه](PROJECT_STATUS.md)
+- [گزارش نهایی baseline فاز صفر](docs/upstream/phase-0-final-report.md)
+- [گزارش ممیزی فاز صفر](docs/upstream/phase-0-audit.md)
+- [نقشه جریان Backup/Restore](docs/architecture/upstream-data-flow.md)
+- [دفتر مجوز وابستگی‌ها](docs/compliance/dependency-license-register.md)
 
 ## شروع کار
-برای شروع ممیزی فنی، بسته رسمی Duplicator Lite باید دریافت و در محیط توسعه بررسی شود. فایل Pro در دسترس نیست؛ قابلیت‌های Pro از مستندات رسمی به‌عنوان نیازمندی استخراج می‌شوند و با کدنویسی مستقل توسعه خواهند یافت.
+نسخه رسمی Duplicator Lite 5.3.1 از SVN رسمی دریافت و در مسیر vendor/upstream/duplicator-lite/ نگهداری می‌شود. این مسیر snapshot upstream است و کد MYD باید بیرون از آن توسعه یابد. فایل Pro در دسترس نیست؛ قابلیت‌های Pro از مستندات رسمی به‌عنوان نیازمندی استخراج می‌شوند و با کدنویسی مستقل توسعه خواهند یافت.
 
 ## کانال‌های انتشار هدف
 - ژاکت
