@@ -99,6 +99,16 @@ dbCheck($applyReport['rows_changed']===2&&$applyReport['conflicts']===0,'migrati
 dbCheck($decoded['home']==='https://new.example'&&$decoded['nested']['url']==='https://new.example/wp','serialized WordPress option is rewritten with valid string lengths');
 $postRow=$source->query("SELECT post_content,guid FROM wp_posts WHERE ID=1")->fetch(PDO::FETCH_NUM);
 dbCheck($postRow[0]==='Open https://new.example/about'&&$postRow[1]==='https://new.example/?p=1','plain-text post content and GUID are migrated');
+$pathValue=serialize(array('upload_path'=>'D:\\\\old-site\\\\wp-content\\\\uploads','nested'=>array('cache'=>'D:\\\\old-site\\\\cache')));
+$pathInsert=$source->prepare('INSERT INTO wp_options (option_id,option_name,option_value,autoload) VALUES (2,?,?,?)');
+$pathInsert->execute(array('myd_path_fixture',$pathValue,'no'));
+$pathDry=$migrator->migrateFilesystemPath('D:\\\\old-site','E:\\\\new-site',true,20);
+dbCheck($pathDry['rows_changed']===1,'filesystem path migration dry-run finds serialized WordPress paths');
+$pathBefore=$source->query("SELECT option_value FROM wp_options WHERE option_id=2")->fetchColumn();
+dbCheck(strpos($pathBefore,'D:\\\\old-site')!==false,'filesystem path dry-run does not mutate the database');
+$pathApply=$migrator->migrateFilesystemPath('D:\\\\old-site','E:\\\\new-site',false,20);
+$pathAfter=unserialize($source->query("SELECT option_value FROM wp_options WHERE option_id=2")->fetchColumn(),array('allowed_classes'=>false));
+dbCheck($pathApply['conflicts']===0&&$pathAfter['upload_path']==='E:\\\\new-site\\\\wp-content\\\\uploads'&&$pathAfter['nested']['cache']==='E:\\\\new-site\\\\cache','filesystem path migration preserves serialized values and byte lengths');
 $siteRoot=$tmp.'-site';mkdir($siteRoot,0700,true);mkdir($siteRoot.'/wp-content',0700,true);
 file_put_contents($siteRoot.'/wp-content/sample.txt','MYD package file payload');
 $hasher=new MYD\Duplicator\Integrity\FileHasher();
