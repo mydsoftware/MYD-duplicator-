@@ -10,6 +10,8 @@ require_once dirname(__DIR__, 2) . '/myd/src/Backup/BackupPlan.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Backup/FileScanner.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Backup/BackupManifestBuilder.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Backup/BackupPackageBuilder.php';
+require_once dirname(__DIR__, 2) . '/myd/src/Backup/BackupJobRunner.php';
+require_once dirname(__DIR__, 2) . '/myd/src/Core/Concurrency/FileLock.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Archive/ZipArchiveWriter.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Archive/ZipArchiveInspector.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Restore/ZipArchiveExtractor.php';
@@ -19,6 +21,7 @@ require_once dirname(__DIR__, 2) . '/myd/src/Core/JobState.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Core/JobStateMachine.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Core/Persistence/PdoJobRepository.php';
 $passed=0;$failed=0;
+function dbThrows($callback){try{$callback();}catch(\Throwable $e){return true;}return false;}
 function dbCheck($condition,$message){global $passed,$failed;if($condition){$passed++;echo "PASS: ".$message.PHP_EOL;}else{$failed++;echo "FAIL: ".$message.PHP_EOL;}}
 $dsn=getenv('MYD_TEST_DSN');$user=getenv('MYD_TEST_DB_USER');$password=getenv('MYD_TEST_DB_PASSWORD');
 if(!$dsn){throw new RuntimeException('MYD_TEST_DSN is required.');}
@@ -119,12 +122,33 @@ $dbOnlyPath=$tmp.'-db-only.zip';
 $packageBuilder->create(new MYD\Duplicator\Backup\BackupPlan($siteRoot,MYD\Duplicator\Backup\BackupMode::DATABASE_ONLY),$dbOnlyPath,$source);
 $dbOnlyInspection=$inspector->inspect($dbOnlyPath);
 dbCheck(count($dbOnlyInspection['files'])===1&&$dbOnlyInspection['files'][0]['path']==='__myd/database.jsonl','database-only package contains only database artifact');
+
+$runnerLockDir=$tmp.'-runner-locks';mkdir($runnerLockDir,0700,true);
+$runner=new MYD\Duplicator\Backup\BackupJobRunner($jobRepository,$packageBuilder,$runnerLockDir,'wp-site-1');
+$runnerJobId=$jobRepository->create('backup',array('mode'=>'files'));
+$runner->run($runnerJobId,new MYD\Duplicator\Backup\BackupPlan($siteRoot,MYD\Duplicator\Backup\BackupMode::FILES_ONLY),$tmp.'-runner.zip',null,0.2);
+$runnerJob=$jobRepository->find($runnerJobId);
+dbCheck($runnerJob['status']===MYD\Duplicator\Core\JobState::COMPLETED&&(int)$runnerJob['progress']===100&&is_file($tmp.'-runner.zip'),'BackupJobRunner persists successful stage completion');
+
+$failedRunnerJobId=$jobRepository->create('backup',array('mode'=>'full'));
+dbCheck(dbThrows(function()use($runner,$failedRunnerJobId,$siteRoot,$tmp){$runner->run($failedRunnerJobId,new MYD\Duplicator\Backup\BackupPlan($siteRoot,MYD\Duplicator\Backup\BackupMode::FULL),$tmp.'-runner-fail.zip',null,0.2);}), 'BackupJobRunner surfaces missing database connection');
+$failedRunnerJob=$jobRepository->find($failedRunnerJobId);
+dbCheck($failedRunnerJob['status']===MYD\Duplicator\Core\JobState::FAILED&&strpos($failedRunnerJob['error_message'],'PDO MySQL')!==false,'BackupJobRunner marks operational failure as failed job');
+
+$blockedJobId=$jobRepository->create('backup',array('mode'=>'files'));
+$heldLockPath=$runnerLockDir.DIRECTORY_SEPARATOR.hash('sha256','wp-site-1').'.lock';
+$heldLock=new MYD\Duplicator\Core\Concurrency\FileLock($heldLockPath);
+$heldLock->acquire(0.2);
+dbCheck(dbThrows(function()use($runner,$blockedJobId,$siteRoot,$tmp){$runner->run($blockedJobId,new MYD\Duplicator\Backup\BackupPlan($siteRoot,MYD\Duplicator\Backup\BackupMode::FILES_ONLY),$tmp.'-blocked.zip',null,0.1);}), 'BackupJobRunner rejects concurrent same-site operation');
+$heldLock->release();
+$blockedJob=$jobRepository->find($blockedJobId);
+dbCheck($blockedJob['status']===MYD\Duplicator\Core\JobState::PENDING,'lock contention leaves job pending for retry');
 unlink($tmp);
 $restorePdo=null;
 $target->exec('DROP DATABASE myd_restore_test');
 $source->exec('DROP TABLE wp_posts');$source->exec('DROP TABLE wp_options');$source->exec('DROP TABLE myd_jobs');$source->exec('DROP TABLE myd_z_child');$source->exec('DROP TABLE myd_parent');
 
 function dbRemoveTree($path){if(!is_dir($path)){@unlink($path);return;}foreach(scandir($path)as$item){if($item==='.'||$item==='..'){continue;}dbRemoveTree($path.DIRECTORY_SEPARATOR.$item);}@rmdir($path);}
-dbRemoveTree($siteRoot);dbRemoveTree($fullStage);@unlink($fullPath);@unlink($filesPath);@unlink($dbOnlyPath);
+dbRemoveTree($siteRoot);dbRemoveTree($fullStage);dbRemoveTree($runnerLockDir);@unlink($fullPath);@unlink($filesPath);@unlink($dbOnlyPath);@unlink($tmp.'-runner.zip');
 echo sprintf('DATABASE RESULT: %d passed, %d failed'.PHP_EOL,$passed,$failed);
 exit($failed===0?0:1);
