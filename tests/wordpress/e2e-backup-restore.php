@@ -72,7 +72,7 @@ try {
     $migrationWriter = new PDO('mysql:host=' . $host . ';port=' . $port . ';dbname=' . $stageDatabase . ';charset=utf8mb4', 'root', $adminPassword, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
     $migrator = new MYD\Duplicator\Migration\PdoWordPressUrlMigrator($migrationReader, $migrationWriter, new MYD\Duplicator\Migration\SerializedValueRewriter());
     $dryMigration = $migrator->migrate(home_url(), 'https://restored.example.test', true, 50);
-    e2eCheck($dryMigration['rows_changed'] >= 3, 'WordPress URL migration dry-run finds options, serialized values and job payloads');
+    e2eCheck($dryMigration['rows_changed'] >= 3, 'WordPress URL migration dry-run finds plain and serialized WordPress option values');
     $appliedMigration = $migrator->migrate(home_url(), 'https://restored.example.test', false, 50);
     $newSiteUrl = $stage->query("SELECT option_value FROM `" . $GLOBALS['wpdb']->prefix . "options` WHERE option_name = 'siteurl'")->fetchColumn();
     $serializedFixture = $stage->query("SELECT option_value FROM `" . $GLOBALS['wpdb']->prefix . "options` WHERE option_name = 'myd_e2e_serialized_fixture'")->fetchColumn();
