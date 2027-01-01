@@ -81,7 +81,7 @@ jobs:
             if curl --silent --fail http://127.0.0.1:8080/wp-json/ > /dev/null; then break; fi
             sleep 1
           done
-          HTTP_STATUS="$(curl --silent --show-error --output "$RUNNER_TEMP/rest-response.json" --write-out "%{http_code}" http://127.0.0.1:8080/wp-json/duplicator/v1/versions)"
+          HTTP_STATUS="$(curl --location --silent --show-error --output "$RUNNER_TEMP/rest-response.json" --write-out "%{http_code}" http://127.0.0.1:8080/wp-json/duplicator/v1/versions)"
           echo "Anonymous REST status: $HTTP_STATUS"
           cat "$RUNNER_TEMP/rest-response.json"
           test "$HTTP_STATUS" = "401" -o "$HTTP_STATUS" = "403"
