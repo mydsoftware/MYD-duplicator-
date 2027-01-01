@@ -35,7 +35,8 @@
 - [ ] بررسی کامل license/attribution تمام 167 asset و تفکیک bundleهای minified.
 - [x] MYD plugin entry point و bootstrap مستقل با حفظ upstream snapshot اضافه شد.
 - [x] WP diagnostics page فقط‌خواندنی و MYD namespace autoloader اضافه شد.
-- [ ] build تجاری نهایی، UI عملیاتی Backup/Restore و بسته‌های انتشار هنوز باز هستند.
+- [~] UI اولیه Backup/Restore با handlerهای محافظت‌شده و private storage پیاده‌سازی شده؛ تست مستقیم HTTP handlerها و job progress/async هنوز باز است.
+- [ ] build تجاری نهایی و بسته‌های انتشار هنوز باز هستند.
 
 ## وضعیت فاز ۱ — شاخه phase/1-commercial-core
 
@@ -51,16 +52,20 @@
 - [x] MySQL/MariaDB JSONL dump/import؛ حفظ NULL، UTF-8 و BLOB؛ snapshot Repeatable Read برای transactional tables و batch import.
 - [x] URL migration dry-run/apply با parser داده serialized و optimistic conflict check.
 - [x] MYD WordPress plugin entry point، upstream bootstrap isolation و MYD namespace autoloader.
-- [x] صفحه diagnostics فقط‌خواندنی در WordPress؛ هنوز عملیات Backup/Restore از UI ارائه نمی‌شود.
+- [x] صفحه مدیریتی MYD با فرم Backup، staged Restore و دانلود آرشیو؛ handlerها فقط با manage_options و nonce ثبت می‌شوند.
+- [x] private storage خارج از ABSPATH با permission هدف 0700؛ مسیر قابل تنظیم با MYD_DUPLICATOR_PRIVATE_DIR.
+- [ ] تست HTTP مستقیم nonce/capability و UX وضعیت jobها.
 - [x] snapshot مسیر `vendor/upstream/duplicator-lite/` در این شاخه تغییر نکرده است.
 
 ### شواهد CI تأییدشده
 - Core tests: 45 تست در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53186304525](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53186304525)
 - MariaDB integration: 45 core tests + 34 database/job/backup-runner/restore-runner/migration/package tests در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53186304719](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53186304719)
-- WordPress smoke: activation، diagnostics، full WordPress backup، staged restore و URL migration با 11 assertion روی PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest موفق. [Run 53186304571](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53186304571)
+- WordPress smoke: activation، admin hooks/forms، private storage، full WordPress backup، staged restore و URL migration با 17 assertion در هر ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest موفق. [Run 53187644182](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53187644182)
+- Core tests: 45 تست در هر نسخه PHP 7.4/8.2/8.4 موفق. [Run 53187644013](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53187644013)
 
 ### موارد باز برای بستن فاز
-- [ ] اتصال Backup/Restore به WordPress admin و job worker.
+- [x] اتصال اولیه Backup/Restore به WordPress admin با handlerهای محافظت‌شده و private storage.
+- [ ] تست HTTP مستقیم handlerها و job worker/async UI.
 - [ ] restore واقعی کامل WordPress روی سایت آزمایشی و مقصد تغییر دامنه.
 - [ ] DupArchive adapter.
 - [ ] checkpoint/resume، cancellation و recovery پس از interruption.
