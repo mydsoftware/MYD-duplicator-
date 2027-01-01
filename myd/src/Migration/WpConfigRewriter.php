@@ -1,5 +1,5 @@
 <?php
-namespace MYD\\Duplicator\\Migration;
+namespace MYD\Duplicator\Migration;
 
 use RuntimeException;
 
