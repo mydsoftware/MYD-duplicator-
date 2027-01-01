@@ -53,10 +53,10 @@ $optionInsert=$source->prepare('INSERT INTO wp_options (option_id,option_name,op
 $optionInsert->execute(array('myd_test',$serializedValue,'yes'));
 $postInsert=$source->prepare('INSERT INTO wp_posts (ID,post_content,guid) VALUES (1,?,?)');
 $postInsert->execute(array('Open https://old.example/about','https://old.example/?p=1'));
-$rewriter=new MYD\\Duplicator\\Migration\\SerializedValueRewriter();
+$rewriter=new MYD\Duplicator\Migration\SerializedValueRewriter();
 $reader=new PDO($dsn,$user,$password,array(PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION));
 $writer=new PDO($dsn,$user,$password,array(PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION));
-$migrator=new MYD\\Duplicator\\Migration\\PdoWordPressUrlMigrator($reader,$writer,$rewriter);
+$migrator=new MYD\Duplicator\Migration\PdoWordPressUrlMigrator($reader,$writer,$rewriter);
 $dryReport=$migrator->migrate('https://old.example','https://new.example',true,1);
 dbCheck($dryReport['rows_changed']===2&&$dryReport['values_changed']===3,'migration dry-run detects serialized and plain-text URL changes');
 $before=$source->query("SELECT option_value FROM wp_options WHERE option_id=1")->fetchColumn();
