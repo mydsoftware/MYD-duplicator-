@@ -40,4 +40,4 @@
 
 ## ممیزی و تست
 
-تست WordPress E2E باید ثبت handlerها، خروجی فرم‌های مدیریتی، private-storage path، Full backup و staged restore را در هر دو ماتریس PHP/WordPress بررسی کند. تا موفقیت runهای CI، این قابلیت‌ها در وضعیت پیاده‌سازی‌شده اما تأییدنشده قرار دارند.
+تست WordPress E2E ثبت handlerها، فرم‌های مدیریتی، private-storage path و permission، Full backup، staged restore، WP-Cron worker و DB_NAME rewrite را در هر دو ماتریس بررسی می‌کند. Run 53190624352 در هر دو ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest دارای 36 assertion موفق و صفر شکست است. تست HTTP واقعی با nonce معتبر/redirect/download و deployment واقعی همچنان باز است.
