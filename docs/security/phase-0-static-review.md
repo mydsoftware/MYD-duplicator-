@@ -52,3 +52,8 @@ Installer مقادیر حساس مانند archive password، token، package ha
 ## نتیجه
 
 کنترل‌های پایه در چند مسیر نمونه مشاهده شده‌اند؛ اما به‌دلیل نبود تست‌های منفی، archive adversarial و آزمون runtime، ممیزی امنیتی عملیاتی کامل نیست. در این سند آسیب‌پذیری قطعی اعلام نشده و ادعای امنیت کامل مطرح نمی‌شود.
+
+
+## نتیجه تلاش برای REST authorization smoke
+
+در workflow آزمایشی، درخواست ناشناس به مسیر REST با HTTP redirect/HTML پاسخ داده شد، نه پاسخ JSON قابل اتکای REST. به‌دلیل نبود route/response قابل تأیید در آن harness، این تلاش inconclusive ثبت شد و از smoke workflow حذف شد. هیچ نتیجه pass برای REST authorization ادعا نمی‌شود. تست endpointها باید در harness دارای rewrite/REST routing درست و با بررسی route registration تکرار شود.
