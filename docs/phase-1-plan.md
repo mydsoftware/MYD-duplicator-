@@ -42,7 +42,7 @@
 - [x] تشخیص تغییر منبع حین hash/archive.
 - [x] اعتبارسنجی اندازه، تعداد فایل، path و checksum.
 - [x] سقف اندازه/تعداد/نسبت فشرده‌سازی در inspector.
-- [ ] تست adversarial کامل symlink، archive bomb و ZIP edge cases.
+- [ ] تکمیل adversarial matrix؛ traversal، archive source symlink، Unix symlink entry، extra-entry، compression-ratio و existing-staging تست شده‌اند؛ ZIP64، encrypted، truncated/CRC و exhaustive limits باقی‌اند.
 
 ### 4. Database
 - [x] dump قطعه‌ای ردیف‌به‌ردیف در JSONL داخلی؛ هر ردیف به‌صورت bounded record.
@@ -107,8 +107,8 @@
 2. [ ] تست فایل/دیتابیس بزرگ و محدودیت منابع.
 3. [x] Full / Files-only / Database-only package در MariaDB CI.
 4. [x] manifest deterministic و checksum verification.
-5. [ ] adversarial ZIP matrix کامل شامل symlink و archive bomb.
-6. [ ] restore واقعی یک WordPress site روی مقصد تغییر دامنه.
+5. [ ] adversarial ZIP matrix کامل؛ traversal، symlink، extra-entry و compression-ratio تست شده‌اند، اما ZIP64/encrypted/corrupt/entry-count و TOCTOU کامل نیست.
+6. [x] WordPress full backup/restore روی staging و URL migration روی دیتابیس staging در CI؛ [ ] live deployment روی مقصد تغییر دامنه و filesystem path rewrite.
 7. [ ] interruption/restart، rollback و recovery کامل.
 8. [x] Core 45 tests + Database 33 integration tests روی PHP 7.4/8.2/8.4 و WordPress E2E با 11 assertion روی WP 6.2/PHP 7.4 و WP latest/PHP 8.4 سبز است.
 9. [x] snapshot upstream در تغییرات این شاخه دست‌نخورده مانده است.
