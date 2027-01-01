@@ -32,6 +32,24 @@ final class PdoWordPressUrlMigrator
         if (!is_string($oldUrl) || $oldUrl === '' || !is_string($newUrl) || $newUrl === '' || $oldUrl === $newUrl) {
             throw new RuntimeException('Source and destination URLs must be distinct non-empty strings.');
         }
+        return $this->migrateTextValues($oldUrl, $newUrl, $dryRun, $batchSize);
+    }
+
+    /**
+     * Rewrites exact filesystem path strings, including serialized WordPress option values.
+     *
+     * @return array<string,mixed>
+     */
+    public function migrateFilesystemPath($oldPath, $newPath, $dryRun = true, $batchSize = 500)
+    {
+        if (!is_string($oldPath) || $oldPath === '' || !is_string($newPath) || $newPath === '' || $oldPath === $newPath) {
+            throw new RuntimeException('Source and destination filesystem paths must be distinct non-empty strings.');
+        }
+        return $this->migrateTextValues($oldPath, $newPath, $dryRun, $batchSize);
+    }
+
+    private function migrateTextValues($search, $replace, $dryRun, $batchSize)
+    {
         if (!is_bool($dryRun) || !is_int($batchSize) || $batchSize < 1 || $batchSize > 10000) {
             throw new RuntimeException('Invalid migration execution options.');
         }
