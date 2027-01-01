@@ -10,7 +10,6 @@ PR: #4 — Draft
 این نتیجه به معنی آمادگی انتشار یا تکمیل کامل فاز ۱ نیست. Live deployment، worker مستقل و recovery، DupArchive، performance و بخش‌هایی از adversarial security هنوز باز هستند.
 
 ## شواهد قابل بازتولید
-- Database: 45 core + 34 integration tests در هر نسخه PHP — Run 53186304719.
 - WordPress E2E: 36 assertion در هر دو ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest — Run 53190624352.
 - Core: 50 تست در هر نسخه PHP 7.4/8.2/8.4 شامل wp-config rewriter — Run 53190730065.
 - Database: 39 تست integration در هر نسخه PHP 7.4/8.2/8.4 شامل filesystem path migration — Run 53190729972.
@@ -31,7 +30,7 @@ PR: #4 — Draft
 ## محدودیت‌های فنی مهم
 1. WP-Cron queue و worker callback اضافه شده، اما هر job داخل یک درخواست cron به‌صورت synchronous اجرا می‌شود؛ worker مستقل CLI/daemon، lease/heartbeat، bounded retry، stale-job recovery، cancellation و resume وجود ندارد.
 2. RestoreJobRunner فقط staging ایجاد می‌کند؛ فایل‌ها را روی document root زنده deploy نمی‌کند.
-3. wp-config.php، filesystem paths، URL variants و permissions مقصد در restore نهایی rewrite نمی‌شوند.
+3. live deployment هنوز اجرا نمی‌شود؛ staged wp-config فقط DB_NAME literal را تغییر می‌دهد و database path migration فقط text/serialized values را پوشش می‌دهد. فایل‌های واقعی، custom path constants، URL constants و permissions مقصد در live deployment هنوز نیازمند rewrite/validation هستند.
 4. Database importer کل schema را اتمیک restore نمی‌کند؛ DDLهای MySQL implicit commit دارند. پس از خطا، staging database را حذف و از نو بسازید.
 5. Database dump فعلاً BASE TABLEها را پوشش می‌دهد؛ VIEW/TRIGGER/PROCEDURE/FUNCTION/EVENT پشتیبانی نمی‌شوند.
 6. جدول‌های non-transactional snapshot سازگار تضمین‌شده ندارند.
