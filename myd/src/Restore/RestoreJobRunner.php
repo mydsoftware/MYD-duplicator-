@@ -6,6 +6,7 @@ use MYD\Duplicator\Core\Concurrency\FileLock;
 use MYD\Duplicator\Core\JobState;
 use MYD\Duplicator\Core\Persistence\PdoJobRepository;
 use MYD\Duplicator\Database\PdoJsonlDatabaseImporter;
+use MYD\Duplicator\Migration\WpConfigRewriter;
 use RuntimeException;
 use Throwable;
 
