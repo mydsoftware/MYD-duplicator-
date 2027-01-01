@@ -22,4 +22,4 @@ RestoreJobRunner اجرای restore را به Job Repository و lock سایت م
 - هیچ rollback اتمیک برای کل filesystem + database ارائه نمی‌شود.
 
 ## تست
-MariaDB integration test یک Full package را extract می‌کند و پنج جدول/هفت ردیف را در دیتابیس staging جدید import می‌کند؛ فایل سایت نیز در staging بررسی می‌شود. این تست، انتقال به سایت زنده را اثبات نمی‌کند.
+علاوه بر MariaDB package test، WordPress E2E در دو ماتریس WP 6.2/PHP 7.4 و WP latest/PHP 8.4 یک Full backup واقعی می‌سازد، فایل‌ها و دیتابیس را در staging جدید restore می‌کند و URL migration را روی گزینه‌های WordPress و داده serialized بررسی می‌کند. این تست، deployment روی سایت زنده یا تغییر مسیر filesystem را اثبات نمی‌کند.
