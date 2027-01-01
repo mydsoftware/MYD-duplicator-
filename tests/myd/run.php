@@ -5,6 +5,9 @@ $classes = array(
     'Core/JobStateMachine.php',
     'Core/Concurrency/FileLock.php',
     'Integrity/Manifest.php',
+    'Backup/BackupMode.php',
+    'Backup/BackupPlan.php',
+    'Backup/FileScanner.php',
 );
 foreach ($classes as $class) {
     require_once $root . '/myd/src/' . $class;
@@ -37,6 +40,8 @@ function throwsException($callback)
     }
     return false;
 }
+
+require_once __DIR__ . '/backup-scan.php';
 
 $machine = new JobStateMachine();
 check($machine->transition(JobState::PENDING, JobState::SCANNING) === JobState::SCANNING, 'valid job transition');
