@@ -1,0 +1,6 @@
+# درخواست ممیزی نحوی PHP
+
+این فایل trigger کنترل‌شده Workflow بررسی syntax تمام فایل‌های PHP در snapshot رسمی Duplicator Lite 5.3.1 است.
+
+ماتریس هدف: PHP 7.4 تا PHP 8.4
+مسیر بررسی: vendor/upstream/duplicator-lite/
