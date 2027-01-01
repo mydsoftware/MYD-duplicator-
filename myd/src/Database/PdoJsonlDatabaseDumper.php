@@ -34,7 +34,12 @@ final class PdoJsonlDatabaseDumper
 
         $tablesCount = 0;
         $rowsCount = 0;
+        $transactionStarted = false;
         try {
+            if ($this->pdo->inTransaction()) { throw new RuntimeException('Database dump requires a connection without an active transaction.'); }
+            $this->pdo->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
+            $this->pdo->beginTransaction();
+            $transactionStarted = true;
             $tablesStatement = $this->pdo->query("SHOW FULL TABLES WHERE Table_type = 'BASE TABLE'");
             $tableRows = $tablesStatement->fetchAll(PDO::FETCH_NUM);
             $tablesStatement->closeCursor();
@@ -86,6 +91,7 @@ final class PdoJsonlDatabaseDumper
                 }
                 $select->closeCursor();
             }
+            if ($transactionStarted) { $this->pdo->commit(); $transactionStarted = false; }
             if (!fflush($output)) { throw new RuntimeException('Unable to flush database dump.'); }
             fclose($output);
             $output = null;
@@ -95,7 +101,7 @@ final class PdoJsonlDatabaseDumper
                 throw new RuntimeException('Unable to publish database dump without overwriting an existing file.');
             }
             @unlink($temporary);
-            return array('path' => $targetPath, 'size' => $size, 'sha256' => $digest, 'tables' => $tablesCount, 'rows' => $rowsCount);
+            return array('path' => $targetPath, 'size' => $size, 'sha256' => $digest, 'tables' => $tablesCount, 'rows' => $rowsCount, 'consistency' => 'repeatable-read snapshot for transactional tables; non-transactional engines are best-effort');
         } catch (\Throwable $e) {
             if (is_resource($output)) { fclose($output); }
             @unlink($temporary);
