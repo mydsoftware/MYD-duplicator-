@@ -103,6 +103,7 @@ final class PdoJsonlDatabaseDumper
             @unlink($temporary);
             return array('path' => $targetPath, 'size' => $size, 'sha256' => $digest, 'tables' => $tablesCount, 'rows' => $rowsCount, 'consistency' => 'repeatable-read snapshot for transactional tables; non-transactional engines are best-effort');
         } catch (\Throwable $e) {
+            if ($transactionStarted && $this->pdo->inTransaction()) { $this->pdo->rollBack(); }
             if (is_resource($output)) { fclose($output); }
             @unlink($temporary);
             throw $e;
