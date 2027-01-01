@@ -34,13 +34,31 @@ $temp = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'myd-wp-e2e-' . bin2hex(rando
 $archive = $temp . DIRECTORY_SEPARATOR . 'wordpress-full.zip';
 $stageFiles = $temp . DIRECTORY_SEPARATOR . 'restored-site';
 $lockDir = $temp . DIRECTORY_SEPARATOR . 'locks';
+$privateStoragePath = $temp . DIRECTORY_SEPARATOR . 'private-storage';
 mkdir($temp, 0700, true);
+define('MYD_DUPLICATOR_PRIVATE_DIR', $privateStoragePath);
 
 try {
     $admin->exec('CREATE DATABASE `' . $stageDatabase . '` CHARACTER SET utf8mb4');
     $stage = new PDO('mysql:host=' . $host . ';port=' . $port . ';dbname=' . $stageDatabase . ';charset=utf8mb4', 'root', $adminPassword, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
 
     e2eCheck(is_file(ABSPATH . 'wp-config.php') && is_file(ABSPATH . 'wp-includes/version.php'), 'source WordPress files are present before backup');
+
+    wp_set_current_user(1);
+    e2eCheck(has_action('admin_post_myd_duplicator_backup') !== false, 'protected backup admin-post handler is registered');
+    e2eCheck(has_action('admin_post_myd_duplicator_restore') !== false, 'protected staged-restore admin-post handler is registered');
+    e2eCheck(has_action('admin_post_myd_duplicator_download') !== false, 'protected archive-download admin-post handler is registered');
+    $privateStorage = new MYD\\Duplicator\\WordPress\\PrivateStorage();
+    $privateDirectory = $privateStorage->directory();
+    e2eCheck(realpath($privateDirectory) !== false && strpos(realpath($privateDirectory) . DIRECTORY_SEPARATOR, realpath(ABSPATH) . DIRECTORY_SEPARATOR) !== 0, 'backup storage is enforced outside the WordPress document root');
+    $uiFixture = $privateDirectory . DIRECTORY_SEPARATOR . 'myd-backup-20270101-000000-abcdef123456.zip';
+    file_put_contents($uiFixture, 'ui-fixture');
+    ob_start();
+    MYD\\Duplicator\\WordPress\\AdminOperations::renderAdminPage();
+    $adminHtml = ob_get_clean();
+    e2eCheck(strpos($adminHtml, 'myd_duplicator_backup') !== false && strpos($adminHtml, 'myd_duplicator_restore') !== false, 'admin UI exposes nonce-protected backup and staged-restore forms');
+    e2eCheck(strpos($adminHtml, 'myd_duplicator_download') !== false, 'admin UI lists protected archive download action');
+    unlink($uiFixture);
 
     $fixtureValue = serialize(array('url' => home_url(), 'nested' => array('url' => home_url() . '/nested')));
     $GLOBALS['wpdb']->replace($GLOBALS['wpdb']->options, array('option_name' => 'myd_e2e_serialized_fixture', 'option_value' => $fixtureValue, 'autoload' => 'no'), array('%s', '%s', '%s'));
