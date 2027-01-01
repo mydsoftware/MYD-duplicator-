@@ -48,6 +48,7 @@ jobs:
             echo "Generated reports are unchanged."
           else
             git commit -m "chore: refresh upstream dependency and asset inventory"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
       - name: Upload audit reports
