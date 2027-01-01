@@ -50,7 +50,7 @@ try {
     $hasher = new MYD\Duplicator\Integrity\FileHasher();
     $manifestBuilder = new MYD\Duplicator\Backup\BackupManifestBuilder(new MYD\Duplicator\Backup\FileScanner(), $hasher);
     $archiveWriter = new MYD\Duplicator\Archive\ZipArchiveWriter($hasher);
-    $packageBuilder = new MYD\Duplicator\Backup\BackupPackageBuilder($manifestBuilder, $archiveWriter, $hasher);
+    $packageBuilder = new MYD\Duplicator\Backup\BackupPackageBuilder($manifestBuilder, $archiveWriter, $hasher, array($GLOBALS['wpdb']->prefix . 'myd_jobs'));
     $backupRunner = new MYD\Duplicator\Backup\BackupJobRunner($jobs, $packageBuilder, $lockDir, home_url());
     $backupJobId = $jobs->create('backup', array('mode' => 'full', 'site_url' => home_url()));
     $backupRunner->run($backupJobId, new MYD\Duplicator\Backup\BackupPlan(ABSPATH, MYD\Duplicator\Backup\BackupMode::FULL), $archive, $source, 1.0);
