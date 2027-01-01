@@ -39,30 +39,38 @@
 
 ## وضعیت فاز ۱ — شاخه phase/1-commercial-core
 
-- [x] برنامه اجرایی و طراحی معماری فاز ۱ ثبت شد.
-- [x] ADR-0005 برای هسته دامنه مستقل ثبت شد.
-- [x] JobState و JobStateMachine پیاده‌سازی شدند.
-- [x] FileLock اولیه با timeout و کنترل symlink/inode پیاده‌سازی شد.
-- [x] Manifest نسخه‌دار با path validation، serialization قطعی و SHA-256 verification پیاده‌سازی شد.
-- [x] تست‌های اولیه روی PHP 7.4، 8.2 و 8.4 اجرا شدند؛ Run: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53159580838 — هر سه job موفق، 18 تست در هر نسخه؛ Run تکمیلی 53159662727 نیز هر سه job را با 18 تست موفق اجرا کرد (54 اجرای تست، صفر شکست).
-- [x] FileScanner، BackupManifestBuilder و BackupPackageBuilder برای Full/Files-only/Database-only پیاده‌سازی شدند.
-- [x] ZIP writer/inspector و staged extractor با Manifest و SHA-256 اضافه شدند.
-- [x] MySQL/MariaDB JSONL dump/import با BLOB/NULL/UTF-8 و batch import پیاده‌سازی شد.
-- [x] URL migration dry-run/apply و serialization-aware rewrite اضافه شد.
-- [x] MYD WordPress plugin wrapper روی دو محیط تست شد: PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest؛ activation، runtime constants/autoloader و deactivation موفق — Run: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53182234648.
-- [x] Core CI: 38 تست در هر نسخه PHP 7.4/8.2/8.4 — Run: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53181649611.
-- [x] Database CI: 38 core tests + 17 MariaDB integration tests در هر نسخه PHP 7.4/8.2/8.4 — Run: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53181649610.
-- [x] Core CI: 38 تست در هر PHP 7.4/8.2/8.4 موفق (آخرین core run در شاخه).
-- [x] Database integration: 17 تست در هر PHP 7.4/8.2/8.4 موفق در Run قبلی؛ اجرای تأییدی پس از آخرین اصلاح catch در جریان است.
-- [ ] اتصال عملیات Backup/Restore به WordPress admin و job worker، restore کامل روی سایت واقعی، DupArchive، checkpoint/resume، adversarial ZIP کامل و multi-process job persistence باقی است.
-- PR Draft: https://github.com/mydsoftware/MYD-duplicator-/pull/4
-- Issue: https://github.com/mydsoftware/MYD-duplicator-/issues/3
+### تحویل‌های پیاده‌سازی‌شده
+- [x] JobState / JobStateMachine، FileLock و Manifest نسخه‌دار.
+- [x] FileScanner، exclusion policy، FileHasher و BackupManifestBuilder.
+- [x] BackupPackageBuilder برای Full، Files-only و Database-only.
+- [x] ZIP writer، inspector و staged extractor با path validation و SHA-256.
+- [x] MySQL/MariaDB JSONL dump/import؛ حفظ NULL، UTF-8 و BLOB؛ snapshot Repeatable Read برای transactional tables و batch import.
+- [x] URL migration dry-run/apply با parser داده serialized و optimistic conflict check.
+- [x] MYD WordPress plugin entry point، upstream bootstrap isolation و MYD namespace autoloader.
+- [x] صفحه diagnostics فقط‌خواندنی در WordPress؛ هنوز عملیات Backup/Restore از UI ارائه نمی‌شود.
+- [x] snapshot مسیر `vendor/upstream/duplicator-lite/` در این شاخه تغییر نکرده است.
 
-فاز ۱ هنوز تکمیل یا آماده انتشار نیست. جزئیات و معیارهای پذیرش در docs/phase-1-plan.md.
-- PR Draft: https://github.com/mydsoftware/MYD-duplicator-/pull/4
-- Issue پیگیری: https://github.com/mydsoftware/MYD-duplicator-/issues/3
+### شواهد CI تأییدشده
+- Core tests: 38 تست در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53181649611](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53181649611)
+- MariaDB integration: 38 core tests + 17 database/migration/package tests در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53181649610](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53181649610)
+- WordPress smoke: activation، runtime constants، MYD autoloader و deactivation روی PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest موفق. [Run 53182234648](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53182234648)
 
-این وضعیت به معنی تکمیل فاز ۱ یا آمادگی انتشار نیست.
+### موارد باز برای بستن فاز
+- [ ] اتصال Backup/Restore به WordPress admin و job worker.
+- [ ] restore واقعی کامل WordPress روی سایت آزمایشی و مقصد تغییر دامنه.
+- [ ] DupArchive adapter.
+- [ ] checkpoint/resume، cancellation و recovery پس از interruption.
+- [ ] persistence و multi-process locking/race tests.
+- [ ] adversarial ZIP matrix کامل شامل symlink، archive bomb و edge cases.
+- [ ] کنترل resource budget و تست دیتابیس/فایل بسیار بزرگ.
+- [ ] پشتیبانی view/trigger/procedure/function/event در Database.
+- [ ] preflight، rollback و cleanup کامل Restore.
+- [ ] ممیزی نهایی و تأیید معیارهای پذیرش.
+
+**وضعیت:** فاز ۱ در حال اجراست؛ هسته‌های اولیه و CI آن تحویل شده‌اند، اما فاز کامل یا آماده انتشار نیست.
+
+PR Draft: https://github.com/mydsoftware/MYD-duplicator-/pull/4  
+Issue: https://github.com/mydsoftware/MYD-duplicator-/issues/3
 
 ## شواهد PHP Lint
 
