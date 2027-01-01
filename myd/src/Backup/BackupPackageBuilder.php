@@ -26,8 +26,9 @@ final class BackupPackageBuilder
      *
      * @return array<string,mixed>
      */
-    public function create(BackupPlan $plan, $archivePath, PDO $database = null)
+    public function create(BackupPlan $plan, $archivePath, PDO $database = null, $onStage = null)
     {
+        $this->notifyStage($onStage, 'scanning');
         $manifest = $this->manifestBuilder->build($plan);
         $entries = $manifest->entries();
         $additionalFiles = array();
@@ -55,7 +56,9 @@ final class BackupPackageBuilder
 
         try {
             $completeManifest = new Manifest($entries);
+            $this->notifyStage($onStage, 'archiving');
             $archiveMetadata = $this->archiveWriter->create($plan->root(), $archivePath, $completeManifest, $additionalFiles);
+            $this->notifyStage($onStage, 'finalizing');
             return array(
                 'archive' => $archiveMetadata,
                 'manifest_checksum' => $completeManifest->checksum(),
@@ -68,5 +71,12 @@ final class BackupPackageBuilder
                 @unlink($databaseTemporary);
             }
         }
+    }
+
+    private function notifyStage($callback, $stage)
+    {
+        if ($callback === null) { return; }
+        if (!is_callable($callback)) { throw new RuntimeException('Backup stage callback must be callable.'); }
+        call_user_func($callback, $stage);
     }
 }
