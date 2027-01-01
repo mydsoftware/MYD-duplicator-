@@ -48,13 +48,13 @@ try {
     e2eCheck(has_action('admin_post_myd_duplicator_backup') !== false, 'protected backup admin-post handler is registered');
     e2eCheck(has_action('admin_post_myd_duplicator_restore') !== false, 'protected staged-restore admin-post handler is registered');
     e2eCheck(has_action('admin_post_myd_duplicator_download') !== false, 'protected archive-download admin-post handler is registered');
-    $privateStorage = new MYD\\Duplicator\\WordPress\\PrivateStorage();
+    $privateStorage = new MYD\Duplicator\WordPress\PrivateStorage();
     $privateDirectory = $privateStorage->directory();
     e2eCheck(realpath($privateDirectory) !== false && strpos(realpath($privateDirectory) . DIRECTORY_SEPARATOR, realpath(ABSPATH) . DIRECTORY_SEPARATOR) !== 0, 'backup storage is enforced outside the WordPress document root');
     $uiFixture = $privateDirectory . DIRECTORY_SEPARATOR . 'myd-backup-20270101-000000-abcdef123456.zip';
     file_put_contents($uiFixture, 'ui-fixture');
     ob_start();
-    MYD\\Duplicator\\WordPress\\AdminOperations::renderAdminPage();
+    MYD\Duplicator\WordPress\AdminOperations::renderAdminPage();
     $adminHtml = ob_get_clean();
     e2eCheck(strpos($adminHtml, 'myd_duplicator_backup') !== false && strpos($adminHtml, 'myd_duplicator_restore') !== false, 'admin UI exposes nonce-protected backup and staged-restore forms');
     e2eCheck(strpos($adminHtml, 'myd_duplicator_download') !== false, 'admin UI lists protected archive download action');
