@@ -11,6 +11,10 @@ $inspector=new ZipArchiveInspector(100,1048576,2097152,100);$extractor=new ZipAr
 $result=$extractor->extract($zipPath,$tmp.'/staging');
 check($result['files']===1&&$result['bytes']===filesize($tmp.'/source/nested/data.txt'),'safe archive extraction reports exact file and byte counts');
 check(file_get_contents($tmp.'/staging/nested/data.txt')===file_get_contents($tmp.'/source/nested/data.txt'),'extracted content matches source');
+if(function_exists('symlink')&&@symlink($zipPath,$tmp.'/archive-link.zip')){
+    check(throwsException(function()use($inspector,$tmp){$inspector->inspect($tmp.'/archive-link.zip');}),'inspector rejects archive file symlink');
+    unlink($tmp.'/archive-link.zip');
+}
 check(throwsException(function()use($extractor,$tmp,$zipPath){$extractor->extract($zipPath,$tmp.'/staging');}),'extractor refuses existing staging directory');
 $badPath=$tmp.'/malicious.zip';$bad=new ZipArchive();$bad->open($badPath,ZipArchive::CREATE);$bad->addFromString('../outside.txt','escape');$bad->addFromString('manifest.json','{"format_version":1,"entries":[]}');$bad->close();
 check(throwsException(function()use($inspector,$badPath){$inspector->inspect($badPath);}), 'inspector rejects traversal entry before extraction');
