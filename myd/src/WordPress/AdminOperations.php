@@ -9,6 +9,7 @@ use MYD\Duplicator\Backup\BackupMode;
 use MYD\Duplicator\Backup\BackupPackageBuilder;
 use MYD\Duplicator\Backup\BackupPlan;
 use MYD\Duplicator\Backup\FileScanner;
+use MYD\Duplicator\Core\JobState;
 use MYD\Duplicator\Core\Persistence\PdoJobRepository;
 use MYD\Duplicator\Database\PdoJsonlDatabaseImporter;
 use MYD\Duplicator\Integrity\FileHasher;
