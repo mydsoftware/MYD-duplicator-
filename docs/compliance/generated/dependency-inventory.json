@@ -1,6 +1,6 @@
 {
   "schema": "myd-upstream-inventory-v1",
-  "generated": "2027-01-01T15:11:33Z",
+  "generated": "2027-01-01T15:17:26Z",
   "upstream": {
     "name": "Duplicator Lite",
     "version": "5.3.1",

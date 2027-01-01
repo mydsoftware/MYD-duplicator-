@@ -1,6 +1,6 @@
 # Generated upstream inventory
 
-- Generated UTC: 2027-01-01T15:11:33Z
+- Generated UTC: 2027-01-01T15:17:26Z
 - Upstream: Duplicator Lite 5.3.1
 - Third-party package roots identified: 19/19
 - Package license declarations found in upstream project metadata: 19/19
