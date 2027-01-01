@@ -63,7 +63,7 @@ try {
         ) as $operation => $method) {
             $denied = false;
             try {
-                MYD\\Duplicator\\WordPress\\AdminOperations::$method();
+                MYD\Duplicator\WordPress\AdminOperations::$method();
             } catch (RuntimeException $e) {
                 $denied = strpos($e->getMessage(), 'not allowed') !== false;
             }
@@ -81,7 +81,7 @@ try {
         ) as $operation => $method) {
             $nonceRejected = false;
             try {
-                MYD\\Duplicator\\WordPress\\AdminOperations::$method();
+                MYD\Duplicator\WordPress\AdminOperations::$method();
             } catch (RuntimeException $e) {
                 $nonceRejected = strpos($e->getMessage(), 'WP_DIE:') === 0;
             }
