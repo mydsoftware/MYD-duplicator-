@@ -4,3 +4,6 @@
 
 ماتریس هدف: PHP 7.4 تا PHP 8.4
 مسیر بررسی: vendor/upstream/duplicator-lite/
+
+
+Retry: diagnostic output enabled; each file is linted with explicit failure reporting.
