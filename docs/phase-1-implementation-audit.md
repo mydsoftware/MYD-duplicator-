@@ -7,14 +7,12 @@ PR: #4 — Draft
 ## نتیجه اجرایی
 هسته‌های مستقل Backup، ZIP Archive، Database Dump/Import، Staged Restore و URL Migration پیاده‌سازی شده‌اند. عملیات مدیریتی اولیه WordPress نیز به‌صورت فرم‌ها و admin-post handlerهای محافظت‌شده اضافه شده است. تست full-site روی WordPress واقعی در CI از ساخت Backup تا restore فایل‌ها و دیتابیس به staging و اجرای URL migration روی دیتابیس staging موفق است.
 
-این نتیجه به معنی آمادگی انتشار یا تکمیل کامل فاز ۱ نیست. Live deployment، async worker، recovery، DupArchive، performance و بخش‌هایی از adversarial security هنوز باز هستند.
+این نتیجه به معنی آمادگی انتشار یا تکمیل کامل فاز ۱ نیست. Live deployment، worker مستقل و recovery، DupArchive، performance و بخش‌هایی از adversarial security هنوز باز هستند.
 
 ## شواهد قابل بازتولید
-- Core: 45 تست در هر یک از PHP 7.4، 8.2 و 8.4 — Run 53186304525.
 - Database: 45 core + 34 integration tests در هر نسخه PHP — Run 53186304719.
 - WordPress E2E: 34 assertion در هر دو ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest — Run 53189563669.
 - Core: 45 تست در هر نسخه PHP 7.4/8.2/8.4 شامل recent job listing — Run 53189328864.
-- Core: 45 تست در هر نسخه PHP 7.4/8.2/8.4 — Run 53188222130.
 - SVN snapshot زیر vendor/upstream/duplicator-lite در تغییرات شاخه دست‌نخورده باقی مانده است.
 
 ## کنترل‌های امنیتی موجود
