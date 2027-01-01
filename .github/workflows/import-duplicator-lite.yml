@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout project
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - name: Install Subversion
@@ -61,7 +61,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add vendor/upstream
+          # vendor is globally ignored; force-add only the approved upstream snapshot.
+          git add -f vendor/upstream/duplicator-lite vendor/upstream/UPSTREAM-MANIFEST.md vendor/upstream/SHA256SUMS.txt
           if git diff --cached --quiet; then
             echo "Upstream source is already identical; no commit required."
             exit 0
