@@ -41,6 +41,22 @@ final class AdminOperations
 
         echo '<div class="wrap"><h1>' . esc_html__('MYD Duplicator', 'duplicator') . '</h1>';
         self::renderNotice();
+        $checks = array(
+            'MYD namespace autoloader' => class_exists('MYD\\Duplicator\\Core\\JobStateMachine'),
+            'ZIP extension' => class_exists('ZipArchive'),
+            'PDO MySQL extension' => extension_loaded('pdo_mysql'),
+            'upstream runtime' => defined('DUPLICATOR_VERSION') && defined('DUPLICATOR____PATH'),
+        );
+        echo '<h2>' . esc_html__('Runtime diagnostics', 'duplicator') . '</h2>';
+        echo '<table class="widefat striped"><tbody>';
+        foreach ($checks as $label => $passed) {
+            echo '<tr><th scope="row">' . esc_html($label) . '</th><td>' . ($passed ? esc_html__('Available', 'duplicator') : esc_html__('Unavailable', 'duplicator')) . '</td></tr>';
+        }
+        echo '<tr><th scope="row">' . esc_html__('PHP version', 'duplicator') . '</th><td>' . esc_html(PHP_VERSION) . '</td></tr>';
+        if (defined('DUPLICATOR_VERSION')) {
+            echo '<tr><th scope="row">' . esc_html__('Embedded upstream baseline', 'duplicator') . '</th><td>' . esc_html(DUPLICATOR_VERSION) . '</td></tr>';
+        }
+        echo '</tbody></table>';
         try {
             $archives = self::storage()->listArchives();
             echo '<p>' . esc_html__('Backups are stored outside the WordPress installation directory. Operations run synchronously in this release.', 'duplicator') . '</p>';
