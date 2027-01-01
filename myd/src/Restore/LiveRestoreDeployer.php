@@ -6,15 +6,23 @@ use RuntimeException;
 final class LiveRestoreDeployer
 {
     private $privateRoot;
+    private $documentRoot;
 
-    public function __construct($privateRoot)
+    public function __construct($privateRoot, $documentRoot)
     {
         if (!is_string($privateRoot) || $privateRoot === '' || is_link($privateRoot) || !is_dir($privateRoot)) {
             throw new RuntimeException('Live restore private root must be an existing non-symlink directory.');
         }
-        $real = realpath($privateRoot);
-        if ($real === false) { throw new RuntimeException('Live restore private root is unavailable.'); }
-        $this->privateRoot = $real;
+        if (!is_string($documentRoot) || $documentRoot === '' || is_link($documentRoot) || !is_dir($documentRoot)) {
+            throw new RuntimeException('HTTP document root must be an existing non-symlink directory.');
+        }
+        $private = realpath($privateRoot);
+        $document = realpath($documentRoot);
+        if ($private === false || $document === false || $this->isWithin($document, $private)) {
+            throw new RuntimeException('Private storage must be outside the HTTP document root.');
+        }
+        $this->privateRoot = $private;
+        $this->documentRoot = $document;
     }
 
     /** @return array<string,mixed> */
@@ -22,9 +30,17 @@ final class LiveRestoreDeployer
     {
         $stage = $this->resolveStagingRoot($stagingRoot);
         $live = $this->resolveLiveRoot($liveRoot);
-        $parent = realpath(dirname($live));
+        if (!$this->isWithin($this->documentRoot, $live)) {
+            throw new RuntimeException('Live WordPress root must be inside the configured HTTP document root.');
+        }
+        $parent = realpath(dirname($this->documentRoot));
         if ($parent === false || !is_writable($parent)) {
-            throw new RuntimeException('Live root parent must exist and be writable for atomic directory promotion.');
+            throw new RuntimeException('Parent of the HTTP document root must be writable for protected deployment staging.');
+        }
+        $liveStat = @stat($live);
+        $parentStat = @stat($parent);
+        if (!is_array($liveStat) || !is_array($parentStat) || $liveStat['dev'] !== $parentStat['dev']) {
+            throw new RuntimeException('Live root and protected deployment workspace must be on the same filesystem.');
         }
         if ($this->isWithin($live, $stage) || $stage === $live) {
             throw new RuntimeException('Staging root cannot be inside the live root.');
@@ -48,6 +64,7 @@ final class LiveRestoreDeployer
             throw new RuntimeException('Insufficient free disk space for a safe staged deployment copy.');
         }
         return array(
+            'document_root' => $this->documentRoot,
             'staging_root' => $stage,
             'live_root' => $live,
             'live_parent' => $parent,
@@ -128,7 +145,7 @@ final class LiveRestoreDeployer
             throw new RuntimeException('Rollback directory is unavailable or unsafe.');
         }
         $rollback = realpath($rollbackRoot);
-        if ($rollback === false || $rollback === $live || dirname($rollback) !== dirname($live)) {
+        if ($rollback === false || $rollback === $live || dirname($rollback) !== dirname($this->documentRoot) || $this->isWithin($this->documentRoot, $rollback)) {
             throw new RuntimeException('Rollback directory must be a sibling of the live root.');
         }
         foreach (array('index.php', 'wp-config.php', 'wp-admin', 'wp-includes') as $item) {
