@@ -93,3 +93,18 @@ Workflow: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/5315687211
 - AI در V1 خارج از scope است؛ snapshot upstream تغییر نمی‌کند و AI باید در build محصول MYD غیرفعال باشد.
 - هرگز تست اجرا‌نشده یا مجوز تطبیق‌نیافته به‌عنوان تأییدشده گزارش نمی‌شود.
 - قبل از انتشار تجاری، تطبیق release-level مجوزها و تست adversarial installer باید تکمیل شود.
+
+
+## انتقال به main و اعتبارسنجی پس از merge
+
+- Pull Request: https://github.com/mydsoftware/MYD-duplicator-/pull/1
+- وضعیت: merged
+- Merge commit: eb2f9d47a23c98f7b7343251db0792d10c7a6149
+
+Workflowهای پس از merge روی main:
+- Inventory/SBOM: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53157513277 — success
+- تطبیق مستقل SVN: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53157513298 — success
+- WordPress smoke: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53157513283 — هر دو job موفق
+- Reproducible ZIP: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53157513341 — success
+
+نتیجه: baseline فنی فاز صفر در main ثبت و CI پس از merge نیز تأیید شد. release gates حقوقی/امنیتی فوق همچنان باز هستند.
