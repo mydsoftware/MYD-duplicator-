@@ -23,7 +23,7 @@ final class ZipArchiveWriter
      * @param Manifest $manifest
      * @return array{path:string,size:int,sha256:string}
      */
-    public function create($root, $target, Manifest $manifest)
+    public function create($root, $target, Manifest $manifest, array $additionalFiles = array())
     {
         if (!class_exists('ZipArchive')) {
             throw new RuntimeException('PHP Zip extension is required.');
@@ -62,9 +62,12 @@ final class ZipArchiveWriter
                 if ($relative === 'manifest.json') {
                     throw new RuntimeException('manifest.json is a reserved archive entry.');
                 }
-                $candidate = $rootReal . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative);
+                $candidate = isset($extra[$relative])
+                    ? $extra[$relative]
+                    : $rootReal . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative);
                 $real = realpath($candidate);
-                if ($real === false || strpos($real, $prefix) !== 0 || is_link($candidate) || !is_file($real)) {
+                $isExternal = isset($extra[$relative]);
+                if ($real === false || (!$isExternal && strpos($real, $prefix) !== 0) || is_link($candidate) || !is_file($real)) {
                     throw new RuntimeException('Unsafe or missing archive source: ' . $relative);
                 }
                 if (filesize($real) !== $entry['size'] || !hash_equals($entry['sha256'], $this->hasher->sha256($real))) {
@@ -85,7 +88,9 @@ final class ZipArchiveWriter
 
             // Recheck sources after ZipArchive has consumed them to detect concurrent mutation.
             foreach ($manifest->entries() as $entry) {
-                $source = $rootReal . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $entry['path']);
+                $source = isset($extra[$entry['path']])
+                    ? $extra[$entry['path']]
+                    : $rootReal . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $entry['path']);
                 if (is_link($source) || !is_file($source) || filesize($source) !== $entry['size'] || !hash_equals($entry['sha256'], $this->hasher->sha256($source))) {
                     throw new RuntimeException('Archive source changed during ZIP creation: ' . $entry['path']);
                 }
