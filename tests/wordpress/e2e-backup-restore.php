@@ -51,6 +51,7 @@ try {
     $privateStorage = new MYD\Duplicator\WordPress\PrivateStorage();
     $privateDirectory = $privateStorage->directory();
     e2eCheck(realpath($privateDirectory) !== false && strpos(realpath($privateDirectory) . DIRECTORY_SEPARATOR, realpath(ABSPATH) . DIRECTORY_SEPARATOR) !== 0, 'backup storage is enforced outside the WordPress document root');
+    e2eCheck((fileperms($privateDirectory) & 0777) === 0700, 'private backup storage permissions are restricted to owner only');
     $uiFixture = $privateDirectory . DIRECTORY_SEPARATOR . 'myd-backup-20270101-000000-abcdef123456.zip';
     file_put_contents($uiFixture, 'ui-fixture');
     ob_start();
