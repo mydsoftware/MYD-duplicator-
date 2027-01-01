@@ -43,7 +43,7 @@ final class AdminOperations
         self::renderNotice();
         try {
             $archives = self::storage()->listArchives();
-            echo '<p>' . esc_html__('Backups are stored outside the WordPress document root. Operations run synchronously in this release.', 'duplicator') . '</p>';
+            echo '<p>' . esc_html__('Backups are stored outside the WordPress installation directory. Operations run synchronously in this release.', 'duplicator') . '</p>';
             echo '<h2>' . esc_html__('Create full backup', 'duplicator') . '</h2>';
             echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
             echo '<input type="hidden" name="action" value="myd_duplicator_backup">';
