@@ -97,7 +97,7 @@ final class PdoWordPressUrlMigrator
                     $changed = array();
                     foreach ($textColumns as $columnName) {
                         if (!isset($row[$columnName]) || !is_string($row[$columnName])) { continue; }
-                        $updated = $this->rewriter->rewrite($row[$columnName], $oldUrl, $newUrl);
+                        $updated = $this->rewriter->rewrite($row[$columnName], $search, $replace);
                         if ($updated !== $row[$columnName]) { $changed[$columnName] = array('old' => $row[$columnName], 'new' => $updated); }
                     }
                     if (!$changed) { continue; }
