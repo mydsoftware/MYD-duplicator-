@@ -1,10 +1,9 @@
 <?php
-$passed = 0;
+$GLOBALS['myd_e2e_passed'] = 0;
 function e2eCheck($condition, $message)
 {
-    global $passed;
     if (!$condition) { throw new RuntimeException('FAIL: ' . $message); }
-    $passed++;
+    $GLOBALS['myd_e2e_passed']++;
     echo 'PASS: ' . $message . PHP_EOL;
 }
 function e2eRemoveTree($path)
@@ -69,7 +68,7 @@ try {
     $tableCount = (int) $stage->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_type = 'BASE TABLE'")->fetchColumn();
     e2eCheck($tableCount >= 10, 'restored WordPress database contains the expected core tables');
 
-    echo 'WORDPRESS E2E RESULT: ' . $passed . ' passed, 0 failed' . PHP_EOL;
+    echo 'WORDPRESS E2E RESULT: ' . $GLOBALS['myd_e2e_passed'] . ' passed, 0 failed' . PHP_EOL;
 } finally {
     $stage = null;
     $backupRunner = null;
