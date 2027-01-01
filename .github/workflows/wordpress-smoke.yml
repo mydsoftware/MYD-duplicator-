@@ -62,10 +62,14 @@ jobs:
       - name: Activate and verify plugin
         run: |
           wp plugin activate duplicator --path="$RUNNER_TEMP/wp"
-          wp plugin list --status=active --field=name --format=csv --path="$RUNNER_TEMP/wp" | grep -Fxq duplicator
+          wp plugin list --format=json --path="$RUNNER_TEMP/wp" > "$RUNNER_TEMP/plugins.json"
+          cat "$RUNNER_TEMP/plugins.json"
+          php -r '$p=json_decode(file_get_contents($argv[1]), true); foreach ($p as $plugin) { if ($plugin["name"] === "duplicator" && $plugin["status"] === "active") exit(0); } exit(1);' "$RUNNER_TEMP/plugins.json"
           wp plugin list --path="$RUNNER_TEMP/wp" --format=table
       - name: Deactivate and verify plugin
         run: |
           wp plugin deactivate duplicator --path="$RUNNER_TEMP/wp"
-          wp plugin list --status=inactive --field=name --format=csv --path="$RUNNER_TEMP/wp" | grep -Fxq duplicator
+          wp plugin list --format=json --path="$RUNNER_TEMP/wp" > "$RUNNER_TEMP/plugins.json"
+          cat "$RUNNER_TEMP/plugins.json"
+          php -r '$p=json_decode(file_get_contents($argv[1]), true); foreach ($p as $plugin) { if ($plugin["name"] === "duplicator" && $plugin["status"] === "inactive") exit(0); } exit(1);' "$RUNNER_TEMP/plugins.json"
           echo "WordPress activation/deactivation smoke test passed."
