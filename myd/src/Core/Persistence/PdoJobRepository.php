@@ -67,6 +67,7 @@ final class PdoJobRepository
         $statement = $this->pdo->prepare('SELECT * FROM ' . $this->table . ' WHERE job_id = ? LIMIT 1');
         $statement->execute(array($jobId));
         $row = $statement->fetch(PDO::FETCH_ASSOC);
+        $statement->closeCursor();
         if (!is_array($row)) { return null; }
         $payload = json_decode($row['payload_json'], true);
         if (!is_array($payload) || json_last_error() !== JSON_ERROR_NONE) {
