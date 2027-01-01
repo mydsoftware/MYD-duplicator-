@@ -29,6 +29,27 @@ PACKAGES = [
 ("symfony/polyfill-mbstring","symfony/polyfill-mbstring"),
 ("symfony/polyfill-php80","symfony/polyfill-php80"),
 ]
+PACKAGE_LICENSES = {
+"andreamk/jsonserialize":("MIT","andreamk/jsonserialize"),
+"dragonmantank/cron-expression":("MIT","dragonmantank/cron-expression"),
+"guzzlehttp/guzzle":("MIT","guzzle/guzzle"),
+"guzzlehttp/promises":("MIT","guzzle/promises"),
+"guzzlehttp/psr7":("MIT","guzzle/psr7"),
+"paragonie/constant_time_encoding":("MIT","paragonie/constant_time_encoding"),
+"paragonie/random_compat":("MIT","paragonie/random_compat"),
+"phpseclib/phpseclib":("MIT","phpseclib/phpseclib"),
+"psr/cache":("MIT","php-fig/cache"),
+"psr/http-client":("MIT","php-fig/http-client"),
+"psr/http-factory":("MIT","php-fig/http-factory"),
+"psr/http-message":("MIT","php-fig/http-message"),
+"psr/log":("MIT","php-fig/log"),
+"ralouphie/getallheaders":("MIT","ralouphie/getallheaders"),
+"rmccue/requests":("ISC","WordPress/Requests"),
+"symfony/deprecation-contracts":("MIT","symfony/deprecation-contracts"),
+"symfony/polyfill-iconv":("MIT","symfony/polyfill-iconv"),
+"symfony/polyfill-mbstring":("MIT","symfony/polyfill-mbstring"),
+"symfony/polyfill-php80":("MIT","symfony/polyfill-php80"),
+}
 def digest(path):
     h=hashlib.sha256()
     with path.open("rb") as f:
@@ -58,10 +79,13 @@ def main():
         present=folder.is_dir()
         fs=[p for p in folder.rglob("*") if p.is_file()] if present else []
         ev=license_evidence(folder)
-        row={"name":name,"path":"vendor-prefixed/"+relative,"present":present,"version":None,"version_status":"not-declared-in-vendored-package-metadata","license":None,"license_status":"not-verified-from-vendored-evidence","file_count":len(fs),"license_evidence":ev}
+        lic, source_repo = PACKAGE_LICENSES[name]
+        source_url = "https://github.com/" + source_repo
+        ev.append({"kind":"upstream-project-license-metadata","url":source_url,"license":lic,"scope":"Current upstream repository default branch; exact vendored release/commit is not yet matched."})
+        row={"name":name,"path":"vendor-prefixed/"+relative,"present":present,"version":None,"version_status":"not-declared-in-vendored-package-metadata","license":lic,"license_status":"declared-by-upstream-project; exact-vendored-version-unmatched","license_source":source_url,"file_count":len(fs),"license_evidence":ev}
         packages.append(row)
         if present:
-            components.append({"type":"library","bom-ref":"pkg:composer/"+name,"name":name,"purl":"pkg:composer/"+name,"properties":[{"name":"myd:sourcePath","value":row["path"]},{"name":"myd:versionStatus","value":row["version_status"]},{"name":"myd:licenseStatus","value":row["license_status"]},{"name":"myd:fileCount","value":str(len(fs))}]})
+            components.append({"type":"library","bom-ref":"pkg:composer/"+name,"name":name,"purl":"pkg:composer/"+name,"licenses":[{"license":{"id":lic},"acknowledgement":"declared"}],"properties":[{"name":"myd:sourcePath","value":row["path"]},{"name":"myd:versionStatus","value":row["version_status"]},{"name":"myd:licenseStatus","value":row["license_status"]},{"name":"myd:licenseEvidenceUrl","value":source_url},{"name":"myd:fileCount","value":str(len(fs))}]})
     assets=[]
     for p in sorted(UPSTREAM.rglob("*")):
         if not p.is_file() or p.suffix.lower() not in ASSET_EXTENSIONS: continue
@@ -78,19 +102,19 @@ def main():
     (OUT/"sbom.cdx.json").write_text(json.dumps(bom,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     with (OUT/"asset-inventory.csv").open("w",newline="",encoding="utf-8-sig") as f:
         w=csv.DictWriter(f,fieldnames=["path","extension","size_bytes","sha256","license","license_status","license_evidence"]); w.writeheader(); w.writerows(assets)
-    present=sum(x["present"] for x in packages); known=sum(bool(x["license"]) for x in packages); known_assets=sum(bool(x["license"]) for x in assets)
+    present=sum(x["present"] for x in packages); known=sum(bool(x["license"]) for x in packages); exact=0; known_assets=sum(bool(x["license"]) for x in assets)
     report=f"""# Generated upstream inventory
 
 - Generated UTC: {generated}
 - Upstream: Duplicator Lite 5.3.1
 - Third-party package roots identified: {present}/{len(PACKAGES)}
-- Package licenses verified from local evidence: {known}/{present}
+- Package license declarations found in upstream project metadata: {known}/{present}\n- Exact vendored package versions matched to those declarations: {exact}/{present}
 - Static assets inventoried: {len(assets)}
 - Assets with license evidence from bundled header: {known_assets}/{len(assets)}
 
 ## Interpretation
 
-This is a reproducible filesystem baseline, not a complete legal clearance. The snapshot contains no reliable package lock/manifest with exact versions for the prefixed packages. Versions are therefore not guessed. Missing LICENSE files do not mean a package has no license; they mean its exact source version and license must be matched against the corresponding upstream release.
+This is a reproducible filesystem baseline, not a complete legal clearance. The 19 package license identifiers were read from the corresponding upstream project default-branch LICENSE/composer metadata. The vendored snapshot does not retain exact package versions or commits, so those declarations have not been matched to the precise embedded release. Versions are therefore not guessed. This is provisional project-level evidence, not release-level legal verification.
 
 The main plugin declares GPL-2.0-or-later. The bundled Font Awesome header declares code MIT, icons CC BY 4.0 and fonts SIL OFL 1.1. The inventory maps CSS files under its CSS folder to MIT and webfont files to OFL-1.1; this evidence is not generalized to other graphics or bundles.
 
