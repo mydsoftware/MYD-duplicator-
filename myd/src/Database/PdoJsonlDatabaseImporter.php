@@ -15,6 +15,9 @@ final class PdoJsonlDatabaseImporter
         $this->pdo = $pdo;
         $this->maxLineBytes = $maxLineBytes;
         $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        if (defined('PDO::MYSQL_ATTR_MULTI_STATEMENTS')) {
+            $this->pdo->setAttribute(PDO::MYSQL_ATTR_MULTI_STATEMENTS, false);
+        }
     }
 
     /** @return array{tables:int,rows:int} */
