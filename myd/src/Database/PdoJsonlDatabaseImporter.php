@@ -24,8 +24,19 @@ final class PdoJsonlDatabaseImporter
     }
 
     /** @return array{tables:int,rows:int} */
+    public function assertTargetEmpty()
+    {
+        $statement = $this->pdo->query("SHOW FULL TABLES WHERE Table_type = 'BASE TABLE'");
+        $row = $statement->fetch(PDO::FETCH_NUM);
+        $statement->closeCursor();
+        if (is_array($row)) {
+            throw new RuntimeException('Database restore target must be an empty staging database.');
+        }
+    }
+
     public function import($dumpPath)
     {
+        $this->assertTargetEmpty();
         if (is_link($dumpPath) || !is_file($dumpPath) || !is_readable($dumpPath)) { throw new RuntimeException('Database dump is not a readable regular file.'); }
         $input = fopen($dumpPath, 'rb');
         if ($input === false) { throw new RuntimeException('Unable to open database dump.'); }
