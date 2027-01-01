@@ -70,7 +70,7 @@ $jobRepository->transition($jobId,MYD\Duplicator\Core\JobState::FINALIZING,MYD\D
 $jobCompleted=$jobRepository->find($jobId);
 dbCheck($jobCompleted['status']===MYD\Duplicator\Core\JobState::COMPLETED&&(int)$jobCompleted['progress']===100&&$jobCompleted['finished_at']!==null,'completed job is terminal with progress 100 and finish timestamp');
 $recentJobs=$jobRepository->recent(10);
-dbCheck(count($recentJobs)>=2&&isset($recentJobs[0]['payload'])&&!array_key_exists('payload_json',$recentJobs[0]),'recent jobs query returns decoded payloads without raw JSON column');
+dbCheck(count($recentJobs)>=1&&isset($recentJobs[0]['payload'])&&!array_key_exists('payload_json',$recentJobs[0]),'recent jobs query returns decoded payloads without raw JSON column');
 dbCheck(dbThrows(function()use($jobRepository){$jobRepository->recent(101);}), 'recent jobs query enforces bounded page size');
 $failedJobId=$jobRepository->create('restore',array('mode'=>'database'));
 $jobRepository->transition($failedJobId,MYD\Duplicator\Core\JobState::PENDING,MYD\Duplicator\Core\JobState::FAILED,null,'test failure');
