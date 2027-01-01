@@ -92,3 +92,6 @@ Baseline فنی برای ورود به توسعه کنترل‌شده آماده
 - Reproducible ZIP پس از merge: Run 53157513341 — success.
 
 تمام artifactها و مستندات baseline فنی اکنون در main قرار دارند. موانع release-level حقوقی و امنیتی همچنان مطابق بخش‌های بالا باز هستند.
+
+
+پیگیری موارد باز: [Issue #2 — Phase 0 exit gates](https://github.com/mydsoftware/MYD-duplicator-/issues/2).
