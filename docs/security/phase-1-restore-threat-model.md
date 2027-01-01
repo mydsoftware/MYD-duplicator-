@@ -17,9 +17,17 @@
 - ZIP writer فایل‌های منبع را پیش و پس از مصرف ZipArchive مجدداً hash می‌کند.
 - انتشار archive با hard-link انجام می‌شود تا فایل موجود overwrite نشود.
 
+## تست‌های adversarial اجراشده
+- path traversal در ZIP رد شد و staging directory ایجاد نشد.
+- symlink به خود فایل archive رد شد.
+- Unix symlink entry با fixture مستقل رد شد.
+- archive دارای entry خارج از Manifest رد شد.
+- compression ratio بالاتر از حد مجاز رد شد.
+- استخراج روی staging directory از قبل موجود رد شد.
+
 ## محدودیت‌ها و ریسک‌های باز
 - SHA-256 بدون امضای دیجیتال، authenticity یا اعتماد به سازنده archive را اثبات نمی‌کند.
-- symlink و archive bomb adversarial matrix هنوز کامل نیست.
+- تست‌های symlink و compression ratio وجود دارند، اما archive bombهای متنوع، ZIP64، encrypted archive، unsupported compression، duplicate central-directory entries، truncated archive/CRC، entry-count exhaustion و TOCTOU matrix هنوز کامل نیست.
 - hard-link publication به filesystem و پشتیبانی محیط وابسته است.
 - TOCTOU در سطح سیستم‌عامل و فرآیندهای هم‌UID کاملاً حذف نشده است.
 - extraction هنوز به restore نهایی WordPress document root متصل نیست.
