@@ -56,13 +56,15 @@
 - [x] private storage خارج از ABSPATH با permission هدف 0700؛ مسیر قابل تنظیم با MYD_DUPLICATOR_PRIVATE_DIR.
 - [x] تست callback-level capability/nonce و نبود nopriv endpoint.
 - [x] WP-Cron schedule/worker برای Backup و staged Restore؛ نمایش job status/progress.
+- [x] staged wp-config DB_NAME rewrite و filesystem path migration در database text/serialized values.
 - [ ] تست HTTP واقعی handlerها، lease/heartbeat، stale-job recovery و worker مستقل.
 - [x] snapshot مسیر `vendor/upstream/duplicator-lite/` در این شاخه تغییر نکرده است.
 
 ### شواهد CI تأییدشده
 - MariaDB integration: 45 core tests + 34 database/job/backup-runner/restore-runner/migration/package tests در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53186304719](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53186304719)
-- WordPress smoke: activation، admin hooks/forms، private storage، full WordPress backup، staged restore و URL migration با 34 assertion در هر ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest موفق؛ شامل schedule و اجرای worker Backup/Restore. [Run 53189563669](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53189563669)
-- Core tests: 45 تست در هر نسخه PHP 7.4/8.2/8.4 موفق؛ شامل recent job listing. [Run 53189328864](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53189328864)
+- WordPress smoke: activation، admin hooks/forms، private storage، full WordPress backup، staged restore و URL migration با 36 assertion در هر ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest موفق؛ شامل schedule، worker Backup/Restore و DB_NAME rewrite در staging. [Run 53190624352](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53190624352)
+- Core tests: 50 تست در هر نسخه PHP 7.4/8.2/8.4 موفق؛ شامل wp-config rewriter. [Run 53190730065](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53190730065)
+- Database integration: 39 تست در هر نسخه PHP 7.4/8.2/8.4 موفق؛ شامل serialized filesystem path migration. [Run 53190729972](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53190729972)
 
 ### موارد باز برای بستن فاز
 - [x] اتصال اولیه Backup/Restore به WordPress admin با handlerهای محافظت‌شده و private storage.
