@@ -1,0 +1,75 @@
+<?php
+$passed = 0;
+function e2eCheck($condition, $message)
+{
+    global $passed;
+    if (!$condition) { throw new RuntimeException('FAIL: ' . $message); }
+    $passed++;
+    echo 'PASS: ' . $message . PHP_EOL;
+}
+function e2eRemoveTree($path)
+{
+    if (is_link($path) || !is_dir($path)) { @unlink($path); return; }
+    $items = scandir($path);
+    if (!is_array($items)) { return; }
+    foreach ($items as $item) {
+        if ($item === '.' || $item === '..') { continue; }
+        e2eRemoveTree($path . DIRECTORY_SEPARATOR . $item);
+    }
+    @rmdir($path);
+}
+
+$host = DB_HOST;
+$port = 3306;
+if (preg_match('/^(.+):([0-9]+)$/', $host, $hostParts)) {
+    $host = $hostParts[1];
+    $port = (int) $hostParts[2];
+}
+$adminPassword = getenv('MYD_TEST_DB_ADMIN_PASSWORD');
+if (!is_string($adminPassword) || $adminPassword === '') { throw new RuntimeException('Test DB admin password is missing.'); }
+
+$admin = new PDO('mysql:host=' . $host . ';port=' . $port . ';charset=utf8mb4', 'root', $adminPassword, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+$source = new PDO('mysql:host=' . $host . ';port=' . $port . ';dbname=' . DB_NAME . ';charset=utf8mb4', DB_USER, DB_PASSWORD, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+$stageDatabase = 'myd_stage_' . bin2hex(random_bytes(4));
+$temp = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'myd-wp-e2e-' . bin2hex(random_bytes(6));
+$archive = $temp . DIRECTORY_SEPARATOR . 'wordpress-full.zip';
+$stageFiles = $temp . DIRECTORY_SEPARATOR . 'restored-site';
+$lockDir = $temp . DIRECTORY_SEPARATOR . 'locks';
+mkdir($temp, 0700, true);
+
+try {
+    $admin->exec('CREATE DATABASE `' . $stageDatabase . '` CHARACTER SET utf8mb4');
+    $stage = new PDO('mysql:host=' . $host . ';port=' . $port . ';dbname=' . $stageDatabase . ';charset=utf8mb4', 'root', $adminPassword, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+
+    $jobs = new MYD\Duplicator\Core\Persistence\PdoJobRepository($source, $GLOBALS['wpdb']->prefix . 'myd_jobs');
+    $jobs->install();
+    $hasher = new MYD\Duplicator\Integrity\FileHasher();
+    $manifestBuilder = new MYD\Duplicator\Backup\BackupManifestBuilder(new MYD\Duplicator\Backup\FileScanner(), $hasher);
+    $archiveWriter = new MYD\Duplicator\Archive\ZipArchiveWriter($hasher);
+    $packageBuilder = new MYD\Duplicator\Backup\BackupPackageBuilder($manifestBuilder, $archiveWriter, $hasher);
+    $backupRunner = new MYD\Duplicator\Backup\BackupJobRunner($jobs, $packageBuilder, $lockDir, home_url());
+    $backupJobId = $jobs->create('backup', array('mode' => 'full', 'site_url' => home_url()));
+    $backupRunner->run($backupJobId, new MYD\Duplicator\Backup\BackupPlan(ABSPATH, MYD\Duplicator\Backup\BackupMode::FULL), $archive, $source, 1.0);
+    $backupJob = $jobs->find($backupJobId);
+    e2eCheck($backupJob['status'] === MYD\Duplicator\Core\JobState::COMPLETED && is_file($archive), 'WordPress full backup completes through MYD job runner');
+
+    $inspector = new MYD\Duplicator\Archive\ZipArchiveInspector();
+    $extractor = new MYD\Duplicator\Restore\ZipArchiveExtractor($inspector);
+    $restoreRunner = new MYD\Duplicator\Restore\RestoreJobRunner($jobs, $inspector, $extractor, $lockDir, home_url());
+    $restoreJobId = $jobs->create('restore', array('mode' => 'full', 'site_url' => home_url()));
+    $restoreResult = $restoreRunner->run($restoreJobId, $archive, $stageFiles, new MYD\Duplicator\Database\PdoJsonlDatabaseImporter($stage), 1.0);
+    $restoreJob = $jobs->find($restoreJobId);
+    e2eCheck($restoreJob['status'] === MYD\Duplicator\Core\JobState::COMPLETED && $restoreResult['database_restored'] === true, 'WordPress full backup restores into isolated staging filesystem and database');
+    e2eCheck(is_file($stageFiles . '/wp-config.php') && is_file($stageFiles . '/wp-admin/includes/version.php'), 'restored WordPress core and configuration files exist in staging');
+    $restoredSiteUrl = $stage->query("SELECT option_value FROM `" . $GLOBALS['wpdb']->prefix . "options` WHERE option_name = 'siteurl'")->fetchColumn();
+    e2eCheck($restoredSiteUrl === home_url(), 'restored WordPress database retains the site URL');
+    $tableCount = (int) $stage->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_type = 'BASE TABLE'")->fetchColumn();
+    e2eCheck($tableCount >= 10, 'restored WordPress database contains the expected core tables');
+
+    echo 'WORDPRESS E2E RESULT: ' . $passed . ' passed, 0 failed' . PHP_EOL;
+} finally {
+    $stage = null;
+    $source = null;
+    if (isset($admin) && $stageDatabase !== '') { $admin->exec('DROP DATABASE IF EXISTS `' . $stageDatabase . '`'); }
+    e2eRemoveTree($temp);
+}
