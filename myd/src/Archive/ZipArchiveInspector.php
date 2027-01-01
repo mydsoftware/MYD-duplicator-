@@ -35,7 +35,7 @@ final class ZipArchiveInspector
                 if($isDirectory){if($stat['size']!==0){throw new RuntimeException('Directory entry has unexpected data.');}continue;}
                 if($stat['size']>$this->maxFileBytes){throw new RuntimeException('Archive file-size limit exceeded.');}
                 if($stat['size']>0&&($stat['comp_size']<1||$stat['size']/max(1,$stat['comp_size'])>$this->maxRatio)){throw new RuntimeException('Archive compression-ratio limit exceeded.');}
-                if($expanded>$this->maxExpandedBytes-$stat['size']){throw new RuntimeException('Archive expanded-size limit exceeded.')}
+                if($expanded>$this->maxExpandedBytes-$stat['size']){throw new RuntimeException('Archive expanded-size limit exceeded.');}
                 $expanded+=$stat['size'];
                 if($normalized==='manifest.json'){
                     if($stat['size']>16777216){throw new RuntimeException('Manifest is too large.');}
