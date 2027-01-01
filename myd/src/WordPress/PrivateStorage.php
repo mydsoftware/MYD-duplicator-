@@ -9,7 +9,7 @@ final class PrivateStorage
     {
         $configured = defined('MYD_DUPLICATOR_PRIVATE_DIR')
             ? MYD_DUPLICATOR_PRIVATE_DIR
-            : dirname(rtrim(ABSPATH, '/\\\\')) . DIRECTORY_SEPARATOR . 'myd-duplicator-private';
+            : dirname(rtrim(ABSPATH, DIRECTORY_SEPARATOR . '/')) . DIRECTORY_SEPARATOR . 'myd-duplicator-private';
 
         if (!is_string($configured) || $configured === '') {
             throw new RuntimeException('Private storage path is not configured.');
