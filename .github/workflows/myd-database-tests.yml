@@ -5,6 +5,7 @@ on:
     branches: [main, 'phase/**']
     paths:
       - 'myd/src/Database/**'
+      - 'myd/src/Migration/**'
       - 'tests/myd/database.php'
       - '.github/workflows/myd-database-tests.yml'
   pull_request:
@@ -47,7 +48,7 @@ jobs:
           coverage: none
       - name: Syntax check database code
         run: |
-          find myd/src/Database -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+          find myd/src/Database myd/src/Migration -type f -name '*.php' -print0 | xargs -0 -n1 php -l
           php -l tests/myd/database.php
       - name: Run MariaDB integration tests
         env:
