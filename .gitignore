@@ -1,0 +1,30 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# PHP / Composer
+/vendor/
+/composer.phar
+
+# WordPress local environment
+/wp-config.php
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/upgrade/
+
+# Test and build artifacts
+.phpunit.cache/
+coverage/
+build/
+dist/
+*.log
+*.tmp
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
