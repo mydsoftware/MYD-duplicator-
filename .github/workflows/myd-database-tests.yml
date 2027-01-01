@@ -1,0 +1,57 @@
+name: MYD Database Integration Tests
+
+on:
+  push:
+    branches: [main, 'phase/**']
+    paths:
+      - 'myd/src/Database/**'
+      - 'tests/myd/database.php'
+      - '.github/workflows/myd-database-tests.yml'
+  pull_request:
+    paths:
+      - 'myd/src/Database/**'
+      - 'tests/myd/database.php'
+      - '.github/workflows/myd-database-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: myd_source
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.2', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_mysql
+          coverage: none
+      - name: Syntax check database code
+        run: |
+          find myd/src/Database -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+          php -l tests/myd/database.php
+      - name: Run MariaDB integration tests
+        env:
+          MYD_TEST_DSN: mysql:host=127.0.0.1;port=3306;dbname=myd_source;charset=utf8mb4
+          MYD_TEST_DB_USER: root
+          MYD_TEST_DB_PASSWORD: root
+        run: php -r "require 'tests/myd/run.php';" && php -r "require 'tests/myd/database.php';"
