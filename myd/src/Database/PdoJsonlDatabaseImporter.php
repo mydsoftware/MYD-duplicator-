@@ -45,7 +45,8 @@ final class PdoJsonlDatabaseImporter
                     if (!isset($record['name'], $record['create_sql'], $record['columns']) || !is_array($record['columns'])) { throw new RuntimeException('Incomplete table record.'); }
                     $table = $this->decode($record['name']);
                     $createSql = $this->decode($record['create_sql']);
-                    if ($table === '' || isset($tables[$table]) || stripos(ltrim($createSql), 'CREATE TABLE') !== 0 || strpos($createSql, "\0") !== false) {
+                    $expectedCreatePrefix = 'CREATE TABLE ' . $this->quoteIdentifier($table) . ' (';
+                    if ($table === '' || isset($tables[$table]) || strpos(ltrim($createSql), $expectedCreatePrefix) !== 0 || strpos($createSql, "\0") !== false) {
                         throw new RuntimeException('Invalid or duplicate table definition.');
                     }
                     $columns = array();
