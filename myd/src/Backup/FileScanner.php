@@ -23,7 +23,7 @@ final class FileScanner
         $root = $plan->root();
         $rootPrefix = rtrim($root, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
         $iterator = new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator($root, DirectoryIterator::SKIP_DOTS),
+            new RecursiveDirectoryIterator($root, RecursiveDirectoryIterator::SKIP_DOTS),
             RecursiveIteratorIterator::SELF_FIRST
         );
         $count = 0;
