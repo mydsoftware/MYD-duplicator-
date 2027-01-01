@@ -15,6 +15,9 @@ require_once dirname(__DIR__, 2) . '/myd/src/Archive/ZipArchiveInspector.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Restore/ZipArchiveExtractor.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Migration/SerializedValueRewriter.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Migration/PdoWordPressUrlMigrator.php';
+require_once dirname(__DIR__, 2) . '/myd/src/Core/JobState.php';
+require_once dirname(__DIR__, 2) . '/myd/src/Core/JobStateMachine.php';
+require_once dirname(__DIR__, 2) . '/myd/src/Core/Persistence/PdoJobRepository.php';
 $passed=0;$failed=0;
 function dbCheck($condition,$message){global $passed,$failed;if($condition){$passed++;echo "PASS: ".$message.PHP_EOL;}else{$failed++;echo "FAIL: ".$message.PHP_EOL;}}
 $dsn=getenv('MYD_TEST_DSN');$user=getenv('MYD_TEST_DB_USER');$password=getenv('MYD_TEST_DB_PASSWORD');
@@ -45,6 +48,23 @@ dbCheck($row[0]==='متن فارسی و newline'."\n".'semi;colon','database imp
 dbCheck($row[1]==="\0\x01binary\xff",'database importer preserves binary BLOB bytes');
 $null=$restorePdo->query('SELECT note FROM myd_z_child WHERE id=2')->fetchColumn();
 dbCheck($null===null,'database importer preserves SQL NULL');
+
+$jobRepository=new MYD\Duplicator\Core\Persistence\PdoJobRepository($source);
+$jobRepository->install();
+$jobId=$jobRepository->create('backup',array('mode'=>'full','site'=>'local'));
+$jobInitial=$jobRepository->find($jobId);
+dbCheck($jobInitial['status']===MYD\Duplicator\Core\JobState::PENDING&&$jobInitial['payload']['mode']==='full','job repository persists pending job and JSON payload');
+dbCheck($jobRepository->transition($jobId,MYD\Duplicator\Core\JobState::PENDING,MYD\Duplicator\Core\JobState::SCANNING,5),'job transition pending to scanning is atomic');
+dbCheck(!$jobRepository->transition($jobId,MYD\Duplicator\Core\JobState::PENDING,MYD\Duplicator\Core\JobState::SCANNING,10),'stale expected state cannot overwrite a concurrent transition');
+$jobRepository->transition($jobId,MYD\Duplicator\Core\JobState::SCANNING,MYD\Duplicator\Core\JobState::ARCHIVING,30);
+$jobRepository->transition($jobId,MYD\Duplicator\Core\JobState::ARCHIVING,MYD\Duplicator\Core\JobState::FINALIZING,90);
+$jobRepository->transition($jobId,MYD\Duplicator\Core\JobState::FINALIZING,MYD\Duplicator\Core\JobState::COMPLETED);
+$jobCompleted=$jobRepository->find($jobId);
+dbCheck($jobCompleted['status']===MYD\Duplicator\Core\JobState::COMPLETED&&(int)$jobCompleted['progress']===100&&$jobCompleted['finished_at']!==null,'completed job is terminal with progress 100 and finish timestamp');
+$failedJobId=$jobRepository->create('restore',array('mode'=>'database'));
+$jobRepository->transition($failedJobId,MYD\Duplicator\Core\JobState::PENDING,MYD\Duplicator\Core\JobState::FAILED,null,'test failure');
+$failedJob=$jobRepository->find($failedJobId);
+dbCheck($failedJob['status']===MYD\Duplicator\Core\JobState::FAILED&&$failedJob['error_message']==='test failure','failed job persists bounded error message');
 
 $source->exec('CREATE TABLE wp_options (option_id INT NOT NULL PRIMARY KEY, option_name VARCHAR(191) NOT NULL, option_value LONGTEXT NOT NULL, autoload VARCHAR(20) NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
 $source->exec('CREATE TABLE wp_posts (ID BIGINT NOT NULL PRIMARY KEY, post_content LONGTEXT NOT NULL, guid VARCHAR(255) NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
@@ -86,7 +106,7 @@ dbCheck(file_get_contents($fullStage.'/wp-content/sample.txt')==='MYD package fi
 $restorePdo->exec('DROP TABLE myd_z_child');
 $restorePdo->exec('DROP TABLE myd_parent');
 $packageRestore=(new PdoJsonlDatabaseImporter($restorePdo))->import($fullStage.'/__myd/database.jsonl');
-dbCheck($packageRestore['tables']===4&&$packageRestore['rows']===5,'full package database artifact restores all four tables and five rows');
+dbCheck($packageRestore['tables']===5&&$packageRestore['rows']===7,'full package database artifact restores five tables and seven rows');
 $restoredOption=unserialize($restorePdo->query("SELECT option_value FROM wp_options WHERE option_id=1")->fetchColumn(),array('allowed_classes'=>false));
 dbCheck($restoredOption['home']==='https://new.example','full package preserves migrated serialized WordPress options');
 
@@ -102,7 +122,7 @@ dbCheck(count($dbOnlyInspection['files'])===1&&$dbOnlyInspection['files'][0]['pa
 unlink($tmp);
 $restorePdo=null;
 $target->exec('DROP DATABASE myd_restore_test');
-$source->exec('DROP TABLE wp_posts');$source->exec('DROP TABLE wp_options');$source->exec('DROP TABLE myd_z_child');$source->exec('DROP TABLE myd_parent');
+$source->exec('DROP TABLE wp_posts');$source->exec('DROP TABLE wp_options');$source->exec('DROP TABLE myd_jobs');$source->exec('DROP TABLE myd_z_child');$source->exec('DROP TABLE myd_parent');
 
 function dbRemoveTree($path){if(!is_dir($path)){@unlink($path);return;}foreach(scandir($path)as$item){if($item==='.'||$item==='..'){continue;}dbRemoveTree($path.DIRECTORY_SEPARATOR.$item);}@rmdir($path);}
 dbRemoveTree($siteRoot);dbRemoveTree($fullStage);@unlink($fullPath);@unlink($filesPath);@unlink($dbOnlyPath);
