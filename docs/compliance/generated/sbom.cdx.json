@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:e1f8f6e5-8f73-4a76-b78d-967ec745da3c",
+  "serialNumber": "urn:uuid:7e0987df-350f-42d4-848f-03cc1b38b477",
   "version": 1,
   "metadata": {
-    "timestamp": "2027-01-01T15:08:11Z",
+    "timestamp": "2027-01-01T15:11:33Z",
     "component": {
       "type": "application",
       "bom-ref": "MYD-Duplicator-Lite-5.3.1",
@@ -33,6 +33,14 @@
       "bom-ref": "pkg:composer/andreamk/jsonserialize",
       "name": "andreamk/jsonserialize",
       "purl": "pkg:composer/andreamk/jsonserialize",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -44,7 +52,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/andreamk/jsonserialize"
         },
         {
           "name": "myd:fileCount",
@@ -57,6 +69,14 @@
       "bom-ref": "pkg:composer/dragonmantank/cron-expression",
       "name": "dragonmantank/cron-expression",
       "purl": "pkg:composer/dragonmantank/cron-expression",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -68,7 +88,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/dragonmantank/cron-expression"
         },
         {
           "name": "myd:fileCount",
@@ -81,6 +105,14 @@
       "bom-ref": "pkg:composer/guzzlehttp/guzzle",
       "name": "guzzlehttp/guzzle",
       "purl": "pkg:composer/guzzlehttp/guzzle",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -92,7 +124,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/guzzle/guzzle"
         },
         {
           "name": "myd:fileCount",
@@ -105,6 +141,14 @@
       "bom-ref": "pkg:composer/guzzlehttp/promises",
       "name": "guzzlehttp/promises",
       "purl": "pkg:composer/guzzlehttp/promises",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -116,7 +160,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/guzzle/promises"
         },
         {
           "name": "myd:fileCount",
@@ -129,6 +177,14 @@
       "bom-ref": "pkg:composer/guzzlehttp/psr7",
       "name": "guzzlehttp/psr7",
       "purl": "pkg:composer/guzzlehttp/psr7",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -140,7 +196,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/guzzle/psr7"
         },
         {
           "name": "myd:fileCount",
@@ -153,6 +213,14 @@
       "bom-ref": "pkg:composer/paragonie/constant_time_encoding",
       "name": "paragonie/constant_time_encoding",
       "purl": "pkg:composer/paragonie/constant_time_encoding",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -164,7 +232,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/paragonie/constant_time_encoding"
         },
         {
           "name": "myd:fileCount",
@@ -177,6 +249,14 @@
       "bom-ref": "pkg:composer/paragonie/random_compat",
       "name": "paragonie/random_compat",
       "purl": "pkg:composer/paragonie/random_compat",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -188,7 +268,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/paragonie/random_compat"
         },
         {
           "name": "myd:fileCount",
@@ -201,6 +285,14 @@
       "bom-ref": "pkg:composer/phpseclib/phpseclib",
       "name": "phpseclib/phpseclib",
       "purl": "pkg:composer/phpseclib/phpseclib",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -212,7 +304,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/phpseclib/phpseclib"
         },
         {
           "name": "myd:fileCount",
@@ -225,6 +321,14 @@
       "bom-ref": "pkg:composer/psr/cache",
       "name": "psr/cache",
       "purl": "pkg:composer/psr/cache",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -236,7 +340,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/php-fig/cache"
         },
         {
           "name": "myd:fileCount",
@@ -249,6 +357,14 @@
       "bom-ref": "pkg:composer/psr/http-client",
       "name": "psr/http-client",
       "purl": "pkg:composer/psr/http-client",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -260,7 +376,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/php-fig/http-client"
         },
         {
           "name": "myd:fileCount",
@@ -273,6 +393,14 @@
       "bom-ref": "pkg:composer/psr/http-factory",
       "name": "psr/http-factory",
       "purl": "pkg:composer/psr/http-factory",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -284,7 +412,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/php-fig/http-factory"
         },
         {
           "name": "myd:fileCount",
@@ -297,6 +429,14 @@
       "bom-ref": "pkg:composer/psr/http-message",
       "name": "psr/http-message",
       "purl": "pkg:composer/psr/http-message",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -308,7 +448,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/php-fig/http-message"
         },
         {
           "name": "myd:fileCount",
@@ -321,6 +465,14 @@
       "bom-ref": "pkg:composer/psr/log",
       "name": "psr/log",
       "purl": "pkg:composer/psr/log",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -332,7 +484,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/php-fig/log"
         },
         {
           "name": "myd:fileCount",
@@ -345,6 +501,14 @@
       "bom-ref": "pkg:composer/ralouphie/getallheaders",
       "name": "ralouphie/getallheaders",
       "purl": "pkg:composer/ralouphie/getallheaders",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -356,7 +520,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/ralouphie/getallheaders"
         },
         {
           "name": "myd:fileCount",
@@ -369,6 +537,14 @@
       "bom-ref": "pkg:composer/rmccue/requests",
       "name": "rmccue/requests",
       "purl": "pkg:composer/rmccue/requests",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -380,7 +556,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/WordPress/Requests"
         },
         {
           "name": "myd:fileCount",
@@ -393,6 +573,14 @@
       "bom-ref": "pkg:composer/symfony/deprecation-contracts",
       "name": "symfony/deprecation-contracts",
       "purl": "pkg:composer/symfony/deprecation-contracts",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -404,7 +592,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/symfony/deprecation-contracts"
         },
         {
           "name": "myd:fileCount",
@@ -417,6 +609,14 @@
       "bom-ref": "pkg:composer/symfony/polyfill-iconv",
       "name": "symfony/polyfill-iconv",
       "purl": "pkg:composer/symfony/polyfill-iconv",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -428,7 +628,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/symfony/polyfill-iconv"
         },
         {
           "name": "myd:fileCount",
@@ -441,6 +645,14 @@
       "bom-ref": "pkg:composer/symfony/polyfill-mbstring",
       "name": "symfony/polyfill-mbstring",
       "purl": "pkg:composer/symfony/polyfill-mbstring",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -452,7 +664,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/symfony/polyfill-mbstring"
         },
         {
           "name": "myd:fileCount",
@@ -465,6 +681,14 @@
       "bom-ref": "pkg:composer/symfony/polyfill-php80",
       "name": "symfony/polyfill-php80",
       "purl": "pkg:composer/symfony/polyfill-php80",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          },
+          "acknowledgement": "declared"
+        }
+      ],
       "properties": [
         {
           "name": "myd:sourcePath",
@@ -476,7 +700,11 @@
         },
         {
           "name": "myd:licenseStatus",
-          "value": "not-verified-from-vendored-evidence"
+          "value": "declared-by-upstream-project; exact-vendored-version-unmatched"
+        },
+        {
+          "name": "myd:licenseEvidenceUrl",
+          "value": "https://github.com/symfony/polyfill-php80"
         },
         {
           "name": "myd:fileCount",

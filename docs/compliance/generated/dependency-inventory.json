@@ -1,6 +1,6 @@
 {
   "schema": "myd-upstream-inventory-v1",
-  "generated": "2027-01-01T15:08:11Z",
+  "generated": "2027-01-01T15:11:33Z",
   "upstream": {
     "name": "Duplicator Lite",
     "version": "5.3.1",
@@ -14,10 +14,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/andreamk/jsonserialize",
       "file_count": 6,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/andreamk/jsonserialize",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "dragonmantank/cron-expression",
@@ -25,10 +33,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/dragonmantank/cron-expression",
       "file_count": 10,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/dragonmantank/cron-expression",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "guzzlehttp/guzzle",
@@ -36,10 +52,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/guzzle/guzzle",
       "file_count": 48,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/guzzle/guzzle",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "guzzlehttp/promises",
@@ -47,10 +71,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/guzzle/promises",
       "file_count": 16,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/guzzle/promises",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "guzzlehttp/psr7",
@@ -58,10 +90,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/guzzle/psr7",
       "file_count": 32,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/guzzle/psr7",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "paragonie/constant_time_encoding",
@@ -69,10 +109,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/paragonie/constant_time_encoding",
       "file_count": 11,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/paragonie/constant_time_encoding",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "paragonie/random_compat",
@@ -80,10 +128,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/paragonie/random_compat",
       "file_count": 7,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/paragonie/random_compat",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "phpseclib/phpseclib",
@@ -91,10 +147,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/phpseclib/phpseclib",
       "file_count": 339,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/phpseclib/phpseclib",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "psr/cache",
@@ -102,10 +166,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/php-fig/cache",
       "file_count": 4,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/php-fig/cache",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "psr/http-client",
@@ -113,10 +185,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/php-fig/http-client",
       "file_count": 4,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/php-fig/http-client",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "psr/http-factory",
@@ -124,10 +204,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/php-fig/http-factory",
       "file_count": 6,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/php-fig/http-factory",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "psr/http-message",
@@ -135,10 +223,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/php-fig/http-message",
       "file_count": 7,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/php-fig/http-message",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "psr/log",
@@ -146,10 +242,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/php-fig/log",
       "file_count": 11,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/php-fig/log",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "ralouphie/getallheaders",
@@ -157,10 +261,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/ralouphie/getallheaders",
       "file_count": 1,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/ralouphie/getallheaders",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "rmccue/requests",
@@ -168,10 +280,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "ISC",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/WordPress/Requests",
       "file_count": 69,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/WordPress/Requests",
+          "license": "ISC",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "symfony/deprecation-contracts",
@@ -179,10 +299,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/symfony/deprecation-contracts",
       "file_count": 1,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/symfony/deprecation-contracts",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "symfony/polyfill-iconv",
@@ -190,10 +318,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/symfony/polyfill-iconv",
       "file_count": 59,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/symfony/polyfill-iconv",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "symfony/polyfill-mbstring",
@@ -201,10 +337,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/symfony/polyfill-mbstring",
       "file_count": 10,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/symfony/polyfill-mbstring",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     },
     {
       "name": "symfony/polyfill-php80",
@@ -212,10 +356,18 @@
       "present": true,
       "version": null,
       "version_status": "not-declared-in-vendored-package-metadata",
-      "license": null,
-      "license_status": "not-verified-from-vendored-evidence",
+      "license": "MIT",
+      "license_status": "declared-by-upstream-project; exact-vendored-version-unmatched",
+      "license_source": "https://github.com/symfony/polyfill-php80",
       "file_count": 8,
-      "license_evidence": []
+      "license_evidence": [
+        {
+          "kind": "upstream-project-license-metadata",
+          "url": "https://github.com/symfony/polyfill-php80",
+          "license": "MIT",
+          "scope": "Current upstream repository default branch; exact vendored release/commit is not yet matched."
+        }
+      ]
     }
   ],
   "asset_count": 167,
