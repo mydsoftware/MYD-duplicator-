@@ -128,6 +128,27 @@ final class PdoJobRepository
         return $statement->rowCount() === 1;
     }
 
+    /** @return array<int,array<string,mixed>> */
+    public function recent($limit = 20)
+    {
+        if (!is_int($limit) || $limit < 1 || $limit > 100) {
+            throw new RuntimeException('Recent job limit must be between 1 and 100.');
+        }
+        $statement = $this->pdo->query('SELECT * FROM ' . $this->table . ' ORDER BY created_at DESC, job_id DESC LIMIT ' . $limit);
+        $rows = $statement->fetchAll(PDO::FETCH_ASSOC);
+        $statement->closeCursor();
+        foreach ($rows as &$row) {
+            $payload = json_decode($row['payload_json'], true);
+            if (!is_array($payload) || json_last_error() !== JSON_ERROR_NONE) {
+                throw new RuntimeException('Stored job payload is malformed.');
+            }
+            $row['payload'] = $payload;
+            unset($row['payload_json']);
+        }
+        unset($row);
+        return $rows;
+    }
+
     private function assertJobId($jobId)
     {
         if (!is_string($jobId) || !preg_match('/^[a-f0-9]{32}$/', $jobId)) {
