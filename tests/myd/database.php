@@ -13,6 +13,8 @@ require_once dirname(__DIR__, 2) . '/myd/src/Backup/BackupPackageBuilder.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Archive/ZipArchiveWriter.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Archive/ZipArchiveInspector.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Restore/ZipArchiveExtractor.php';
+require_once dirname(__DIR__, 2) . '/myd/src/Migration/SerializedValueRewriter.php';
+require_once dirname(__DIR__, 2) . '/myd/src/Migration/PdoWordPressUrlMigrator.php';
 $passed=0;$failed=0;
 function dbCheck($condition,$message){global $passed,$failed;if($condition){$passed++;echo "PASS: ".$message.PHP_EOL;}else{$failed++;echo "FAIL: ".$message.PHP_EOL;}}
 $dsn=getenv('MYD_TEST_DSN');$user=getenv('MYD_TEST_DB_USER');$password=getenv('MYD_TEST_DB_PASSWORD');
@@ -44,6 +46,28 @@ dbCheck($row[1]==="\0\x01binary\xff",'database importer preserves binary BLOB by
 $null=$restorePdo->query('SELECT note FROM myd_z_child WHERE id=2')->fetchColumn();
 dbCheck($null===null,'database importer preserves SQL NULL');
 
+$source->exec('CREATE TABLE wp_options (option_id INT NOT NULL PRIMARY KEY, option_name VARCHAR(191) NOT NULL, option_value LONGTEXT NOT NULL, autoload VARCHAR(20) NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
+$source->exec('CREATE TABLE wp_posts (ID BIGINT NOT NULL PRIMARY KEY, post_content LONGTEXT NOT NULL, guid VARCHAR(255) NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
+$serializedValue=serialize(array('home'=>'https://old.example','nested'=>array('url'=>'https://old.example/wp')));
+$optionInsert=$source->prepare('INSERT INTO wp_options (option_id,option_name,option_value,autoload) VALUES (1,?,?,?)');
+$optionInsert->execute(array('myd_test',$serializedValue,'yes'));
+$postInsert=$source->prepare('INSERT INTO wp_posts (ID,post_content,guid) VALUES (1,?,?)');
+$postInsert->execute(array('Open https://old.example/about','https://old.example/?p=1'));
+$rewriter=new MYD\\Duplicator\\Migration\\SerializedValueRewriter();
+$reader=new PDO($dsn,$user,$password,array(PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION));
+$writer=new PDO($dsn,$user,$password,array(PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION));
+$migrator=new MYD\\Duplicator\\Migration\\PdoWordPressUrlMigrator($reader,$writer,$rewriter);
+$dryReport=$migrator->migrate('https://old.example','https://new.example',true,1);
+dbCheck($dryReport['rows_changed']===2&&$dryReport['values_changed']===3,'migration dry-run detects serialized and plain-text URL changes');
+$before=$source->query("SELECT option_value FROM wp_options WHERE option_id=1")->fetchColumn();
+dbCheck(strpos($before,'https://old.example')!==false,'migration dry-run does not mutate database');
+$applyReport=$migrator->migrate('https://old.example','https://new.example',false,1);
+$after=$source->query("SELECT option_value FROM wp_options WHERE option_id=1")->fetchColumn();
+$decoded=unserialize($after,array('allowed_classes'=>false));
+dbCheck($applyReport['rows_changed']===2&&$applyReport['conflicts']===0,'migration applies updates without optimistic-lock conflicts');
+dbCheck($decoded['home']==='https://new.example'&&$decoded['nested']['url']==='https://new.example/wp','serialized WordPress option is rewritten with valid string lengths');
+$postRow=$source->query("SELECT post_content,guid FROM wp_posts WHERE ID=1")->fetch(PDO::FETCH_NUM);
+dbCheck($postRow[0]==='Open https://new.example/about'&&$postRow[1]==='https://new.example/?p=1','plain-text post content and GUID are migrated');
 $siteRoot=$tmp.'-site';mkdir($siteRoot,0700,true);mkdir($siteRoot.'/wp-content',0700,true);
 file_put_contents($siteRoot.'/wp-content/sample.txt','MYD package file payload');
 $hasher=new MYD\Duplicator\Integrity\FileHasher();
@@ -72,7 +96,7 @@ dbCheck(count($dbOnlyInspection['files'])===1&&$dbOnlyInspection['files'][0]['pa
 unlink($tmp);
 $restorePdo=null;
 $target->exec('DROP DATABASE myd_restore_test');
-$source->exec('DROP TABLE myd_z_child');$source->exec('DROP TABLE myd_parent');
+$source->exec('DROP TABLE wp_posts');$source->exec('DROP TABLE wp_options');$source->exec('DROP TABLE myd_z_child');$source->exec('DROP TABLE myd_parent');
 
 function dbRemoveTree($path){if(!is_dir($path)){@unlink($path);return;}foreach(scandir($path)as$item){if($item==='.'||$item==='..'){continue;}dbRemoveTree($path.DIRECTORY_SEPARATOR.$item);}@rmdir($path);}
 dbRemoveTree($siteRoot);dbRemoveTree($fullStage);@unlink($fullPath);@unlink($filesPath);@unlink($dbOnlyPath);
