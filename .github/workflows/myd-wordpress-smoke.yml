@@ -6,6 +6,7 @@ on:
     paths:
       - 'myd-duplicator.php'
       - 'myd/**'
+      - 'tests/wordpress/**'
       - 'vendor/upstream/duplicator-lite/**'
       - '.github/workflows/myd-wordpress-smoke.yml'
   pull_request:
@@ -82,5 +83,9 @@ jobs:
       - name: Verify MYD diagnostics admin page registration
         run: |
           wp eval 'wp_set_current_user(1); do_action("admin_menu"); global $submenu; $found=false; foreach ((array)($submenu["tools.php"] ?? array()) as $item) { if (isset($item[2]) && $item[2] === "myd-duplicator-core") { $found=true; break; } } if (!$found) { fwrite(STDERR, "MYD diagnostics page was not registered\\n"); exit(1); } echo "MYD diagnostics page registered\\n";' --path="$RUNNER_TEMP/wp"
+      - name: Run full WordPress backup and staged restore E2E
+        env:
+          MYD_TEST_DB_ADMIN_PASSWORD: root
+        run: wp eval-file "$GITHUB_WORKSPACE/tests/wordpress/e2e-backup-restore.php" --path="$RUNNER_TEMP/wp"
       - name: Deactivate MYD plugin
         run: wp plugin deactivate myd-duplicator --path="$RUNNER_TEMP/wp"
