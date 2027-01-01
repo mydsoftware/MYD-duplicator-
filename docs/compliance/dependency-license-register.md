@@ -8,27 +8,29 @@
 
 ## بسته‌های شناسایی‌شده
 
-| Package | مسیر vendored | نسخه | وضعیت مجوز |
+مجوزهای زیر از LICENSE/composer metadata مخزن upstream متناظر در شاخه پیش‌فرض آن‌ها بررسی شده‌اند. چون نسخه دقیق embedded packageها از snapshot استخراج نشده، این جدول «اعلام مجوز پروژه upstream» است و نه تطبیق release-level.
+
+| Package | مسیر vendored | نسخه embedded | مجوز اعلام‌شده upstream | وضعیت تطبیق نسخه |
 |---|---|---|---|
-| andreamk/jsonserialize | vendor-prefixed/andreamk/jsonserialize | نامشخص | نیازمند تطبیق |
-| dragonmantank/cron-expression | vendor-prefixed/dragonmantank/cron-expression | نامشخص | نیازمند تطبیق |
-| guzzlehttp/guzzle | vendor-prefixed/guzzlehttp/guzzle | نامشخص | نیازمند تطبیق |
-| guzzlehttp/promises | vendor-prefixed/guzzlehttp/promises | نامشخص | نیازمند تطبیق |
-| guzzlehttp/psr7 | vendor-prefixed/guzzlehttp/psr7 | نامشخص | نیازمند تطبیق |
-| paragonie/constant_time_encoding | vendor-prefixed/paragonie/constant_time_encoding | نامشخص | نیازمند تطبیق |
-| paragonie/random_compat | vendor-prefixed/paragonie/random_compat | نامشخص | نیازمند تطبیق |
-| phpseclib/phpseclib | vendor-prefixed/phpseclib/phpseclib | نامشخص | نیازمند تطبیق |
-| psr/cache | vendor-prefixed/psr/cache | نامشخص | نیازمند تطبیق |
-| psr/http-client | vendor-prefixed/psr/http-client | نامشخص | نیازمند تطبیق |
-| psr/http-factory | vendor-prefixed/psr/http-factory | نامشخص | نیازمند تطبیق |
-| psr/http-message | vendor-prefixed/psr/http-message | نامشخص | نیازمند تطبیق |
-| psr/log | vendor-prefixed/psr/log | نامشخص | نیازمند تطبیق |
-| ralouphie/getallheaders | vendor-prefixed/ralouphie/getallheaders | نامشخص | نیازمند تطبیق |
-| rmccue/requests | vendor-prefixed/rmccue/requests | نامشخص | نیازمند تطبیق |
-| symfony/deprecation-contracts | vendor-prefixed/symfony/deprecation-contracts | نامشخص | نیازمند تطبیق |
-| symfony/polyfill-iconv | vendor-prefixed/symfony/polyfill-iconv | نامشخص | نیازمند تطبیق |
-| symfony/polyfill-mbstring | vendor-prefixed/symfony/polyfill-mbstring | نامشخص | نیازمند تطبیق |
-| symfony/polyfill-php80 | vendor-prefixed/symfony/polyfill-php80 | نامشخص | نیازمند تطبیق |
+| andreamk/jsonserialize | vendor-prefixed/andreamk/jsonserialize | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| dragonmantank/cron-expression | vendor-prefixed/dragonmantank/cron-expression | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| guzzlehttp/guzzle | vendor-prefixed/guzzlehttp/guzzle | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| guzzlehttp/promises | vendor-prefixed/guzzlehttp/promises | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| guzzlehttp/psr7 | vendor-prefixed/guzzlehttp/psr7 | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| paragonie/constant_time_encoding | vendor-prefixed/paragonie/constant_time_encoding | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| paragonie/random_compat | vendor-prefixed/paragonie/random_compat | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| phpseclib/phpseclib | vendor-prefixed/phpseclib/phpseclib | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| psr/cache | vendor-prefixed/psr/cache | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| psr/http-client | vendor-prefixed/psr/http-client | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| psr/http-factory | vendor-prefixed/psr/http-factory | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| psr/http-message | vendor-prefixed/psr/http-message | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| psr/log | vendor-prefixed/psr/log | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| ralouphie/getallheaders | vendor-prefixed/ralouphie/getallheaders | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| rmccue/requests | vendor-prefixed/rmccue/requests | نامشخص | ISC | release دقیق هنوز تطبیق نشده |
+| symfony/deprecation-contracts | vendor-prefixed/symfony/deprecation-contracts | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| symfony/polyfill-iconv | vendor-prefixed/symfony/polyfill-iconv | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| symfony/polyfill-mbstring | vendor-prefixed/symfony/polyfill-mbstring | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
+| symfony/polyfill-php80 | vendor-prefixed/symfony/polyfill-php80 | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
 
 تعداد package root شناسایی‌شده: ۱۹.
 
