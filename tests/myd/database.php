@@ -15,6 +15,7 @@ require_once dirname(__DIR__, 2) . '/myd/src/Core/Concurrency/FileLock.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Archive/ZipArchiveWriter.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Archive/ZipArchiveInspector.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Restore/ZipArchiveExtractor.php';
+require_once dirname(__DIR__, 2) . '/myd/src/Restore/RestoreJobRunner.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Migration/SerializedValueRewriter.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Migration/PdoWordPressUrlMigrator.php';
 require_once dirname(__DIR__, 2) . '/myd/src/Core/JobState.php';
@@ -143,12 +144,41 @@ dbCheck(dbThrows(function()use($runner,$blockedJobId,$siteRoot,$tmp){$runner->ru
 $heldLock->release();
 $blockedJob=$jobRepository->find($blockedJobId);
 dbCheck($blockedJob['status']===MYD\Duplicator\Core\JobState::PENDING,'lock contention leaves job pending for retry');
+$restoreRunnerLockDir=$tmp.'-restore-locks';mkdir($restoreRunnerLockDir,0700,true);
+$restoreRunner=new MYD\Duplicator\Restore\RestoreJobRunner($jobRepository,$inspector,$extractor,$restoreRunnerLockDir,'wp-site-restore');
+$target->exec('CREATE DATABASE myd_restore_runner CHARACTER SET utf8mb4');
+$runnerDsn=preg_replace('/dbname=[^;]+/','dbname=myd_restore_runner',$dsn);
+$runnerPdo=new PDO($runnerDsn,$user,$password,array(PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION));
+$restoreJobId=$jobRepository->create('restore',array('mode'=>'full'));
+$restoreStage=$tmp.'-restore-runner-stage';
+$restoreResult=$restoreRunner->run($restoreJobId,$fullPath,$restoreStage,new PdoJsonlDatabaseImporter($runnerPdo),0.2);
+$restoreJob=$jobRepository->find($restoreJobId);
+$restoredPost=$runnerPdo->query('SELECT post_content FROM wp_posts WHERE ID=1')->fetchColumn();
+dbCheck($restoreJob['status']===MYD\Duplicator\Core\JobState::COMPLETED&&$restoreResult['database_restored']===true,'RestoreJobRunner completes full staged restore job');
+dbCheck(file_get_contents($restoreStage.'/wp-content/sample.txt')==='MYD package file payload'&&$restoredPost==='Open https://new.example/about','RestoreJobRunner restores files and database into staging targets');
+
+$missingDbJobId=$jobRepository->create('restore',array('mode'=>'full'));
+$missingDbStage=$tmp.'-missing-db-stage';
+dbCheck(dbThrows(function()use($restoreRunner,$missingDbJobId,$fullPath,$missingDbStage){$restoreRunner->run($missingDbJobId,$fullPath,$missingDbStage,null,0.2);}), 'RestoreJobRunner requires staging database for full package');
+$missingDbJob=$jobRepository->find($missingDbJobId);
+dbCheck($missingDbJob['status']===MYD\Duplicator\Core\JobState::FAILED&&!file_exists($missingDbStage),'RestoreJobRunner fails safely before extraction when staging database is absent');
+
+$blockedRestoreJobId=$jobRepository->create('restore',array('mode'=>'full'));
+$restoreHeldPath=$restoreRunnerLockDir.DIRECTORY_SEPARATOR.hash('sha256','wp-site-restore').'.lock';
+$restoreHeldLock=new MYD\Duplicator\Core\Concurrency\FileLock($restoreHeldPath);$restoreHeldLock->acquire(0.2);
+dbCheck(dbThrows(function()use($restoreRunner,$blockedRestoreJobId,$fullPath,$tmp,$runnerPdo){$restoreRunner->run($blockedRestoreJobId,$fullPath,$tmp.'-restore-blocked',new PdoJsonlDatabaseImporter($runnerPdo),0.1);}), 'RestoreJobRunner rejects concurrent same-site restore');
+$restoreHeldLock->release();
+$blockedRestoreJob=$jobRepository->find($blockedRestoreJobId);
+dbCheck($blockedRestoreJob['status']===MYD\Duplicator\Core\JobState::PENDING,'restore lock contention leaves job pending');
+
+$runnerPdo=null;
+$target->exec('DROP DATABASE myd_restore_runner');
 unlink($tmp);
 $restorePdo=null;
 $target->exec('DROP DATABASE myd_restore_test');
 $source->exec('DROP TABLE wp_posts');$source->exec('DROP TABLE wp_options');$source->exec('DROP TABLE myd_jobs');$source->exec('DROP TABLE myd_z_child');$source->exec('DROP TABLE myd_parent');
 
 function dbRemoveTree($path){if(!is_dir($path)){@unlink($path);return;}foreach(scandir($path)as$item){if($item==='.'||$item==='..'){continue;}dbRemoveTree($path.DIRECTORY_SEPARATOR.$item);}@rmdir($path);}
-dbRemoveTree($siteRoot);dbRemoveTree($fullStage);dbRemoveTree($runnerLockDir);@unlink($fullPath);@unlink($filesPath);@unlink($dbOnlyPath);@unlink($tmp.'-runner.zip');
+dbRemoveTree($siteRoot);dbRemoveTree($fullStage);dbRemoveTree($runnerLockDir);dbRemoveTree($restoreRunnerLockDir);dbRemoveTree($restoreStage);@unlink($fullPath);@unlink($filesPath);@unlink($dbOnlyPath);@unlink($tmp.'-runner.zip');
 echo sprintf('DATABASE RESULT: %d passed, %d failed'.PHP_EOL,$passed,$failed);
 exit($failed===0?0:1);
