@@ -80,7 +80,8 @@
 - [x] private storage خارج از `ABSPATH` با permission هدف 0700 و نام‌گذاری/اعتبارسنجی محدود آرشیو.
 - [x] Backup کامل از طریق BackupJobRunner و حذف جدول job-control از dump.
 - [x] staged restore به دایرکتوری جدید و database از قبل ایجادشده و خالی؛ رد دیتابیس زنده.
-- [ ] تست HTTP واقعی handlerها برای nonce نامعتبر، capability ناکافی، redirect و دانلود.
+- [x] تست callback-level برای رد کاربر ناشناس، nonce مفقود و نبود endpointهای nopriv.
+- [ ] تست HTTP واقعی برای درخواست معتبر، redirect، دانلود و رفتار مرورگر.
 - [ ] UI مشاهده وضعیت/پیشرفت و مدیریت jobها؛ اجرای async worker، lease/heartbeat و resume.
 - [ ] retention، quota، free-space guard و cleanup خودکار.
 
