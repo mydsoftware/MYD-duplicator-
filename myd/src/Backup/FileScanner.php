@@ -33,9 +33,6 @@ final class FileScanner
             foreach ($iterator as $item) {
                 $absolute = $item->getPathname();
                 if ($item->isLink()) {
-                    if ($item->isDir()) {
-                        $iterator->next();
-                    }
                     continue;
                 }
                 $real = realpath($absolute);
