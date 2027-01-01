@@ -7,3 +7,6 @@
 
 
 Retry: diagnostic output enabled; each file is linted with explicit failure reporting.
+
+
+Diagnostic handling updated on 2027-01-01: wrap php -l in an if-condition so Bash errexit does not terminate before parser output is captured.
