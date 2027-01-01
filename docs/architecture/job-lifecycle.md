@@ -36,3 +36,7 @@
 6. قفل در finally آزاد می‌شود.
 
 این runner هنوز queue/async worker نیست؛ درخواست HTTP می‌تواند به timeout برسد. Lease/heartbeat، resume و stale-job recovery در مراحل بعدی لازم‌اند.
+
+
+## RestoreJobRunner
+RestoreJobRunner archive preflight، empty staging schema check، staged extraction و database import را در یک job هم‌زمان هماهنگ می‌کند. این مسیر فایل‌ها را روی document root زنده deploy نمی‌کند؛ خروجی صرفاً staging است. جزئیات failure/cleanup در docs/architecture/restore-pipeline.md آمده است.
