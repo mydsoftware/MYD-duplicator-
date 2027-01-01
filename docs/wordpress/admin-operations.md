@@ -10,7 +10,10 @@
 - نام آرشیو Restore به الگوی تولیدشده توسط MYD محدود و مسیر نهایی با `realpath` بررسی می‌شود.
 - دانلود آرشیو از handler کنترل‌شده و پس از بررسی capability، nonce و فایل regular انجام می‌شود.
 - ذخیره‌سازی در مسیری خارج از `ABSPATH` با permission هدف 0700 انجام می‌شود. مسیر قابل تنظیم با `MYD_DUPLICATOR_PRIVATE_DIR` است. اگر document root واقعی وب‌سرور با `ABSPATH` متفاوت است، این ثابت باید به مسیر خارج از document root واقعی اشاره کند.
-- Backup فعلی Full است و از همان PDO پیکربندی WordPress استفاده می‌کند. جدول job-control از dump سایت حذف می‌شود.
+- درخواست Backup یک job پایدار ایجاد و با WP-Cron زمان‌بندی می‌کند؛ worker پس از دریافت job ID، Full backup را اجرا می‌کند. جدول job-control از dump سایت حذف می‌شود.
+- Restore نیز پس از بررسی آرشیو و database خالی، به‌صورت job صف‌بندی می‌شود؛ worker آن را فقط به staging filesystem و database اجرا می‌کند.
+- صفحه مدیریت 20 job اخیر، وضعیت، درصد پیشرفت، زمان ایجاد و خطا را نشان می‌دهد؛ برای مشاهده تغییر وضعیت باید صفحه refresh شود.
+- در صورت برخورد قفل سایت، worker job را برای تلاش مجدد بعدی زمان‌بندی می‌کند.
 - Restore صرفاً staged است: فایل‌ها در دایرکتوری جدید داخل private storage استخراج می‌شوند و دیتابیس در یک database جداگانه و از قبل ایجادشده و کاملاً خالی import می‌شود.
 - دیتابیس زنده WordPress به‌عنوان مقصد Restore رد می‌شود. اطلاعات اتصال از تنظیمات فعلی WordPress استفاده می‌شود و credential جدیدی از طریق UI دریافت یا ذخیره نمی‌شود.
 
@@ -24,10 +27,12 @@
 
 ## محدودیت‌ها و Release gates
 
-- عملیات HTTP فعلی synchronous است؛ timeout وب‌سرور/PHP و قطع درخواست می‌تواند عملیات طولانی را متوقف کند. Async worker، lease/heartbeat، checkpoint و resume هنوز پیاده‌سازی نشده‌اند.
+- درخواست HTTP مدیریت اکنون فقط job را صف‌بندی می‌کند؛ اجرای job از WP-Cron callback آغاز می‌شود. با این حال کل Backup/Restore درون همان درخواست cron به‌صورت synchronous اجرا می‌شود و هنوز worker مستقل CLI/daemon نیست.
+- WP-Cron به ترافیک سایت وابسته است. اگر `DISABLE_WP_CRON` فعال باشد یا ترافیک کم باشد، باید system cron برای اجرای `wp-cron.php` تنظیم شود؛ در غیر این صورت job ممکن است pending بماند.
+- lease/heartbeat، bounded retry policy، stale-job recovery، cancellation، checkpoint/resume و recovery پس از قطع process هنوز پیاده‌سازی نشده‌اند. قطع process پس از claim می‌تواند job را در وضعیت غیرنهایی باقی بگذارد.
 - Restore هیچ فایلی را روی document root زنده deploy نمی‌کند و تنظیمات `wp-config.php` را بازنویسی نمی‌کند.
 - Import دیتابیس اتمیک در سطح کل schema نیست. در صورت شکست import، دیتابیس staging را بررسی و قبل از retry از نو ایجاد کنید.
-- در این مرحله retention، quota، free-space guard، backup scheduling و cleanup خودکار staging/backup وجود ندارد.
+- در این مرحله retention، quota، free-space guard، زمان‌بندی دوره‌ای Backup و cleanup خودکار staging/backup وجود ندارد.
 - مسیر private خارج از `ABSPATH` به‌تنهایی تضمین‌کننده تنظیمات همه وب‌سرورها نیست؛ document root واقعی و policyهای دسترسی باید در deployment بررسی شوند.
 - عملیات destructive روی سایت زنده ارائه نشده است؛ این محدودیت عمدی است تا live deployment و rollback جداگانه ممیزی شوند.
 
