@@ -10,6 +10,7 @@ $classes = array(
     'Archive/ZipArchiveWriter.php',
     'Archive/ZipArchiveInspector.php',
     'Restore/ZipArchiveExtractor.php',
+    'Restore/LiveRestoreDeployer.php',
     'Backup/BackupMode.php',
     'Backup/BackupPlan.php',
     'Backup/FileScanner.php',
@@ -125,6 +126,83 @@ if (function_exists('symlink')) {
     }), 'symbolic-link lock path rejected');
     unlink($tmp . '/linked.lock');
     unlink($target);
+}
+
+function testRemoveTree($path)
+{
+    if (is_link($path) || !is_dir($path)) { @unlink($path); return; }
+    foreach (scandir($path) as $item) {
+        if ($item === '.' || $item === '..') { continue; }
+        testRemoveTree($path . DIRECTORY_SEPARATOR . $item);
+    }
+    @rmdir($path);
+}
+
+$deployPrivate = $tmp . '/deploy-private';
+$deployStage = $deployPrivate . '/stage';
+$deployLive = $tmp . '/http-document-root';
+mkdir($deployPrivate, 0700, true);
+mkdir($deployStage . '/wp-admin', 0700, true);
+mkdir($deployStage . '/wp-includes', 0700, true);
+mkdir($deployStage . '/wp-content/uploads', 0700, true);
+mkdir($deployStage . '/__myd', 0700, true);
+mkdir($deployLive . '/wp-admin', 0755, true);
+mkdir($deployLive . '/wp-includes', 0755, true);
+file_put_contents($deployStage . '/index.php', '<?php echo "new";');
+file_put_contents($deployStage . '/wp-config.php', "<?php define('DB_NAME', 'staging_db');");
+file_put_contents($deployStage . '/wp-admin/admin.php', 'new admin');
+file_put_contents($deployStage . '/wp-includes/version.php', 'new version');
+file_put_contents($deployStage . '/wp-content/uploads/sample.txt', 'new upload');
+file_put_contents($deployStage . '/__myd/database.jsonl', 'private database dump');
+file_put_contents($deployLive . '/index.php', '<?php echo "old";');
+file_put_contents($deployLive . '/wp-config.php', "<?php define('DB_NAME', 'old_db');");
+file_put_contents($deployLive . '/wp-admin/admin.php', 'old admin');
+file_put_contents($deployLive . '/wp-includes/version.php', 'old version');
+$deployer = new MYD\\Duplicator\\Restore\\LiveRestoreDeployer($deployPrivate, $deployLive);
+$preflight = $deployer->preflight($deployStage, $deployLive);
+check($preflight['files'] === 5 && !in_array('__myd', $preflight['excluded'], true) === false, 'live deploy preflight measures staging files and excludes internal metadata');
+check(throwsException(function () use ($deployer, $deployStage, $deployLive) {
+    $deployer->deploy($deployStage, $deployLive, 'yes');
+}), 'live deploy requires the explicit confirmation phrase');
+check(file_get_contents($deployLive . '/index.php') === '<?php echo "old";', 'failed confirmation leaves the live root unchanged');
+$deployment = $deployer->deploy($deployStage, $deployLive, 'DEPLOY TO LIVE');
+$rollbackRoot = $deployment['rollback_root'];
+check($deployment['deployed'] === true && file_get_contents($deployLive . '/index.php') === '<?php echo "new";', 'live deploy promotes the staged WordPress tree');
+check(!file_exists($deployLive . '/__myd') && !file_exists($deployLive . '/.maintenance'), 'live deploy excludes private database artifacts and clears maintenance mode');
+check((fileperms($deployLive) & 0777) === 0755 && (fileperms($deployLive . '/wp-config.php') & 0777) === 0600, 'live deploy applies safe root and wp-config permissions');
+check(throwsException(function () use ($deployer, $deployLive, $rollbackRoot) {
+    $deployer->rollback($deployLive, $rollbackRoot, 'no');
+}), 'live rollback requires the explicit confirmation phrase');
+$rollback = $deployer->rollback($deployLive, $rollbackRoot, 'ROLLBACK LIVE');
+check($rollback['rolled_back'] === true && file_get_contents($deployLive . '/index.php') === '<?php echo "old";', 'live rollback restores the previous WordPress tree');
+check(is_dir($rollback['failed_root']) && file_get_contents($rollback['failed_root'] . '/index.php') === '<?php echo "new";', 'rollback preserves the replaced deployment for forensic inspection');
+testRemoveTree($deployPrivate);
+testRemoveTree($deployLive);
+testRemoveTree($rollback['failed_root']);
+if (function_exists('symlink')) {
+    $symlinkStage = $deployPrivate . '/symlink-stage';
+    mkdir($symlinkStage . '/wp-admin', 0700, true);
+    mkdir($symlinkStage . '/wp-includes', 0700, true);
+    file_put_contents($symlinkStage . '/index.php', 'index');
+    file_put_contents($symlinkStage . '/wp-config.php', 'config');
+    file_put_contents($symlinkStage . '/wp-admin/a.php', 'a');
+    file_put_contents($symlinkStage . '/wp-includes/a.php', 'a');
+    $outsideFile = $tmp . '/outside-deploy-file';
+    file_put_contents($outsideFile, 'outside');
+    symlink($outsideFile, $symlinkStage . '/wp-admin/linked.php');
+    mkdir($deployLive, 0755, true);
+    mkdir($deployLive . '/wp-admin', 0755, true);
+    mkdir($deployLive . '/wp-includes', 0755, true);
+    file_put_contents($deployLive . '/index.php', 'old');
+    file_put_contents($deployLive . '/wp-config.php', 'config');
+    file_put_contents($deployLive . '/wp-admin/a.php', 'a');
+    file_put_contents($deployLive . '/wp-includes/a.php', 'a');
+    check(throwsException(function () use ($deployer, $symlinkStage, $deployLive) {
+        $deployer->preflight($symlinkStage, $deployLive);
+    }), 'live deploy preflight rejects symbolic links in staging');
+    testRemoveTree($symlinkStage);
+    testRemoveTree($deployLive);
+    @unlink($outsideFile);
 }
 
 unlink($tmp . '/alpha.txt');
