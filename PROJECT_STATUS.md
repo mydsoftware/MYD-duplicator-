@@ -108,3 +108,6 @@ Workflowهای پس از merge روی main:
 - Reproducible ZIP: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53157513341 — success
 
 نتیجه: baseline فنی فاز صفر در main ثبت و CI پس از merge نیز تأیید شد. release gates حقوقی/امنیتی فوق همچنان باز هستند.
+
+
+پیگیری موارد باز: [Issue #2 — Phase 0 exit gates](https://github.com/mydsoftware/MYD-duplicator-/issues/2).
