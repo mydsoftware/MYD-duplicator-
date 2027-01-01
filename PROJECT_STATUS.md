@@ -60,7 +60,6 @@
 - [x] snapshot مسیر `vendor/upstream/duplicator-lite/` در این شاخه تغییر نکرده است.
 
 ### شواهد CI تأییدشده
-- Core tests: 45 تست در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53186304525](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53186304525)
 - MariaDB integration: 45 core tests + 34 database/job/backup-runner/restore-runner/migration/package tests در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53186304719](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53186304719)
 - WordPress smoke: activation، admin hooks/forms، private storage، full WordPress backup، staged restore و URL migration با 34 assertion در هر ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest موفق؛ شامل schedule و اجرای worker Backup/Restore. [Run 53189563669](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53189563669)
 - Core tests: 45 تست در هر نسخه PHP 7.4/8.2/8.4 موفق؛ شامل recent job listing. [Run 53189328864](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53189328864)
