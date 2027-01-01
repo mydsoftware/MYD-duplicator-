@@ -158,9 +158,9 @@ file_put_contents($deployLive . '/index.php', '<?php echo "old";');
 file_put_contents($deployLive . '/wp-config.php', "<?php define('DB_NAME', 'old_db');");
 file_put_contents($deployLive . '/wp-admin/admin.php', 'old admin');
 file_put_contents($deployLive . '/wp-includes/version.php', 'old version');
-$deployer = new MYD\\Duplicator\\Restore\\LiveRestoreDeployer($deployPrivate, $deployLive);
+$deployer = new MYD\Duplicator\Restore\LiveRestoreDeployer($deployPrivate, $deployLive);
 $preflight = $deployer->preflight($deployStage, $deployLive);
-check($preflight['files'] === 5 && !in_array('__myd', $preflight['excluded'], true) === false, 'live deploy preflight measures staging files and excludes internal metadata');
+check($preflight['files'] === 5 && in_array('__myd', $preflight['excluded'], true), 'live deploy preflight measures staging files and excludes internal metadata');
 check(throwsException(function () use ($deployer, $deployStage, $deployLive) {
     $deployer->deploy($deployStage, $deployLive, 'yes');
 }), 'live deploy requires the explicit confirmation phrase');
