@@ -25,3 +25,14 @@
 - lease/heartbeat، stale-job recovery، retry policy و event/audit log هنوز وجود ندارند.
 - FileLock فایل lock را بعد از release نگه می‌دارد؛ حذف آن برای correctness لازم نیست و race حذف lock file را ایجاد می‌کند.
 - distributed locking بین چند host یا filesystemهای غیرمحلی تضمین نشده است.
+
+## BackupJobRunner
+`BackupJobRunner` اجرای هم‌زمان (synchronous) یک Backup را به repository و lock متصل می‌کند:
+1. قفل resource key سایت را می‌گیرد.
+2. job pending را claim می‌کند و به scanning می‌برد.
+3. callbackهای builder وضعیت را به archiving و finalizing منتقل می‌کنند.
+4. در موفقیت، وضعیت completed و progress=100 ثبت می‌شود.
+5. در شکست عملیاتی، job غیرنهایی به failed می‌رود و پیام خطای محدودشده ذخیره می‌شود.
+6. قفل در finally آزاد می‌شود.
+
+این runner هنوز queue/async worker نیست؛ درخواست HTTP می‌تواند به timeout برسد. Lease/heartbeat، resume و stale-job recovery در مراحل بعدی لازم‌اند.
