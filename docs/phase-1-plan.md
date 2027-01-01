@@ -72,6 +72,20 @@
 - [x] URL migration روی دیتابیس WordPress واقعی در staging، شامل optionهای serialized.
 - [ ] UI/WordPress integration، stop/resume و گزارش before/after کامل.
 
+## اتصال WordPress Admin — تحویل جزئی
+
+- [x] صفحه Tools برای MYD با فرم Full Backup و staged Restore.
+- [x] handlerهای اختصاصی `admin_post_*` برای Backup، Restore و Download؛ بدون endpoint عمومی.
+- [x] بررسی `manage_options` و nonce برای عملیات.
+- [x] private storage خارج از `ABSPATH` با permission هدف 0700 و نام‌گذاری/اعتبارسنجی محدود آرشیو.
+- [x] Backup کامل از طریق BackupJobRunner و حذف جدول job-control از dump.
+- [x] staged restore به دایرکتوری جدید و database از قبل ایجادشده و خالی؛ رد دیتابیس زنده.
+- [ ] تست HTTP واقعی handlerها برای nonce نامعتبر، capability ناکافی، redirect و دانلود.
+- [ ] UI مشاهده وضعیت/پیشرفت و مدیریت jobها؛ اجرای async worker، lease/heartbeat و resume.
+- [ ] retention، quota، free-space guard و cleanup خودکار.
+
+جزئیات: `docs/wordpress/admin-operations.md`. این تحویل به معنی live deployment نیست.
+
 ## فازبندی داخلی
 - 1A: Domain contracts، state machine، lock و test harness.
 - 1B: Scan و Backup orchestration.
