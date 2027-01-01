@@ -33,7 +33,9 @@
 - [ ] تست منفی کامل تمام AJAX/REST endpointها و نقش‌های کاربری.
 - [ ] تست runtime بازیابی کامل و cleanup installer.
 - [ ] بررسی کامل license/attribution تمام 167 asset و تفکیک bundleهای minified.
-- [ ] build نهایی محصول MYD با لایه‌های MYD (هنوز پیاده‌سازی محصول آغاز نشده است).
+- [x] MYD plugin entry point و bootstrap مستقل با حفظ upstream snapshot اضافه شد.
+- [x] WP diagnostics page فقط‌خواندنی و MYD namespace autoloader اضافه شد.
+- [ ] build تجاری نهایی، UI عملیاتی Backup/Restore و بسته‌های انتشار هنوز باز هستند.
 
 ## وضعیت فاز ۱ — شاخه phase/1-commercial-core
 
@@ -47,9 +49,12 @@
 - [x] ZIP writer/inspector و staged extractor با Manifest و SHA-256 اضافه شدند.
 - [x] MySQL/MariaDB JSONL dump/import با BLOB/NULL/UTF-8 و batch import پیاده‌سازی شد.
 - [x] URL migration dry-run/apply و serialization-aware rewrite اضافه شد.
+- [x] MYD WordPress plugin wrapper روی دو محیط تست شد: PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest؛ activation، runtime constants/autoloader و deactivation موفق — Run: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53182234648.
+- [x] Core CI: 38 تست در هر نسخه PHP 7.4/8.2/8.4 — Run: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53181649611.
+- [x] Database CI: 38 core tests + 17 MariaDB integration tests در هر نسخه PHP 7.4/8.2/8.4 — Run: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53181649610.
 - [x] Core CI: 38 تست در هر PHP 7.4/8.2/8.4 موفق (آخرین core run در شاخه).
 - [x] Database integration: 17 تست در هر PHP 7.4/8.2/8.4 موفق در Run قبلی؛ اجرای تأییدی پس از آخرین اصلاح catch در جریان است.
-- [ ] WordPress admin integration، restore کامل روی سایت واقعی، DupArchive، checkpoint/resume، adversarial ZIP کامل و multi-process job persistence باقی است.
+- [ ] اتصال عملیات Backup/Restore به WordPress admin و job worker، restore کامل روی سایت واقعی، DupArchive، checkpoint/resume، adversarial ZIP کامل و multi-process job persistence باقی است.
 - PR Draft: https://github.com/mydsoftware/MYD-duplicator-/pull/4
 - Issue: https://github.com/mydsoftware/MYD-duplicator-/issues/3
 
