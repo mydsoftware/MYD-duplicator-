@@ -79,5 +79,8 @@ jobs:
       - name: Verify runtime constants and MYD autoloader
         run: |
           wp eval 'if (!defined("DUPLICATOR____FILE") || basename(DUPLICATOR____FILE) !== "myd-duplicator.php") { fwrite(STDERR, "Plugin file binding is incorrect\n"); exit(1); } if (!defined("DUPLICATOR____PATH") || !is_file(DUPLICATOR____PATH . "/duplicator-main.php")) { fwrite(STDERR, "Upstream path binding is incorrect\n"); exit(1); } if (!class_exists("MYD\\Duplicator\\Core\\JobStateMachine")) { fwrite(STDERR, "MYD autoloader is unavailable\n"); exit(1); } echo "MYD runtime bootstrap verified\n";' --path="$RUNNER_TEMP/wp"
+      - name: Verify MYD diagnostics admin page registration
+        run: |
+          wp eval 'wp_set_current_user(1); do_action("admin_menu"); global $submenu; $found=false; foreach ((array)($submenu["tools.php"] ?? array()) as $item) { if (isset($item[2]) && $item[2] === "myd-duplicator-core") { $found=true; break; } } if (!$found) { fwrite(STDERR, "MYD diagnostics page was not registered\\n"); exit(1); } echo "MYD diagnostics page registered\\n";' --path="$RUNNER_TEMP/wp"
       - name: Deactivate MYD plugin
         run: wp plugin deactivate myd-duplicator --path="$RUNNER_TEMP/wp"
