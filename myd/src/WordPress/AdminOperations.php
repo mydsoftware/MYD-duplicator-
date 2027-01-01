@@ -31,6 +31,7 @@ final class AdminOperations
         add_action('admin_post_myd_duplicator_backup', array(__CLASS__, 'handleBackup'));
         add_action('admin_post_myd_duplicator_restore', array(__CLASS__, 'handleRestore'));
         add_action('admin_post_myd_duplicator_download', array(__CLASS__, 'handleDownload'));
+        add_action('myd_duplicator_process_job', array(__CLASS__, 'processJob'), 10, 1);
     }
 
     public static function renderAdminPage()
@@ -59,7 +60,7 @@ final class AdminOperations
         echo '</tbody></table>';
         try {
             $archives = self::storage()->listArchives();
-            echo '<p>' . esc_html__('Backups are stored outside the WordPress installation directory. Operations run synchronously in this release.', 'duplicator') . '</p>';
+            echo '<p>' . esc_html__('Backups are stored outside the WordPress installation directory. Backup and restore jobs are queued through WP-Cron; refresh this page to see their status.', 'duplicator') . '</p>';
             echo '<h2>' . esc_html__('Create full backup', 'duplicator') . '</h2>';
             echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
             echo '<input type="hidden" name="action" value="myd_duplicator_backup">';
@@ -95,6 +96,23 @@ final class AdminOperations
                 submit_button(__('Restore to staging', 'duplicator'), 'secondary');
                 echo '</form>';
             }
+
+            if (defined('DISABLE_WP_CRON') && DISABLE_WP_CRON) {
+                echo '<div class="notice notice-warning"><p>' . esc_html__('WP-Cron is disabled. Configure a real system cron to execute wp-cron.php or queued jobs will remain pending.', 'duplicator') . '</p></div>';
+            }
+            $jobRepository = new PdoJobRepository(self::connectDatabase(), self::jobTableName());
+            $jobRepository->install();
+            $recentJobs = $jobRepository->recent(20);
+            echo '<h2>' . esc_html__('Recent jobs', 'duplicator') . '</h2>';
+            if (!$recentJobs) {
+                echo '<p>' . esc_html__('No jobs have been recorded yet.', 'duplicator') . '</p>';
+            } else {
+                echo '<table class="widefat striped"><thead><tr><th>' . esc_html__('Job ID', 'duplicator') . '</th><th>' . esc_html__('Type', 'duplicator') . '</th><th>' . esc_html__('Status', 'duplicator') . '</th><th>' . esc_html__('Progress', 'duplicator') . '</th><th>' . esc_html__('Created (UTC)', 'duplicator') . '</th><th>' . esc_html__('Error', 'duplicator') . '</th></tr></thead><tbody>';
+                foreach ($recentJobs as $job) {
+                    echo '<tr><td><code>' . esc_html($job['job_id']) . '</code></td><td>' . esc_html($job['job_type']) . '</td><td>' . esc_html($job['status']) . '</td><td>' . esc_html((string) $job['progress']) . '%</td><td>' . esc_html($job['created_at']) . '</td><td>' . esc_html((string) $job['error_message']) . '</td></tr>';
+                }
+                echo '</tbody></table>';
+            }
         } catch (Throwable $e) {
             echo '<div class="notice notice-error"><p>' . esc_html($e->getMessage()) . '</p></div>';
         }
@@ -104,27 +122,25 @@ final class AdminOperations
     public static function handleBackup()
     {
         self::authorize('myd-duplicator-backup');
-        $archive = null;
         try {
             $directory = self::storage()->directory();
-            $pdo = self::connectDatabase();
-            $jobs = new PdoJobRepository($pdo, self::jobTableName());
+            $jobs = new PdoJobRepository(self::connectDatabase(), self::jobTableName());
             $jobs->install();
-            $hasher = new FileHasher();
-            $builder = new BackupPackageBuilder(
-                new BackupManifestBuilder(new FileScanner(), $hasher),
-                new ZipArchiveWriter($hasher),
-                $hasher,
-                array(self::jobTableName())
-            );
             $filename = 'myd-backup-' . gmdate('Ymd-His') . '-' . bin2hex(random_bytes(6)) . '.zip';
-            $archive = $directory . DIRECTORY_SEPARATOR . $filename;
-            $runner = new BackupJobRunner($jobs, $builder, $directory . DIRECTORY_SEPARATOR . 'locks', home_url());
-            $jobId = $jobs->create('backup', array('mode' => BackupMode::FULL, 'site_url' => home_url(), 'created_by' => get_current_user_id()));
-            $result = $runner->run($jobId, new BackupPlan(ABSPATH, BackupMode::FULL), $archive, $pdo, 1.0);
-            self::redirectNotice(sprintf(__('Backup completed: %1$s (%2$s files).', 'duplicator'), $filename, (int) $result['file_count']), 'success');
+            $jobId = $jobs->create('backup', array(
+                'mode' => BackupMode::FULL,
+                'archive' => $filename,
+                'site_url' => home_url(),
+                'created_by' => get_current_user_id(),
+            ));
+            try {
+                self::scheduleJob($jobId);
+            } catch (Throwable $scheduleError) {
+                $jobs->transition($jobId, JobState::PENDING, JobState::FAILED, null, substr($scheduleError->getMessage(), 0, 4000));
+                throw $scheduleError;
+            }
+            self::redirectNotice(sprintf(__('Backup queued: %1$s (job %2$s).', 'duplicator'), $filename, $jobId), 'success');
         } catch (Throwable $e) {
-            if (is_string($archive) && is_file($archive) && !is_link($archive)) { @unlink($archive); }
             self::redirectNotice($e->getMessage(), 'error');
         }
     }
@@ -138,22 +154,129 @@ final class AdminOperations
             if (!preg_match('/^[A-Za-z0-9_]{1,64}$/', $targetDatabase) || !defined('DB_NAME') || strcasecmp((string) DB_NAME, $targetDatabase) === 0) {
                 throw new RuntimeException('A separate staging database name is required; the live database is not an allowed target.');
             }
-            $archive = self::storage()->archivePath($filename);
-            $source = self::connectDatabase();
+            self::storage()->archivePath($filename);
             $target = self::connectDatabase($targetDatabase);
+            (new PdoJsonlDatabaseImporter($target))->assertTargetEmpty();
+            $jobs = new PdoJobRepository(self::connectDatabase(), self::jobTableName());
+            $jobs->install();
+            $jobId = $jobs->create('restore', array(
+                'archive' => $filename,
+                'target_database' => $targetDatabase,
+                'created_by' => get_current_user_id(),
+            ));
+            try {
+                self::scheduleJob($jobId);
+            } catch (Throwable $scheduleError) {
+                $jobs->transition($jobId, JobState::PENDING, JobState::FAILED, null, substr($scheduleError->getMessage(), 0, 4000));
+                throw $scheduleError;
+            }
+            self::redirectNotice(sprintf(__('Staged restore queued for database %1$s (job %2$s). No live deployment will be performed.', 'duplicator'), $targetDatabase, $jobId), 'success');
+        } catch (Throwable $e) {
+            self::redirectNotice($e->getMessage(), 'error');
+        }
+    }
+
+    /**
+     * WP-Cron worker entry point. Jobs are claimed by the runner's atomic state transition.
+     *
+     * @param string $jobId
+     * @return void
+     */
+    public static function processJob($jobId)
+    {
+        $jobs = null;
+        try {
+            if (!is_string($jobId) || !preg_match('/^[a-f0-9]{32}$/', $jobId)) {
+                throw new RuntimeException('Invalid queued job identifier.');
+            }
+            $source = self::connectDatabase();
             $jobs = new PdoJobRepository($source, self::jobTableName());
             $jobs->install();
-            $importer = new PdoJsonlDatabaseImporter($target);
-            $importer->assertTargetEmpty();
+            $job = $jobs->find($jobId);
+            if ($job === null || $job['status'] !== JobState::PENDING) { return; }
+
+            $payload = $job['payload'];
             $directory = self::storage()->directory();
-            $stage = $directory . DIRECTORY_SEPARATOR . 'restore-' . gmdate('Ymd-His') . '-' . bin2hex(random_bytes(6));
-            $inspector = new ZipArchiveInspector();
-            $runner = new RestoreJobRunner($jobs, $inspector, new ZipArchiveExtractor($inspector), $directory . DIRECTORY_SEPARATOR . 'locks', home_url());
-            $jobId = $jobs->create('restore', array('archive' => $filename, 'target_database' => $targetDatabase, 'created_by' => get_current_user_id()));
-            $result = $runner->run($jobId, $archive, $stage, $importer, 1.0);
-            self::redirectNotice(sprintf(__('Staged restore completed. Files: %1$s. Database: %2$s. No live deployment was performed.', 'duplicator'), $result['staging_path'], $targetDatabase), 'success');
+            if ($job['job_type'] === 'backup') {
+                $filename = isset($payload['archive']) ? $payload['archive'] : '';
+                if (!is_string($filename) || !preg_match('/^myd-backup-[0-9]{8}-[0-9]{6}-[a-f0-9]{12}\\.zip$/', $filename)) {
+                    throw new RuntimeException('Queued backup archive name is invalid.');
+                }
+                $archive = $directory . DIRECTORY_SEPARATOR . $filename;
+                if (file_exists($archive) || is_link($archive)) {
+                    throw new RuntimeException('Queued backup destination already exists.');
+                }
+                $hasher = new FileHasher();
+                $builder = new BackupPackageBuilder(
+                    new BackupManifestBuilder(new FileScanner(), $hasher),
+                    new ZipArchiveWriter($hasher),
+                    $hasher,
+                    array(self::jobTableName())
+                );
+                $runner = new BackupJobRunner($jobs, $builder, $directory . DIRECTORY_SEPARATOR . 'locks', home_url());
+                $runner->run($jobId, new BackupPlan(ABSPATH, BackupMode::FULL), $archive, $source, 1.0);
+                return;
+            }
+
+            if ($job['job_type'] === 'restore') {
+                $filename = isset($payload['archive']) ? $payload['archive'] : '';
+                $targetDatabase = isset($payload['target_database']) ? $payload['target_database'] : '';
+                if (!is_string($targetDatabase) || !preg_match('/^[A-Za-z0-9_]{1,64}$/', $targetDatabase) || !defined('DB_NAME') || strcasecmp((string) DB_NAME, $targetDatabase) === 0) {
+                    throw new RuntimeException('Queued restore target database is invalid.');
+                }
+                $archive = self::storage()->archivePath($filename);
+                $target = self::connectDatabase($targetDatabase);
+                $importer = new PdoJsonlDatabaseImporter($target);
+                $importer->assertTargetEmpty();
+                $stage = $directory . DIRECTORY_SEPARATOR . 'restore-' . $jobId;
+                if (file_exists($stage) || is_link($stage)) {
+                    throw new RuntimeException('Queued restore staging path already exists.');
+                }
+                $inspector = new ZipArchiveInspector();
+                $runner = new RestoreJobRunner($jobs, $inspector, new ZipArchiveExtractor($inspector), $directory . DIRECTORY_SEPARATOR . 'locks', home_url());
+                $runner->run($jobId, $archive, $stage, $importer, 1.0);
+                return;
+            }
+
+            throw new RuntimeException('Unsupported queued job type.');
         } catch (Throwable $e) {
-            self::redirectNotice($e->getMessage() . ' If database import had started, inspect and recreate the staging database before retrying.', 'error');
+            error_log('[MYD Duplicator] queued job ' . (is_string($jobId) ? $jobId : '[invalid]') . ' failed: ' . $e->getMessage());
+            if ($jobs !== null && is_string($jobId) && preg_match('/^[a-f0-9]{32}$/', $jobId)) {
+                try {
+                    $job = $jobs->find($jobId);
+                    if ($job !== null && $job['status'] === JobState::PENDING) {
+                        if (strpos($e->getMessage(), 'currently holds the site lock') !== false) {
+                            self::scheduleRetry($jobId);
+                            return;
+                        }
+                        $jobs->transition($jobId, JobState::PENDING, JobState::FAILED, null, substr($e->getMessage(), 0, 4000));
+                    }
+                } catch (Throwable $ignored) {
+                    // Leave persistent state inspectable when the repository itself is unavailable.
+                }
+            } else {
+                self::scheduleRetry($jobId);
+            }
+        }
+    }
+
+    private static function scheduleJob($jobId)
+    {
+        $scheduled = wp_schedule_single_event(time() + 5, 'myd_duplicator_process_job', array($jobId), true);
+        if (is_wp_error($scheduled)) {
+            throw new RuntimeException($scheduled->get_error_message());
+        }
+        if ($scheduled === false && !wp_next_scheduled('myd_duplicator_process_job', array($jobId))) {
+            throw new RuntimeException('Unable to schedule the MYD background job through WP-Cron.');
+        }
+    }
+
+    private static function scheduleRetry($jobId)
+    {
+        if (!is_string($jobId) || !preg_match('/^[a-f0-9]{32}$/', $jobId)) { return; }
+        $scheduled = wp_schedule_single_event(time() + 60, 'myd_duplicator_process_job', array($jobId), true);
+        if (is_wp_error($scheduled)) {
+            error_log('[MYD Duplicator] unable to reschedule job ' . $jobId . ': ' . $scheduled->get_error_message());
         }
     }
 
