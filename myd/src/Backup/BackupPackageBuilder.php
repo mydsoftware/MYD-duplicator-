@@ -13,12 +13,14 @@ final class BackupPackageBuilder
     private $manifestBuilder;
     private $archiveWriter;
     private $hasher;
+    private $excludedDatabaseTables;
 
-    public function __construct(BackupManifestBuilder $manifestBuilder, ZipArchiveWriter $archiveWriter, FileHasher $hasher)
+    public function __construct(BackupManifestBuilder $manifestBuilder, ZipArchiveWriter $archiveWriter, FileHasher $hasher, array $excludedDatabaseTables = array())
     {
         $this->manifestBuilder = $manifestBuilder;
         $this->archiveWriter = $archiveWriter;
         $this->hasher = $hasher;
+        $this->excludedDatabaseTables = $excludedDatabaseTables;
     }
 
     /**
@@ -44,7 +46,7 @@ final class BackupPackageBuilder
                 throw new RuntimeException('Backup package destination directory is unavailable.');
             }
             $databaseTemporary = $targetDirectory . DIRECTORY_SEPARATOR . '.myd-db-' . bin2hex(random_bytes(16)) . '.jsonl';
-            $databaseMetadata = (new PdoJsonlDatabaseDumper($database))->dump($databaseTemporary);
+            $databaseMetadata = (new PdoJsonlDatabaseDumper($database, 536870912, $this->excludedDatabaseTables))->dump($databaseTemporary);
             $databaseRelativePath = '__myd/database.jsonl';
             $entries[] = array(
                 'path' => $databaseRelativePath,
