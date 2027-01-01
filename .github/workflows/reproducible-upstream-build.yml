@@ -1,0 +1,37 @@
+name: Reproducible upstream snapshot build
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "scripts/build_upstream_snapshot.py"
+      - "vendor/upstream/duplicator-lite/**"
+      - ".github/workflows/reproducible-upstream-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproducible:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build archive twice
+        run: |
+          python3 scripts/build_upstream_snapshot.py --output "$RUNNER_TEMP/build-a.zip"
+          python3 scripts/build_upstream_snapshot.py --output "$RUNNER_TEMP/build-b.zip"
+          cmp "$RUNNER_TEMP/build-a.zip" "$RUNNER_TEMP/build-b.zip"
+          sha256sum "$RUNNER_TEMP/build-a.zip" | tee "$RUNNER_TEMP/SHA256SUMS.txt"
+          mkdir -p dist
+          cp "$RUNNER_TEMP/build-a.zip" dist/duplicator-lite-5.3.1.zip
+          cp "$RUNNER_TEMP/SHA256SUMS.txt" dist/SHA256SUMS.txt
+      - name: Upload reproducible archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: duplicator-lite-5.3.1-reproducible
+          path: |
+            dist/duplicator-lite-5.3.1.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 90
