@@ -30,12 +30,29 @@ jobs:
       - name: Lint all upstream PHP files
         shell: bash
         run: |
-          set -euo pipefail
+          set -uo pipefail
           root="vendor/upstream/duplicator-lite"
-          test -f "$root/duplicator.php"
+          if [[ ! -f "$root/duplicator.php" ]]; then
+            echo "::error::Upstream entrypoint is missing: $root/duplicator.php"
+            exit 1
+          fi
+
           count=0
+          failed=0
           while IFS= read -r -d '' file; do
-            php -l "$file" >/dev/null
-            count=$((count + 1))
+            echo "::group::PHP lint: $file"
+            output="$(php -l "$file" 2>&1)"
+            status=$?
+            if [[ $status -ne 0 ]]; then
+              echo "$output"
+              echo "::error file=$file::PHP lint failed with exit code $status on PHP ${{ matrix.php }}"
+              failed=$((failed + 1))
+            else
+              echo "$output"
+              count=$((count + 1))
+            fi
+            echo "::endgroup::"
           done < <(find "$root" -type f -name '*.php' -print0)
-          echo "Successfully linted $count PHP files with PHP ${{ matrix.php }}."
+
+          echo "PHP ${{ matrix.php }}: $count files passed; $failed files failed."
+          if [[ $failed -ne 0 ]]; then exit 1; fi
