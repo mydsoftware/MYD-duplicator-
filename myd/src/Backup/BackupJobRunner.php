@@ -72,13 +72,13 @@ final class BackupJobRunner
             }
             return $result;
         } catch (Throwable $e) {
-            $job = $this->jobs->find($jobId);
-            if ($job !== null && !JobState::isTerminal($job['status'])) {
-                try {
+            try {
+                $job = $this->jobs->find($jobId);
+                if ($job !== null && $job['job_type'] === 'backup' && !JobState::isTerminal($job['status'])) {
                     $this->jobs->transition($jobId, $job['status'], JobState::FAILED, null, substr($e->getMessage(), 0, 4000));
-                } catch (Throwable $ignored) {
-                    // Preserve the original operational failure; repository state remains inspectable.
                 }
+            } catch (Throwable $ignored) {
+                // Preserve the original operational failure; repository state remains inspectable.
             }
             throw $e;
         } finally {
