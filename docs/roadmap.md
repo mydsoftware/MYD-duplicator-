@@ -11,6 +11,7 @@
 **خروجی:** گزارش ممیزی، نسخه مبنا، inventory/SBOM، نقشه معماری، ADRها و backlog ریسک‌های باز.
 
 ## فاز 1 — هسته قابل اتکا
+**وضعیت:** در حال اجرا؛ زیرمرحله 1A آغاز شده و primitiveهای lifecycle، lock و manifest پیاده‌سازی شده‌اند. Backup/Restore/Migration هنوز آماده نیستند. برنامه اجرایی: docs/phase-1-plan.md. پیگیری: Issue #3 و PR #4.
 - Backup Job lifecycle، صف و قفل هم‌زمانی.
 - اسکن فایل‌ها و دیتابیس، فیلترها و انتخاب محتوا.
 - Archive engine، قطعه‌بندی، مدیریت حافظه و ادامه‌پذیری.
