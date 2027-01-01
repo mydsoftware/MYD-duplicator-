@@ -32,7 +32,29 @@
 | symfony/polyfill-mbstring | vendor-prefixed/symfony/polyfill-mbstring | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
 | symfony/polyfill-php80 | vendor-prefixed/symfony/polyfill-php80 | نامشخص | MIT | release دقیق هنوز تطبیق نشده |
 
-تعداد package root شناسایی‌شده: ۱۹.
+تعداد package root شناسایی‌شده: ۱۹. مجوز اعلام‌شده در upstream برای هر ۱۹ مورد شناسایی شد (۱۸ مورد MIT و یک مورد ISC). این مجوزها از شاخه پیش‌فرض مخازن متناظر استخراج شده‌اند؛ تطبیق با نسخه/commit دقیق embedded هنوز باز است.
+
+### مراجع مخازن upstream
+
+- andreamk/jsonserialize: https://github.com/andreamk/jsonserialize
+- dragonmantank/cron-expression: https://github.com/dragonmantank/cron-expression
+- guzzlehttp/guzzle: https://github.com/guzzle/guzzle
+- guzzlehttp/promises: https://github.com/guzzle/promises
+- guzzlehttp/psr7: https://github.com/guzzle/psr7
+- paragonie/constant_time_encoding: https://github.com/paragonie/constant_time_encoding
+- paragonie/random_compat: https://github.com/paragonie/random_compat
+- phpseclib/phpseclib: https://github.com/phpseclib/phpseclib
+- psr/cache: https://github.com/php-fig/cache
+- psr/http-client: https://github.com/php-fig/http-client
+- psr/http-factory: https://github.com/php-fig/http-factory
+- psr/http-message: https://github.com/php-fig/http-message
+- psr/log: https://github.com/php-fig/log
+- ralouphie/getallheaders: https://github.com/ralouphie/getallheaders
+- rmccue/requests: https://github.com/WordPress/Requests
+- symfony/deprecation-contracts: https://github.com/symfony/deprecation-contracts
+- symfony/polyfill-iconv: https://github.com/symfony/polyfill-iconv
+- symfony/polyfill-mbstring: https://github.com/symfony/polyfill-mbstring
+- symfony/polyfill-php80: https://github.com/symfony/polyfill-php80
 
 ## دارایی‌های ایستا
 
