@@ -60,8 +60,8 @@
 ### شواهد CI تأییدشده
 - Core tests: 45 تست در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53186304525](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53186304525)
 - MariaDB integration: 45 core tests + 34 database/job/backup-runner/restore-runner/migration/package tests در هر نسخه PHP 7.4، 8.2 و 8.4؛ صفر شکست. [Run 53186304719](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53186304719)
-- WordPress smoke: activation، admin hooks/forms، private storage، full WordPress backup، staged restore و URL migration با 17 assertion در هر ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest موفق. [Run 53187644182](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53187644182)
-- Core tests: 45 تست در هر نسخه PHP 7.4/8.2/8.4 موفق. [Run 53187644013](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53187644013)
+- WordPress smoke: activation، admin hooks/forms، private storage، full WordPress backup، staged restore و URL migration با 19 assertion در هر ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest موفق. [Run 53188242115](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53188242115)
+- Core tests: 45 تست در هر نسخه PHP 7.4/8.2/8.4 موفق. [Run 53188222130](https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53188222130)
 
 ### موارد باز برای بستن فاز
 - [x] اتصال اولیه Backup/Restore به WordPress admin با handlerهای محافظت‌شده و private storage.
