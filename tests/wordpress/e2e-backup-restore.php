@@ -59,6 +59,7 @@ try {
     $adminHtml = ob_get_clean();
     e2eCheck(strpos($adminHtml, 'myd_duplicator_backup') !== false && strpos($adminHtml, 'myd_duplicator_restore') !== false, 'admin UI exposes nonce-protected backup and staged-restore forms');
     e2eCheck(strpos($adminHtml, 'myd_duplicator_download') !== false, 'admin UI lists protected archive download action');
+    e2eCheck(strpos($adminHtml, 'PHP version') !== false, 'admin UI retains runtime diagnostics');
     unlink($uiFixture);
 
     $fixtureValue = serialize(array('url' => home_url(), 'nested' => array('url' => home_url() . '/nested')));
