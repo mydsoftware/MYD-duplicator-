@@ -62,11 +62,11 @@ check(throwsException(function () use ($machine) {
     $machine->transition('unknown', JobState::FAILED);
 }), 'unknown state is rejected');
 
-$configRewriter = new MYD\\Duplicator\\Migration\\WpConfigRewriter();
-$configSource = "<?php\\n// define('DB_NAME', 'commented_out');\\ndefine( 'DB_NAME', 'old_database' );\\ndefine('DB_USER', 'wp_user');\\n";
+$configRewriter = new MYD\Duplicator\Migration\WpConfigRewriter();
+$configSource = "<?php\n// define('DB_NAME', 'commented_out');\ndefine( 'DB_NAME', 'old_database' );\ndefine('DB_USER', 'wp_user');\n";
 $configResult = $configRewriter->rewriteDatabaseName($configSource, 'new_database_01');
 check(strpos($configResult, "define( 'DB_NAME', 'new_database_01' );") !== false && strpos($configResult, 'old_database') === false, 'wp-config rewriter changes only the literal DB_NAME definition');
-$doubleQuotedConfig = "<?php define(\\"DB_NAME\\", \\"old_db\\");";
+$doubleQuotedConfig = '<?php define("DB_NAME", "old_db");';
 $doubleQuotedResult = $configRewriter->rewriteDatabaseName($doubleQuotedConfig, 'new_db');
 check(strpos($doubleQuotedResult, "'new_db'") !== false, 'wp-config rewriter supports double-quoted literal constants');
 check(throwsException(function () use ($configRewriter) {
