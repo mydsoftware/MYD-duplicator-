@@ -1,0 +1,36 @@
+# عملیات مدیریتی WordPress در MYD Duplicator
+
+## دامنه فعلی
+
+این لایه در مسیر مستقل `myd/src/WordPress/` قرار دارد و فایل‌های snapshot زیر `vendor/upstream/duplicator-lite/` را تغییر نمی‌دهد.
+
+- صفحه مدیریت در Tools با capability برابر `manage_options`.
+- درخواست‌های Backup، Restore و Download فقط از `admin_post_*` عبور می‌کنند؛ هیچ handler عمومی `admin_post_nopriv_*` ثبت نشده است.
+- فرم‌های Backup و Restore از nonce وردپرس استفاده می‌کنند.
+- نام آرشیو Restore به الگوی تولیدشده توسط MYD محدود و مسیر نهایی با `realpath` بررسی می‌شود.
+- دانلود آرشیو از handler کنترل‌شده و پس از بررسی capability، nonce و فایل regular انجام می‌شود.
+- ذخیره‌سازی در مسیری خارج از `ABSPATH` با permission هدف 0700 انجام می‌شود. مسیر قابل تنظیم با `MYD_DUPLICATOR_PRIVATE_DIR` است. اگر document root واقعی وب‌سرور با `ABSPATH` متفاوت است، این ثابت باید به مسیر خارج از document root واقعی اشاره کند.
+- Backup فعلی Full است و از همان PDO پیکربندی WordPress استفاده می‌کند. جدول job-control از dump سایت حذف می‌شود.
+- Restore صرفاً staged است: فایل‌ها در دایرکتوری جدید داخل private storage استخراج می‌شوند و دیتابیس در یک database جداگانه و از قبل ایجادشده و کاملاً خالی import می‌شود.
+- دیتابیس زنده WordPress به‌عنوان مقصد Restore رد می‌شود. اطلاعات اتصال از تنظیمات فعلی WordPress استفاده می‌شود و credential جدیدی از طریق UI دریافت یا ذخیره نمی‌شود.
+
+## پیش‌نیازهای عملیاتی
+
+1. PHP extensions: `zip` و `pdo_mysql`.
+2. کاربر دیتابیس WordPress باید اجازه خواندن دیتابیس مبدأ و ساخت/نوشتن جدول job-control را داشته باشد.
+3. برای Restore، یک database خالی جداگانه باید از قبل ایجاد شده باشد و همان DB user باید اجازه ساخت جدول در آن را داشته باشد.
+4. کاربر PHP باید بتواند private storage و زیرشاخه lock/staging را ایجاد و بنویسد.
+5. در محیط‌هایی که `ABSPATH` با document root واقعی متفاوت است، `MYD_DUPLICATOR_PRIVATE_DIR` را صریحاً به مسیر خارج از document root وب‌سرور تنظیم کنید.
+
+## محدودیت‌ها و Release gates
+
+- عملیات HTTP فعلی synchronous است؛ timeout وب‌سرور/PHP و قطع درخواست می‌تواند عملیات طولانی را متوقف کند. Async worker، lease/heartbeat، checkpoint و resume هنوز پیاده‌سازی نشده‌اند.
+- Restore هیچ فایلی را روی document root زنده deploy نمی‌کند و تنظیمات `wp-config.php` را بازنویسی نمی‌کند.
+- Import دیتابیس اتمیک در سطح کل schema نیست. در صورت شکست import، دیتابیس staging را بررسی و قبل از retry از نو ایجاد کنید.
+- در این مرحله retention، quota، free-space guard، backup scheduling و cleanup خودکار staging/backup وجود ندارد.
+- مسیر private خارج از `ABSPATH` به‌تنهایی تضمین‌کننده تنظیمات همه وب‌سرورها نیست؛ document root واقعی و policyهای دسترسی باید در deployment بررسی شوند.
+- عملیات destructive روی سایت زنده ارائه نشده است؛ این محدودیت عمدی است تا live deployment و rollback جداگانه ممیزی شوند.
+
+## ممیزی و تست
+
+تست WordPress E2E باید ثبت handlerها، خروجی فرم‌های مدیریتی، private-storage path، Full backup و staged restore را در هر دو ماتریس PHP/WordPress بررسی کند. تا موفقیت runهای CI، این قابلیت‌ها در وضعیت پیاده‌سازی‌شده اما تأییدنشده قرار دارند.
