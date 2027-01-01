@@ -121,6 +121,14 @@ try {
 
     $jobs = new MYD\Duplicator\Core\Persistence\PdoJobRepository($source, $GLOBALS['wpdb']->prefix . 'myd_jobs');
     $jobs->install();
+    $scheduledProbeId = $jobs->create('backup', array('archive' => 'scheduler-probe'));
+    $scheduleMethod = new ReflectionMethod('MYD\\Duplicator\\WordPress\\AdminOperations', 'scheduleJob');
+    $scheduleMethod->setAccessible(true);
+    $scheduleMethod->invoke(null, $scheduledProbeId);
+    $scheduleExists = wp_next_scheduled('myd_duplicator_process_job', array($scheduledProbeId)) !== false;
+    wp_clear_scheduled_hook('myd_duplicator_process_job', array($scheduledProbeId));
+    $jobs->transition($scheduledProbeId, MYD\\Duplicator\\Core\\JobState::PENDING, MYD\\Duplicator\\Core\\JobState::FAILED, null, 'scheduler test cleanup');
+    e2eCheck($scheduleExists, 'WP-Cron scheduler queues a job event with its persistent job ID');
     $hasher = new MYD\Duplicator\Integrity\FileHasher();
     $manifestBuilder = new MYD\Duplicator\Backup\BackupManifestBuilder(new MYD\Duplicator\Backup\FileScanner(), $hasher);
     $archiveWriter = new MYD\Duplicator\Archive\ZipArchiveWriter($hasher);
