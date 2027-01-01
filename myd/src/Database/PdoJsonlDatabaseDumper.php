@@ -8,13 +8,18 @@ final class PdoJsonlDatabaseDumper
 {
     private $pdo;
     private $maxRowBytes;
+    private $excludedTables;
 
-    public function __construct(PDO $pdo, $maxRowBytes = 536870912)
+    public function __construct(PDO $pdo, $maxRowBytes = 536870912, array $excludedTables = array())
     {
         if (!is_int($maxRowBytes) || $maxRowBytes < 1024) { throw new RuntimeException('Invalid database row limit.'); }
         if (!defined('PDO::MYSQL_ATTR_USE_BUFFERED_QUERY')) { throw new RuntimeException('PDO MySQL driver is required.'); }
         $this->pdo = $pdo;
         $this->maxRowBytes = $maxRowBytes;
+        $this->excludedTables = array_values(array_unique($excludedTables));
+        foreach ($this->excludedTables as $excludedTable) {
+            if (!is_string($excludedTable) || $excludedTable === '' || strpos($excludedTable, "\\0") !== false) { throw new RuntimeException('Invalid excluded database table name.'); }
+        }
         $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $this->pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_NUM);
         $this->pdo->setAttribute(PDO::MYSQL_ATTR_USE_BUFFERED_QUERY, false);
@@ -50,6 +55,7 @@ final class PdoJsonlDatabaseDumper
             sort($tables, SORT_STRING);
 
             foreach ($tables as $table) {
+                if (in_array($table, $this->excludedTables, true)) { continue; }
                 $quotedTable = $this->quoteIdentifier($table);
                 $createStatement = $this->pdo->query('SHOW CREATE TABLE ' . $quotedTable);
                 $createRow = $createStatement->fetch(PDO::FETCH_NUM);
