@@ -14,7 +14,7 @@
 - Restore نیز پس از بررسی آرشیو و database خالی، به‌صورت job صف‌بندی می‌شود؛ worker آن را فقط به staging filesystem و database اجرا می‌کند.
 - صفحه مدیریت 20 job اخیر، وضعیت، درصد پیشرفت، زمان ایجاد و خطا را نشان می‌دهد؛ برای مشاهده تغییر وضعیت باید صفحه refresh شود.
 - در صورت برخورد قفل سایت، worker job را برای تلاش مجدد بعدی زمان‌بندی می‌کند.
-- Restore صرفاً staged است: فایل‌ها در دایرکتوری جدید داخل private storage استخراج می‌شوند و دیتابیس در یک database جداگانه و از قبل ایجادشده و کاملاً خالی import می‌شود.
+- Restore صرفاً staged است: فایل‌ها در دایرکتوری جدید داخل private storage استخراج می‌شوند و دیتابیس در یک database جداگانه و از قبل ایجادشده و کاملاً خالی import می‌شود. در پایان، DB_NAME literal در wp-config.php همان staging به database مقصد تغییر می‌کند.
 - دیتابیس زنده WordPress به‌عنوان مقصد Restore رد می‌شود. اطلاعات اتصال از تنظیمات فعلی WordPress استفاده می‌شود و credential جدیدی از طریق UI دریافت یا ذخیره نمی‌شود.
 
 ## پیش‌نیازهای عملیاتی
@@ -30,10 +30,12 @@
 - درخواست HTTP مدیریت اکنون فقط job را صف‌بندی می‌کند؛ اجرای job از WP-Cron callback آغاز می‌شود. با این حال کل Backup/Restore درون همان درخواست cron به‌صورت synchronous اجرا می‌شود و هنوز worker مستقل CLI/daemon نیست.
 - WP-Cron به ترافیک سایت وابسته است. اگر `DISABLE_WP_CRON` فعال باشد یا ترافیک کم باشد، باید system cron برای اجرای `wp-cron.php` تنظیم شود؛ در غیر این صورت job ممکن است pending بماند.
 - lease/heartbeat، bounded retry policy، stale-job recovery، cancellation، checkpoint/resume و recovery پس از قطع process هنوز پیاده‌سازی نشده‌اند. قطع process پس از claim می‌تواند job را در وضعیت غیرنهایی باقی بگذارد.
-- Restore هیچ فایلی را روی document root زنده deploy نمی‌کند و تنظیمات `wp-config.php` را بازنویسی نمی‌کند.
+- Restore هیچ فایلی را روی document root زنده deploy نمی‌کند. فقط DB_NAME literal در wp-config.php staging بازنویسی می‌شود؛ DB_HOST/DB_USER/DB_PASSWORD، ABSPATH و custom path constants تغییر نمی‌کنند.
 - Import دیتابیس اتمیک در سطح کل schema نیست. در صورت شکست import، دیتابیس staging را بررسی و قبل از retry از نو ایجاد کنید.
 - در این مرحله retention، quota، free-space guard، زمان‌بندی دوره‌ای Backup و cleanup خودکار staging/backup وجود ندارد.
 - مسیر private خارج از `ABSPATH` به‌تنهایی تضمین‌کننده تنظیمات همه وب‌سرورها نیست؛ document root واقعی و policyهای دسترسی باید در deployment بررسی شوند.
+- اگر `wp-config.php` بیرون از `ABSPATH` باشد و داخل آرشیو قرار نگرفته باشد، rewrite مقصد staging fail-closed خواهد شد؛ capture config خارج از root هنوز وجود ندارد.
+- filesystem path migration فقط در DB text/serialized values است؛ فایل‌ها یا custom PHP path constants را جابه‌جا/بازنویسی نمی‌کند.
 - عملیات destructive روی سایت زنده ارائه نشده است؛ این محدودیت عمدی است تا live deployment و rollback جداگانه ممیزی شوند.
 
 ## ممیزی و تست
