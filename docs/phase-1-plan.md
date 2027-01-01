@@ -119,7 +119,7 @@
 - [x] 1D MySQL/MariaDB JSONL dump/import.
 - [x] 1E staged ZIP extraction، RestoreJobRunner و database staging import.
 - [x] 1F URL dry-run/apply و serialized value rewrite برای ساختارهای پشتیبانی‌شده.
-- [ ] فاز هنوز بسته نیست؛ live deployment، async worker، checkpoint/recovery، DupArchive، full adversarial ZIP و performance gates باز هستند.
+- [ ] فاز هنوز بسته نیست؛ live deployment، worker مستقل/قابل‌بازیابی، checkpoint/recovery، DupArchive، full adversarial ZIP و performance gates باز هستند.
 
 ## معیارهای پذیرش — وضعیت واقعی
 1. [x] persistence job، BackupJobRunner/RestoreJobRunner هم‌زمان و multi-process FileLock/optimistic transition؛ distributed lock و lease/recovery هنوز خارج از پیاده‌سازی فعلی است.
