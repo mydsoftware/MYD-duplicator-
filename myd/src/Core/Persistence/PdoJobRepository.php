@@ -5,7 +5,6 @@ use MYD\Duplicator\Core\JobState;
 use MYD\Duplicator\Core\JobStateMachine;
 use PDO;
 use RuntimeException;
-use Throwable;
 
 final class PdoJobRepository
 {
@@ -102,9 +101,9 @@ final class PdoJobRepository
             'UPDATE ' . $this->table . '
              SET status = ?,
                  progress = COALESCE(?, progress),
-                 error_message = CASE WHEN ? = "failed" THEN ? ELSE error_message END,
-                 started_at = CASE WHEN ? = "scanning" THEN COALESCE(started_at, UTC_TIMESTAMP()) ELSE started_at END,
-                 finished_at = CASE WHEN ? IN ("completed", "failed", "cancelled") THEN UTC_TIMESTAMP() ELSE NULL END,
+                 error_message = CASE WHEN ? = ? THEN ? ELSE error_message END,
+                 started_at = CASE WHEN ? = ? THEN COALESCE(started_at, UTC_TIMESTAMP()) ELSE started_at END,
+                 finished_at = CASE WHEN ? IN (?, ?, ?) THEN UTC_TIMESTAMP() ELSE NULL END,
                  updated_at = UTC_TIMESTAMP(),
                  version = version + 1
              WHERE job_id = ? AND status = ? AND version = ?'
@@ -113,9 +112,14 @@ final class PdoJobRepository
             $nextState,
             $progress,
             $nextState,
+            JobState::FAILED,
             $nextState === JobState::FAILED ? $errorMessage : null,
             $nextState,
+            JobState::SCANNING,
             $nextState,
+            JobState::COMPLETED,
+            JobState::FAILED,
+            JobState::CANCELLED,
             $jobId,
             $expectedState,
             (int) $current['version'],
