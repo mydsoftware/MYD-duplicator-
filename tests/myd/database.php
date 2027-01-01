@@ -46,27 +46,27 @@ dbCheck($null===null,'database importer preserves SQL NULL');
 
 $siteRoot=$tmp.'-site';mkdir($siteRoot,0700,true);mkdir($siteRoot.'/wp-content',0700,true);
 file_put_contents($siteRoot.'/wp-content/sample.txt','MYD package file payload');
-$hasher=new MYD\\Duplicator\\Integrity\\FileHasher();
-$manifestBuilder=new MYD\\Duplicator\\Backup\\BackupManifestBuilder(new MYD\\Duplicator\\Backup\\FileScanner(),$hasher);
-$archiveWriter=new MYD\\Duplicator\\Archive\\ZipArchiveWriter($hasher);
-$packageBuilder=new MYD\\Duplicator\\Backup\\BackupPackageBuilder($manifestBuilder,$archiveWriter,$hasher);
-$inspector=new MYD\\Duplicator\\Archive\\ZipArchiveInspector(1000,10485760,52428800,100);
-$extractor=new MYD\\Duplicator\\Restore\\ZipArchiveExtractor($inspector);
+$hasher=new MYD\Duplicator\Integrity\FileHasher();
+$manifestBuilder=new MYD\Duplicator\Backup\BackupManifestBuilder(new MYD\Duplicator\Backup\FileScanner(),$hasher);
+$archiveWriter=new MYD\Duplicator\Archive\ZipArchiveWriter($hasher);
+$packageBuilder=new MYD\Duplicator\Backup\BackupPackageBuilder($manifestBuilder,$archiveWriter,$hasher);
+$inspector=new MYD\Duplicator\Archive\ZipArchiveInspector(1000,10485760,52428800,100);
+$extractor=new MYD\Duplicator\Restore\ZipArchiveExtractor($inspector);
 
 $fullPath=$tmp.'-full.zip';
-$packageBuilder->create(new MYD\\Duplicator\\Backup\\BackupPlan($siteRoot,MYD\\Duplicator\\Backup\\BackupMode::FULL),$fullPath,$source);
+$packageBuilder->create(new MYD\Duplicator\Backup\BackupPlan($siteRoot,MYD\Duplicator\Backup\BackupMode::FULL),$fullPath,$source);
 $fullInspection=$inspector->inspect($fullPath);$fullNames=array_column($fullInspection['files'],'path');
 dbCheck(in_array('wp-content/sample.txt',$fullNames,true)&&in_array('__myd/database.jsonl',$fullNames,true),'full package combines site files and database dump');
 $fullStage=$tmp.'-full-stage';$extractor->extract($fullPath,$fullStage);
 dbCheck(file_get_contents($fullStage.'/wp-content/sample.txt')==='MYD package file payload'&&is_file($fullStage.'/__myd/database.jsonl'),'full package restores file and database artifacts');
 
 $filesPath=$tmp.'-files.zip';
-$packageBuilder->create(new MYD\\Duplicator\\Backup\\BackupPlan($siteRoot,MYD\\Duplicator\\Backup\\BackupMode::FILES_ONLY),$filesPath);
+$packageBuilder->create(new MYD\Duplicator\Backup\BackupPlan($siteRoot,MYD\Duplicator\Backup\BackupMode::FILES_ONLY),$filesPath);
 $filesInspection=$inspector->inspect($filesPath);
 dbCheck(count($filesInspection['files'])===1&&$filesInspection['files'][0]['path']==='wp-content/sample.txt','files-only package excludes database artifact');
 
 $dbOnlyPath=$tmp.'-db-only.zip';
-$packageBuilder->create(new MYD\\Duplicator\\Backup\\BackupPlan($siteRoot,MYD\\Duplicator\\Backup\\BackupMode::DATABASE_ONLY),$dbOnlyPath,$source);
+$packageBuilder->create(new MYD\Duplicator\Backup\BackupPlan($siteRoot,MYD\Duplicator\Backup\BackupMode::DATABASE_ONLY),$dbOnlyPath,$source);
 $dbOnlyInspection=$inspector->inspect($dbOnlyPath);
 dbCheck(count($dbOnlyInspection['files'])===1&&$dbOnlyInspection['files'][0]['path']==='__myd/database.jsonl','database-only package contains only database artifact');
 unlink($tmp);
@@ -74,5 +74,7 @@ $restorePdo=null;
 $target->exec('DROP DATABASE myd_restore_test');
 $source->exec('DROP TABLE myd_z_child');$source->exec('DROP TABLE myd_parent');
 
+function dbRemoveTree($path){if(!is_dir($path)){@unlink($path);return;}foreach(scandir($path)as$item){if($item==='.'||$item==='..'){continue;}dbRemoveTree($path.DIRECTORY_SEPARATOR.$item);}@rmdir($path);}
+dbRemoveTree($siteRoot);dbRemoveTree($fullStage);@unlink($fullPath);@unlink($filesPath);@unlink($dbOnlyPath);
 echo sprintf('DATABASE RESULT: %d passed, %d failed'.PHP_EOL,$passed,$failed);
 exit($failed===0?0:1);
