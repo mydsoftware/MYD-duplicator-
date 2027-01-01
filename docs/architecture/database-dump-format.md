@@ -17,6 +17,7 @@ Base64 برای حفظ بایت‌های BLOB، رشته‌های UTF-8، newlin
 - foreign key checks در زمان import موقتاً غیرفعال و در پایان دوباره فعال می‌شوند.
 - DDL از `SHOW CREATE TABLE` گرفته می‌شود؛ importer نام جدول اعلام‌شده در رکورد را با prefix دستور CREATE تطبیق می‌دهد.
 - فایل مقصد dump و فایل خروجی archive نباید از قبل وجود داشته باشند.
+- caller می‌تواند نام جدول‌های داخلی/volatile را به‌صورت exact در exclusion list قرار دهد؛ WordPress E2E جدول job-control با پیشوند سایت را از snapshot دیتابیس حذف می‌کند تا وضعیت در حال اجرای job وارد backup نشود.
 
 ## محدودیت‌های صریح
 این نسخه هنوز موارد زیر را پوشش نمی‌دهد:
