@@ -36,6 +36,9 @@ final class LiveRestoreDeployer
                 throw new RuntimeException('Staging root is incomplete; missing required WordPress item: ' . $item);
             }
         }
+        if (file_exists($live . DIRECTORY_SEPARATOR . '.maintenance') || is_link($live . DIRECTORY_SEPARATOR . '.maintenance')) {
+            throw new RuntimeException('Live site is already in maintenance mode; refusing overlapping deployment.');
+        }
         $tree = $this->measureTree($stage, true);
         $free = @disk_free_space($parent);
         if (!is_float($free) && !is_int($free)) {
@@ -108,6 +111,7 @@ final class LiveRestoreDeployer
                 @rename($rollback, $report['live_root']);
                 @unlink($report['live_root'] . DIRECTORY_SEPARATOR . '.maintenance');
             }
+            if (!$oldRootMoved && is_file($maintenancePath)) { @unlink($maintenancePath); }
             if (is_dir($prepared)) { $this->removeTree($prepared); }
             throw $e;
         }
@@ -124,7 +128,7 @@ final class LiveRestoreDeployer
             throw new RuntimeException('Rollback directory is unavailable or unsafe.');
         }
         $rollback = realpath($rollbackRoot);
-        if ($rollback === false || dirname($rollback) !== dirname($live)) {
+        if ($rollback === false || $rollback === $live || dirname($rollback) !== dirname($live)) {
             throw new RuntimeException('Rollback directory must be a sibling of the live root.');
         }
         foreach (array('index.php', 'wp-config.php', 'wp-admin', 'wp-includes') as $item) {
@@ -132,6 +136,9 @@ final class LiveRestoreDeployer
             if (is_link($path) || !file_exists($path)) {
                 throw new RuntimeException('Rollback directory is incomplete; missing: ' . $item);
             }
+        }
+        if (file_exists($live . DIRECTORY_SEPARATOR . '.maintenance') || is_link($live . DIRECTORY_SEPARATOR . '.maintenance')) {
+            throw new RuntimeException('Live site is already in maintenance mode; refusing overlapping rollback.');
         }
         $failed = dirname($live) . DIRECTORY_SEPARATOR . '.myd-failed-' . bin2hex(random_bytes(8));
         $this->writeMaintenanceFile($live . DIRECTORY_SEPARATOR . '.maintenance');
@@ -154,7 +161,7 @@ final class LiveRestoreDeployer
             throw new RuntimeException('Staging root must be an existing non-symlink directory.');
         }
         $real = realpath($path);
-        if ($real === false || !$this->isWithin($this->privateRoot, $real)) {
+        if ($real === false || $real === $this->privateRoot || !$this->isWithin($this->privateRoot, $real)) {
             throw new RuntimeException('Staging root must be located inside MYD private storage.');
         }
         return $real;
@@ -166,8 +173,14 @@ final class LiveRestoreDeployer
             throw new RuntimeException('Live root must be an existing non-symlink directory.');
         }
         $real = realpath($path);
-        if ($real === false || $real === DIRECTORY_SEPARATOR || $real === $this->privateRoot || $this->isWithin($this->privateRoot, $real)) {
+        if ($real === false || $real === DIRECTORY_SEPARATOR || $real === $this->privateRoot || $this->isWithin($this->privateRoot, $real) || $this->isWithin($real, $this->privateRoot)) {
             throw new RuntimeException('Live root path is invalid or overlaps private storage.');
+        }
+        foreach (array('index.php', 'wp-config.php', 'wp-admin', 'wp-includes') as $item) {
+            $path = $real . DIRECTORY_SEPARATOR . $item;
+            if (is_link($path) || !file_exists($path)) {
+                throw new RuntimeException('Existing live root is not a complete WordPress directory: ' . $item);
+            }
         }
         return $real;
     }
@@ -205,10 +218,11 @@ final class LiveRestoreDeployer
             if (!is_string($sourceHash) || !is_string($targetHash) || !hash_equals($sourceHash, $targetHash)) {
                 throw new RuntimeException('Copied deployment file failed SHA-256 verification: ' . $relative);
             }
-            @chmod($target, fileperms($sourceFile) & 0777);
+            @chmod($target, fileperms($sourceFile) & 0644);
             @touch($target, filemtime($sourceFile));
         });
         $this->copyDirectories($source, $source, $destination, $excludeInternal);
+        @chmod($destination, fileperms($source) & 0755);
     }
 
     private function copyDirectories($root, $current, $destination, $excludeInternal)
@@ -223,7 +237,7 @@ final class LiveRestoreDeployer
             $relative = ltrim(substr($path, strlen($root)), DIRECTORY_SEPARATOR);
             $target = $destination . DIRECTORY_SEPARATOR . $relative;
             if (!is_dir($target) && !@mkdir($target, 0755, true)) { throw new RuntimeException('Unable to create staged directory during deployment copy.'); }
-            @chmod($target, fileperms($path) & 0777);
+            @chmod($target, fileperms($path) & 0755);
             $this->copyDirectories($root, $path, $destination, $excludeInternal);
         }
     }
@@ -237,7 +251,6 @@ final class LiveRestoreDeployer
             $path = $current . DIRECTORY_SEPARATOR . $item;
             if (is_link($path)) { throw new RuntimeException('Symbolic links are not allowed in live deployment staging.'); }
             if (is_dir($path)) {
-                $callback === null ? null : null;
                 $this->walk($root, $path, false, $callback);
             } elseif (is_file($path)) {
                 $relative = ltrim(substr($path, strlen($root)), DIRECTORY_SEPARATOR);
@@ -250,10 +263,17 @@ final class LiveRestoreDeployer
 
     private function writeMaintenanceFile($path)
     {
-        $written = @file_put_contents($path, '<?php $upgrading = time();', LOCK_EX);
-        if ($written !== strlen('<?php $upgrading = time();')) {
+        $content = '<?php $upgrading = time();';
+        $handle = @fopen($path, 'x');
+        if ($handle === false) { throw new RuntimeException('Unable to create WordPress maintenance marker.'); }
+        $written = fwrite($handle, $content);
+        fflush($handle);
+        fclose($handle);
+        if ($written !== strlen($content)) {
+            @unlink($path);
             throw new RuntimeException('Unable to enable WordPress maintenance mode.');
         }
+        @chmod($path, 0644);
     }
 
     private function removeTree($path)
