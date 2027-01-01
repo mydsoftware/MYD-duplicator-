@@ -12,7 +12,7 @@ PR: #4 — Draft
 ## شواهد قابل بازتولید
 - Core: 45 تست در هر یک از PHP 7.4، 8.2 و 8.4 — Run 53186304525.
 - Database: 45 core + 34 integration tests در هر نسخه PHP — Run 53186304719.
-- WordPress E2E: 19 assertion در هر دو ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest — Run 53188242115.
+- WordPress E2E: 28 assertion در هر دو ماتریس PHP 7.4 + WP 6.2 و PHP 8.4 + WP latest — Run 53188585187.
 - Core: 45 تست در هر نسخه PHP 7.4/8.2/8.4 — Run 53188222130.
 - SVN snapshot زیر vendor/upstream/duplicator-lite در تغییرات شاخه دست‌نخورده باقی مانده است.
 
@@ -39,7 +39,7 @@ PR: #4 — Draft
 9. Backup فایل‌ها و Database در یک snapshot اتمیک مشترک گرفته نمی‌شوند.
 10. ZIP adversarial matrix کامل نیست: ZIP64، encrypted، truncated/CRC، duplicate central-directory entries، entry-count exhaustion و TOCTOU هنوز نیازمند تست هستند.
 11. DupArchive adapter پیاده‌سازی نشده است.
-12. UI اولیه Backup/Restore در WordPress موجود است، اما تست HTTP واقعی handlerها (nonce/capability/redirect/download)، job progress UI و اجرای async هنوز کامل نیست.
+12. UI اولیه Backup/Restore در WordPress موجود است، اما تست callback-level برای کاربر ناشناس، nonce مفقود و نبود nopriv endpoint پاس شده است؛ تست HTTP واقعی برای درخواست معتبر/redirect/download، job progress UI و اجرای async هنوز کامل نیست.
 13. امضای رمزنگاری‌شده Manifest و authenticity verification وجود ندارد؛ SHA-256 فقط integrity را در برابر تغییرات تصادفی/قابل‌تشخیص بررسی می‌کند.
 
 ## Release gates باقی‌مانده
