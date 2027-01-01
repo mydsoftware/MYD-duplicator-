@@ -19,11 +19,12 @@
 
 ### 1. Core lifecycle و concurrency
 - مدل وضعیت job و transitionهای مجاز.
-- [ ] قرارداد repository برای persistence.
+- [x] PdoJobRepository برای persistence وضعیت، payload، progress و timestamps با optimistic version.
 - [x] lock فایل با timeout، آزادسازی و کنترل اولیه symlink/inode.
 - [x] cancellation و failure به‌عنوان terminal state در state machine.
 - [x] جلوگیری از transition نامعتبر.
-- [ ] آزمون چندپردازه‌ای race و repository پایدار job.
+- [x] آزمون lock بین دو process مستقل PHP و جلوگیری از stale-state transition.
+- [ ] event/audit log، lease/heartbeat و recovery jobهای stale.
 
 ### 2. Backup pipeline
 - [x] Scan، Database Dump، Archive Writer و Manifest به‌صورت primitiveهای قابل ترکیب.
@@ -88,7 +89,7 @@
 
 ## وضعیت اجرایی
 - [x] شاخه اختصاصی و PR Draft ایجاد شد.
-- [x] 1A primitiveهای lifecycle، lock و manifest.
+- [x] 1A lifecycle، PdoJobRepository، FileLock چندپردازه‌ای و Manifest.
 - [x] 1B file scanner و package orchestration برای Full/Files-only/Database-only.
 - [x] 1C ZIP archive writer، inspector و SHA-256.
 - [x] 1D MySQL/MariaDB JSONL dump/import.
@@ -97,14 +98,14 @@
 - [ ] فاز هنوز بسته نیست؛ موارد باز در معیارهای پذیرش و بخش‌های بالا مشخص شده‌اند.
 
 ## معیارهای پذیرش — وضعیت واقعی
-1. [ ] multi-process lock/race و persistence job.
+1. [x] persistence job و multi-process FileLock/optimistic transition؛ distributed lock و lease/recovery هنوز خارج از پیاده‌سازی فعلی است.
 2. [ ] تست فایل/دیتابیس بزرگ و محدودیت منابع.
 3. [x] Full / Files-only / Database-only package در MariaDB CI.
 4. [x] manifest deterministic و checksum verification.
 5. [ ] adversarial ZIP matrix کامل شامل symlink و archive bomb.
 6. [ ] restore واقعی یک WordPress site روی مقصد تغییر دامنه.
 7. [ ] interruption/restart، rollback و recovery کامل.
-8. [ ] PHP 7.4/8.2/8.4 و MariaDB integration سبز؛ WordPress integration MYD باقی است.
+8. [x] Core 44 tests + Database 22 integration tests روی PHP 7.4/8.2/8.4 و WordPress wrapper activation/admin diagnostics smoke سبز؛ WordPress Backup/Restore E2E باقی است.
 9. [x] snapshot upstream در تغییرات این شاخه دست‌نخورده مانده است.
 10. [ ] ممیزی نهایی و feature/docs evidence پس از بستن موارد باز.
 
