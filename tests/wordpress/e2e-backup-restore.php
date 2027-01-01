@@ -41,6 +41,8 @@ try {
     $admin->exec('CREATE DATABASE `' . $stageDatabase . '` CHARACTER SET utf8mb4');
     $stage = new PDO('mysql:host=' . $host . ';port=' . $port . ';dbname=' . $stageDatabase . ';charset=utf8mb4', 'root', $adminPassword, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
 
+    e2eCheck(is_file(ABSPATH . 'wp-config.php') && is_file(ABSPATH . 'wp-admin/includes/version.php'), 'source WordPress files are present before backup');
+
     $jobs = new MYD\Duplicator\Core\Persistence\PdoJobRepository($source, $GLOBALS['wpdb']->prefix . 'myd_jobs');
     $jobs->install();
     $hasher = new MYD\Duplicator\Integrity\FileHasher();
@@ -60,7 +62,8 @@ try {
     $restoreResult = $restoreRunner->run($restoreJobId, $archive, $stageFiles, new MYD\Duplicator\Database\PdoJsonlDatabaseImporter($stage), 1.0);
     $restoreJob = $jobs->find($restoreJobId);
     e2eCheck($restoreJob['status'] === MYD\Duplicator\Core\JobState::COMPLETED && $restoreResult['database_restored'] === true, 'WordPress full backup restores into isolated staging filesystem and database');
-    e2eCheck(is_file($stageFiles . '/wp-config.php') && is_file($stageFiles . '/wp-admin/includes/version.php'), 'restored WordPress core and configuration files exist in staging');
+    e2eCheck(is_file($stageFiles . '/wp-config.php'), 'restored wp-config.php exists in staging');
+    e2eCheck(is_file($stageFiles . '/wp-admin/includes/version.php'), 'restored WordPress core version file exists in staging');
     $restoredSiteUrl = $stage->query("SELECT option_value FROM `" . $GLOBALS['wpdb']->prefix . "options` WHERE option_name = 'siteurl'")->fetchColumn();
     e2eCheck($restoredSiteUrl === home_url(), 'restored WordPress database retains the site URL');
     $tableCount = (int) $stage->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_type = 'BASE TABLE'")->fetchColumn();
@@ -69,6 +72,9 @@ try {
     echo 'WORDPRESS E2E RESULT: ' . $passed . ' passed, 0 failed' . PHP_EOL;
 } finally {
     $stage = null;
+    $backupRunner = null;
+    $restoreRunner = null;
+    $jobs = null;
     $source = null;
     if (isset($admin) && $stageDatabase !== '') { $admin->exec('DROP DATABASE IF EXISTS `' . $stageDatabase . '`'); }
     e2eRemoveTree($temp);
