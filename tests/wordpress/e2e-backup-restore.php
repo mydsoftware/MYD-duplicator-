@@ -83,6 +83,8 @@ try {
     $migrationWriter = null;
     $tableCount = (int) $stage->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_type = 'BASE TABLE'")->fetchColumn();
     e2eCheck($tableCount >= 10, 'restored WordPress database contains the expected core tables');
+    $jobTableCount = (int) $stage->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = '" . $GLOBALS['wpdb']->prefix . "myd_jobs'")->fetchColumn();
+    e2eCheck($jobTableCount === 0, 'backup excludes volatile MYD job-control table from restored site database');
 
     echo 'WORDPRESS E2E RESULT: ' . $GLOBALS['myd_e2e_passed'] . ' passed, 0 failed' . PHP_EOL;
 } finally {
