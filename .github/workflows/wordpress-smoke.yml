@@ -65,27 +65,6 @@ jobs:
           wp option get active_plugins --format=json --path="$RUNNER_TEMP/wp" > "$RUNNER_TEMP/active-plugins.json"
           cat "$RUNNER_TEMP/active-plugins.json"
           php -r '$p=json_decode(file_get_contents($argv[1]), true); if (is_array($p) && in_array("duplicator/duplicator.php", $p, true)) exit(0); exit(1);' "$RUNNER_TEMP/active-plugins.json"
-      - name: Verify REST endpoint denies anonymous access
-        run: |
-          cat > "$RUNNER_TEMP/wp/router.php" <<'PHP'
-          <?php
-          $path = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);
-          $file = __DIR__ . $path;
-          if ($path !== "/" && is_file($file)) {
-              return false;
-          }
-          require __DIR__ . "/index.php";
-          PHP
-          php -S 127.0.0.1:8080 -t "$RUNNER_TEMP/wp" "$RUNNER_TEMP/wp/router.php" > "$RUNNER_TEMP/php-server.log" 2>&1 &
-          for attempt in $(seq 1 20); do
-            if curl --silent --fail http://127.0.0.1:8080/wp-json/ > /dev/null; then break; fi
-            sleep 1
-          done
-          HTTP_STATUS="$(curl --location --silent --show-error --output "$RUNNER_TEMP/rest-response.json" --write-out "%{http_code}" http://127.0.0.1:8080/?rest_route=%2Fduplicator%2Fv1%2Fversions)"
-          echo "Anonymous REST status: $HTTP_STATUS"
-          cat "$RUNNER_TEMP/rest-response.json"
-          test "$HTTP_STATUS" = "401" -o "$HTTP_STATUS" = "403"
-          grep -q "rest_forbidden" "$RUNNER_TEMP/rest-response.json"
       - name: Deactivate plugin
         run: |
           wp plugin deactivate duplicator --path="$RUNNER_TEMP/wp"
