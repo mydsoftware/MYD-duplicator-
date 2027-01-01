@@ -14,6 +14,7 @@ final class ZipArchiveInspector
     }
     public function inspect($archivePath)
     {
+        if (!is_string($archivePath) || is_link($archivePath) || !is_file($archivePath) || !is_readable($archivePath)) { throw new RuntimeException('Archive must be a readable regular file, not a symlink.'); }
         if (!class_exists('ZipArchive')) { throw new RuntimeException('PHP Zip extension is required.'); }
         $zip=new \ZipArchive();
         if ($zip->open($archivePath, \ZipArchive::RDONLY)!==true) { throw new RuntimeException('Unable to open ZIP archive.'); }
