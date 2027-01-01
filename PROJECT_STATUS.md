@@ -43,7 +43,17 @@
 - [x] FileLock اولیه با timeout و کنترل symlink/inode پیاده‌سازی شد.
 - [x] Manifest نسخه‌دار با path validation، serialization قطعی و SHA-256 verification پیاده‌سازی شد.
 - [x] تست‌های اولیه روی PHP 7.4، 8.2 و 8.4 اجرا شدند؛ Run: https://github.com/mydsoftware/MYD-duplicator-/actions/runs/53159580838 — هر سه job موفق، 18 تست در هر نسخه؛ Run تکمیلی 53159662727 نیز هر سه job را با 18 تست موفق اجرا کرد (54 اجرای تست، صفر شکست).
-- [ ] Backup pipeline، archive adapter، database dump/restore، restore و migration هنوز پیاده‌سازی نشده‌اند.
+- [x] FileScanner، BackupManifestBuilder و BackupPackageBuilder برای Full/Files-only/Database-only پیاده‌سازی شدند.
+- [x] ZIP writer/inspector و staged extractor با Manifest و SHA-256 اضافه شدند.
+- [x] MySQL/MariaDB JSONL dump/import با BLOB/NULL/UTF-8 و batch import پیاده‌سازی شد.
+- [x] URL migration dry-run/apply و serialization-aware rewrite اضافه شد.
+- [x] Core CI: 38 تست در هر PHP 7.4/8.2/8.4 موفق (آخرین core run در شاخه).
+- [x] Database integration: 17 تست در هر PHP 7.4/8.2/8.4 موفق در Run قبلی؛ اجرای تأییدی پس از آخرین اصلاح catch در جریان است.
+- [ ] WordPress admin integration، restore کامل روی سایت واقعی، DupArchive، checkpoint/resume، adversarial ZIP کامل و multi-process job persistence باقی است.
+- PR Draft: https://github.com/mydsoftware/MYD-duplicator-/pull/4
+- Issue: https://github.com/mydsoftware/MYD-duplicator-/issues/3
+
+فاز ۱ هنوز تکمیل یا آماده انتشار نیست. جزئیات و معیارهای پذیرش در docs/phase-1-plan.md.
 - PR Draft: https://github.com/mydsoftware/MYD-duplicator-/pull/4
 - Issue پیگیری: https://github.com/mydsoftware/MYD-duplicator-/issues/3
 
