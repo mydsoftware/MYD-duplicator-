@@ -235,7 +235,7 @@ final class AdminOperations
                 }
                 $inspector = new ZipArchiveInspector();
                 $runner = new RestoreJobRunner($jobs, $inspector, new ZipArchiveExtractor($inspector), $directory . DIRECTORY_SEPARATOR . 'locks', home_url());
-                $runner->run($jobId, $archive, $stage, $importer, 1.0);
+                $runner->run($jobId, $archive, $stage, $importer, 1.0, $targetDatabase);
                 return;
             }
 
