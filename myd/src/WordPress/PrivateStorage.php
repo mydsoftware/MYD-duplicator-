@@ -1,5 +1,5 @@
 <?php
-namespace MYD\\Duplicator\\WordPress;
+namespace MYD\Duplicator\WordPress;
 
 use RuntimeException;
 
