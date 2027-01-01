@@ -32,7 +32,8 @@
 - [x] فیلتر مسیرها و exclusion subtree.
 - [x] پشتیبانی از Full، Files-only و Database-only در BackupPackageBuilder.
 - [ ] کنترل فضای آزاد، memory و time budget در orchestration.
-- [ ] checkpoint/resume و cancellation اجرایی.
+- [x] BackupJobRunner هم‌زمان با state transitions، site lock و failure persistence.
+- [ ] worker غیرهم‌زمان، checkpoint/resume و cancellation اجرایی.
 
 ### 3. Archive و integrity
 - [x] ZIP writer و inspector؛ DupArchive adapter هنوز وجود ندارد.
@@ -98,7 +99,7 @@
 - [ ] فاز هنوز بسته نیست؛ موارد باز در معیارهای پذیرش و بخش‌های بالا مشخص شده‌اند.
 
 ## معیارهای پذیرش — وضعیت واقعی
-1. [x] persistence job و multi-process FileLock/optimistic transition؛ distributed lock و lease/recovery هنوز خارج از پیاده‌سازی فعلی است.
+1. [x] persistence job، synchronous BackupJobRunner و multi-process FileLock/optimistic transition؛ distributed lock و lease/recovery هنوز خارج از پیاده‌سازی فعلی است.
 2. [ ] تست فایل/دیتابیس بزرگ و محدودیت منابع.
 3. [x] Full / Files-only / Database-only package در MariaDB CI.
 4. [x] manifest deterministic و checksum verification.
