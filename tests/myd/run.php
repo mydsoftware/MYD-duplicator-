@@ -8,6 +8,8 @@ $classes = array(
     'Integrity/FileHasher.php',
     'Backup/BackupManifestBuilder.php',
     'Archive/ZipArchiveWriter.php',
+    'Archive/ZipArchiveInspector.php',
+    'Restore/ZipArchiveExtractor.php',
     'Backup/BackupMode.php',
     'Backup/BackupPlan.php',
     'Backup/FileScanner.php',
@@ -47,6 +49,7 @@ function throwsException($callback)
 require_once __DIR__ . '/backup-scan.php';
 require_once __DIR__ . '/hasher.php';
 require_once __DIR__ . '/archive.php';
+require_once __DIR__ . '/restore.php';
 
 $machine = new JobStateMachine();
 check($machine->transition(JobState::PENDING, JobState::SCANNING) === JobState::SCANNING, 'valid job transition');
