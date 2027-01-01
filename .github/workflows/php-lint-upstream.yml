@@ -1,0 +1,41 @@
+name: Upstream PHP syntax audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/upstream/php-lint-request.md
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-php-lint
+  cancel-in-progress: false
+
+jobs:
+  php-lint:
+    name: PHP ${{ matrix.php }} syntax
+    runs-on: ubuntu-latest
+    container:
+      image: php:${{ matrix.php }}-cli
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["7.4", "8.0", "8.1", "8.2", "8.3", "8.4"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Lint all upstream PHP files
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="vendor/upstream/duplicator-lite"
+          test -f "$root/duplicator.php"
+          count=0
+          while IFS= read -r -d '' file; do
+            php -l "$file" >/dev/null
+            count=$((count + 1))
+          done < <(find "$root" -type f -name '*.php' -print0)
+          echo "Successfully linted $count PHP files with PHP ${{ matrix.php }}."
