@@ -80,3 +80,15 @@
 ## تصمیم تحویل فاز
 
 Baseline فنی برای ورود به توسعه کنترل‌شده آماده است. فاز صفر به‌عنوان «baseline فنی» قابل تحویل است، اما «تأیید حقوقی/امنیتی کامل» یا «آمادگی انتشار تجاری» اعلام نمی‌شود. موارد باز باید به‌عنوان release gates در backlog حفظ شوند و قبل از انتشار بسته شوند.
+
+
+## انتقال به main و بازآزمایی پس از merge
+
+- PR #1 با موفقیت merge شد: https://github.com/mydsoftware/MYD-duplicator-/pull/1
+- Merge commit: eb2f9d47a23c98f7b7343251db0792d10c7a6149
+- Inventory/SBOM پس از merge: Run 53157513277 — success.
+- تطبیق مستقل SVN پس از merge: Run 53157513298 — success.
+- WordPress smoke پس از merge: Run 53157513283 — دو job موفق.
+- Reproducible ZIP پس از merge: Run 53157513341 — success.
+
+تمام artifactها و مستندات baseline فنی اکنون در main قرار دارند. موانع release-level حقوقی و امنیتی همچنان مطابق بخش‌های بالا باز هستند.
